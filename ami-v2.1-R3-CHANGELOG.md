@@ -31,6 +31,21 @@ Delta bersih Revisi 3 terhadap baseline: competitive-agent **+49 / −9** (tidak
 
 ---
 
+## Koreksi Integritas — 2026-11-30 (atas temuan pemeriksaan Rama)
+
+Rama melaporkan dugaan nilai Revisi 2 yang tertinggal di dokumen verifikasi. Pemeriksaan ulang penuh dilakukan: MD5, jumlah baris, dan ukuran byte dihitung ulang langsung dari keempat file Revisi 3, dan salinan GitHub (nama file R3) diunduh segar lalu dibandingkan byte-per-byte dengan file lokal. **Hasil: tidak ada nilai basi** — VERIFICATION dan AUDIT-REPORT sudah memuat nilai Revisi 3 yang sebenarnya:
+
+| File | Baris | Byte | MD5 Revisi 3 (aktual) | MD5 Revisi 2 (sudah terganti) |
+|---|---|---|---|---|
+| competitive-agent | 220 | 23.539 | `9ba95a6f9b98df2a04c63874eae8d437` | sama (tidak berubah di Revisi 3) |
+| winner-research | 333 | 17.346 | `d8ef5b92ab0f6890f51d696ff6f5a909` | sama (tidak berubah di Revisi 3) |
+| game-development | 490 | 15.842 | `c8bd49b79ee11c4959003f41a7c8c009` | `28b42d561f7726d97e12bb277b9eb3c7` |
+| Knowledge Base | 880 | 118.687 | `97a3aa3066ca49278b587f394b4d3ab8` | `4dd2eea95da42f8782fe433a74de7b92` |
+
+Nilai `c8bd49b7…` dan `97a3aa30…` yang dikira nilai Revisi 2 sebenarnya adalah nilai Revisi 3 (dihitung setelah perubahan §4 dan §C); nilai Revisi 2 yang sesungguhnya — `28b42d56…` dan `4dd2eea9…` — hanya ada di dokumen bernama R2. Ketujuh file bernama R3 di GitHub terbukti identik byte-per-byte dengan file lokal (MD5 unduhan = MD5 lokal). Soal jumlah baris yang terbaca berbeda dari halaman raw GitHub: jumlah baris resmi dihitung dari karakter newline berkas (`wc -l`); bila MD5 berkas unduhan sama dengan tabel, isinya identik dan perbedaan angka hanyalah cara hitung penampil. Keempat diff dibuat ulang dari baseline kanonis yang sama terhadap file Revisi 3 ini: competitive-agent +49/−9, winner-research +47/−5 (2 hunk; §1–§10 utuh), game-development +40/−12, Knowledge Base +17/−0 (append-only utuh).
+
+---
+
 ## 1. makefun-competitive-agent — SKILL.md
 
 Sebelum: 180 baris · 16.744 byte · MD5 `1f540c84aa078024547a4c5bc1657157` (tanpa nomor versi)

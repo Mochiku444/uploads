@@ -25,6 +25,8 @@ Ketiga MD5 skill terpasang di atas diverifikasi ulang SETELAH draf selesai: teta
 | 01-skills/makefun-game-development/SKILL.md | 490 | 15.842 | `c8bd49b79ee11c4959003f41a7c8c009` | 2.1.0 |
 | 02-reference/MAKEFUN_KNOWLEDGE_BASE.md | 880 | 118.687 | `97a3aa3066ca49278b587f394b4d3ab8` | Edisi v2.1 (2026-11-30, Revisi 3) |
 
+Catatan koreksi integritas (2026-11-30): seluruh nilai pada tabel draf di atas dihitung ulang langsung dari berkas Revisi 3 dan dicocokkan dengan unduhan segar salinan GitHub bernama R3 — identik byte-per-byte (MD5 unduhan = MD5 lokal untuk ketujuh berkas paket). Nilai Revisi 2 — game-development `28b42d561f7726d97e12bb277b9eb3c7`, Knowledge Base `4dd2eea95da42f8782fe433a74de7b92` — tidak lagi tercantum di dokumen bernama R3 mana pun; keduanya hanya ada di dokumen bernama R2.
+
 ## Bukti audit baris (dari diff unified di folder `diffs/`)
 
 - Knowledge Base: **0 baris terhapus, 0 baris ditulis ulang** — penyesuaian murni penambahan.
