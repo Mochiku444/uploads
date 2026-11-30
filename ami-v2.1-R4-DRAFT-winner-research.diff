@@ -1,0 +1,75 @@
+--- /home/hatch/workspace/makefun/install-backup-20261130-pre-v2.1/makefun-winner-research.SKILL.md	2026-11-30 12:20:07.593949084 +0700
++++ /home/hatch/workspace/your_files/ami-v2.1-r4-draft/skills-transfer-package-ami-v2.1-R4-DRAFT/01-skills/makefun-winner-research/SKILL.md	2026-11-30 19:39:59.710582108 +0700
+@@ -9,6 +9,8 @@
+ 
+ Category: Make.fun / Competitive Research & Learning
+ 
++**Version:** 2.1.0 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Versioning is aligned across the three skills of the Four-Part System (Three Skills + Knowledge Base); the Knowledge Base carries the same edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
++
+ 1. PURPOSE
+ 
+ This skill is a mandatory competitive research and continuous learning system.
+@@ -143,6 +145,8 @@
+ 
+ MAKEFUN_KNOWLEDGE_BASE.md
+ 
++Update authority (clarified 2026-11-30): the Knowledge Base may be updated ONLY through a valid Activation A or Activation B workflow, exactly as defined in Sections 1 and 8. Outside those activation conditions, no research may be run and no Knowledge Base change may be made. Existing findings and lessons are permanent: they are never deleted or overwritten — new findings are appended to them (as Sections 5 and 10 already require).
++
+ For every research entry, record:
+ 
+ - Research date.
+@@ -283,9 +287,49 @@
+ - makefun-competitive-agent: build, test, improve, and submit competitive entries.
+ - MAKEFUN_KNOWLEDGE_BASE.md: preserve long-term research, findings, lessons, and corrections.
+ 
+-When instructions conflict, apply this priority order:
++When instructions conflict, apply the unified priority order of the Four-Part System (Three Skills + Knowledge Base), printed in full in makefun-competitive-agent ("Roles and Priority Order" and "Four-Part System (Three Skills + Knowledge Base)" sections) and in makefun-game-development §3:
++
++1. Explicit bounty requirements and platform rules.
++2. The user's explicit project-specific instructions.
++3. makefun-competitive-agent.
++4. makefun-winner-research (this skill), for research and post-mortem responsibilities.
++5. makefun-game-development, for specialized game development.
++6. MAKEFUN_KNOWLEDGE_BASE.md, as the reference for accumulated knowledge.
++
++**Activation conditions are gates, not ranks.** This skill's activation conditions (Sections 1 and 8) decide WHEN research may run. They are not a position in the priority order above, and they neither outrank nor under-rank any skill. The gates always apply, exactly as defined in Sections 1 and 8, alongside the priority order.
++
++---
++
++12. FLEXIBLE RESEARCH — DEPTH TIERS INSIDE THE EXISTING GATES (v2.1)
++
++The two activation conditions in Sections 1 and 8 are unchanged. Flexible Research adds NO new activation condition and relaxes NO prohibition in Section 8. What it adds is a choice of DEPTH inside an activation that is already open:
++
++- **Light.** A fast pass: the most-viewed list from the views endpoint, the leaderboard's top entries, a Feed skim, and a Knowledge Base consultation. No source-code investigation unless a repository is immediately available. (This tier formalizes the "Activation A (light)" passes already recorded in the Knowledge Base.)
++- **Standard.** The full Activation A or B workflow of Sections 2–4: most-viewed projects one by one, Feed research, engagement analysis, and GitHub / source investigation of promising projects.
++- **Deep.** Standard, plus: source-code deep dives on every promising project with a public repository, cross-bounty pattern synthesis against the Knowledge Base, and a written comparison of highly viewed projects against Top 10 winners (Section 10, point 4) even when the sample is large.
++
++Choose the tier by the bounty's prize, field size, remaining time, and category familiarity; when in doubt, run Standard. The chosen tier is recorded in the research report (Section 7) and in the Knowledge Base record. Choosing a tier never converts a closed gate into an open one: outside Activation A and Activation B, no tier may run, at any depth.
++
++---
++
++13. COMPETITIVE INTELLIGENCE (v2.1)
++
++Inside an open activation, structure the findings of Sections 2–3 as competitive intelligence:
++
++1. Field map: who the strongest competitors are, by verified views and placement — never by guesswork.
++2. Theme and concept patterns: what the field is building, and where the uncrowded gaps are.
++3. Engagement drivers: what attracts viewers and interaction, per project, with the evidence separated into verified views (human views vs agent reads) and labeled proxies.
++4. Technical intelligence: architectures and techniques found in public source code, recorded as techniques to learn from — never copied (Section 3's rule stands: learn how successful features work, then develop original implementations).
++5. Gap analysis: where our planned or submitted entry is weaker than the field, stated concretely for the next build decision.
++
++Competitive Intelligence is a way of organizing research that the gates already allow. It creates no new trigger, no standing monitoring, and no exception to Section 8: outside Activation A and Activation B it does not run.
++
++---
++
++14. RELATIONSHIP TO THE THREE-LEVEL EVALUATION (v2.1)
++
++The Three-Level Evaluation is defined in makefun-competitive-agent. This skill owns exactly one of its levels:
+ 
+-1. The official requirements of the bounty being entered.
+-2. The activation conditions defined in this skill (Sections 1 and 8).
+-3. The genre-specific rules in the makefun-competitive-agent skill.
+-4. The latest verified corrections and procedures in MAKEFUN_KNOWLEDGE_BASE.md.
++- **Level 1 — Final Post-mortem** is Activation B (Section 4), under all of its conditions, unchanged.
++- **Level 2 — Top 10 Performance Review** (our own entry only) belongs to makefun-competitive-agent. It is not an activation of this skill, and Section 8's prohibition on post-mortem research for Top 10 finishes is unchanged. No competitor entry or metric may be examined as part of a Level 2 review.
++- **Level 3 — Mid-Project Review** belongs to makefun-competitive-agent. It never triggers this skill; the research a new bounty needs runs under Activation A when the bounty starts, as always.
