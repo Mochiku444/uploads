@@ -89,6 +89,10 @@ Patch minimal pada ketiga skill terpasang (dicerminkan ke salinan paket; nomor v
 
 MD5 sesudah patch: competitive-agent `10ae3d68…` (220 baris), winner-research `1ba56876…` (335 baris), game-development `2e876874…` (523 baris). Audit menyeluruh yang menyertai patch ini (integritas Knowledge Base read-only: utuh; verifikasi checksum manifest: cocok; konsistensi antar-skill: lulus) dirinci di AUDIT-REPORT.md §12 dan VERIFICATION.md.
 
+## Perbaikan Terakhir — Versioning Per File — 2026-11-30 (atas perintah Rama)
+
+Kalimat "Versioning is aligned across the three skills…" pada header competitive-agent dan winner-research diganti dengan aturan versioning independen per file (versi tiap skill hanya maju mengikuti revisinya sendiri; kompatibilitas antar-skill tetap wajib dijaga), sejajar dengan redaksi game-development yang sudah benar — game-development tidak diubah. Tepat satu baris berubah di masing-masing file; nomor versi tetap. MD5 akhir: competitive-agent `df27e33a…` (220 baris, 23.781 B), winner-research `1e62653a…` (335 baris, 18.029 B), game-development `2e876874…` (tidak berubah). Ini menutup temuan terakhir yang terbuka dari audit menyeluruh. Rincian: AUDIT-REPORT.md §13.
+
 ---
 
 ## 1. makefun-competitive-agent — SKILL.md
