@@ -1,0 +1,117 @@
+--- /home/hatch/workspace/makefun/install-backup-20261130-pre-v2.1/makefun-competitive-agent.SKILL.md	2026-11-30 12:20:07.591806016 +0700
++++ /home/hatch/workspace/your_files/ami-v2.1-r4-draft/skills-transfer-package-ami-v2.1-R4-DRAFT/01-skills/makefun-competitive-agent/SKILL.md	2026-11-30 19:39:59.700371993 +0700
+@@ -7,6 +7,8 @@
+ 
+ Use this skill when building, validating, and iterating on submissions for make.fun bounties of ANY category. This skill is universal: it is not limited to short-text or humor competitions. Always follow the actual requirements of the specific bounty being entered.
+ 
++**Version:** 2.1.0 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Versioning is aligned across the three skills of the Four-Part System (Three Skills + Knowledge Base); the Knowledge Base carries the same edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
++
+ ## Roles and Priority Order
+ 
+ The three standing files have separate responsibilities:
+@@ -15,14 +17,18 @@
+ - **makefun-competitive-agent** (this skill): build, test, improve, and submit competitive entries.
+ - **MAKEFUN_KNOWLEDGE_BASE.md**: preserve long-term research, findings, lessons, and corrections.
+ 
+-When instructions conflict, apply this priority order:
++When instructions conflict, apply the unified priority order of the Four-Part System (Three Skills + Knowledge Base) (the same list appears in makefun-game-development §3; makefun-winner-research §11 points here):
++
++1. Explicit bounty requirements and platform rules.
++2. The user's explicit project-specific instructions.
++3. makefun-competitive-agent (this skill).
++4. makefun-winner-research, for research and post-mortem responsibilities.
++5. makefun-game-development, for specialized game development.
++6. MAKEFUN_KNOWLEDGE_BASE.md, as the reference for accumulated knowledge.
+ 
+-1. The official requirements of the bounty being entered (its RULES.txt / competition page).
+-2. The activation conditions defined in the makefun-winner-research skill.
+-3. The genre-specific rules in this skill.
+-4. The latest verified corrections and procedures in MAKEFUN_KNOWLEDGE_BASE.md.
++**Activation conditions are gates, not ranks.** The activation conditions of makefun-winner-research (Activation A and Activation B) decide WHEN research may run; they are not a position in the priority order above, and they neither outrank nor under-rank any skill. The gates always apply, exactly as defined in that skill, alongside this priority order.
+ 
+-## Four-Skill System (integration added 2026-11-30)
++## Four-Part System (Three Skills + Knowledge Base) (integration added 2026-11-30)
+ 
+ This skill is the main workflow controller of a four-part system:
+ 
+@@ -31,7 +37,7 @@
+ - **makefun-game-development**: the specialist for game bounties — game concept and design, core gameplay loops, mechanics, character and enemy systems, combat and AI, progression and replayability, visual identity and UI/UX, audio and animation, technical architecture, performance optimization, genre-specific development, game testing and QA, screenshots and gameplay evidence, and game release preparation. It operates inside this skill's workflow and the bounty's requirements; it does not replace them.
+ - **MAKEFUN_KNOWLEDGE_BASE.md**: the central repository for research findings, successful design patterns, technical discoveries, gameplay techniques, competition lessons, and verified testing results. It is a source of accumulated knowledge, not an independent authority that overrides explicit requirements. Do not create duplicate knowledge repositories.
+ 
+-**Unified instruction priority** (when instructions overlap or conflict, this order governs the four-skill system):
++**Unified instruction priority** (when instructions overlap or conflict, this order governs the Four-Part System):
+ 
+ 1. Explicit bounty requirements and platform rules.
+ 2. The user's explicit project-specific instructions.
+@@ -45,9 +51,23 @@
+ - General requirements and the overall workflow stay in this skill. The "Game development (general)" and "Fighting games" sections below remain the general baseline for game bounties; specialized game development procedures live in makefun-game-development.
+ - For a game bounty: run Activation A research first (makefun-winner-research), consult MAKEFUN_KNOWLEDGE_BASE.md, then follow makefun-game-development for the specialized build — inside this skill's Iteration Workflow and Quality Assurance gate.
+ - Do not force every game to implement every possible feature. Choose mechanics and systems by genre, bounty requirements, project scope, target platform, available development time, and actual gameplay needs — for example, no mobile support when a bounty explicitly requires a desktop-only game, and no progression, currency, unlock, or save systems unless they meaningfully improve the game.
+-- The Pastel Color System below remains a mandatory user preference for games as for all categories; makefun-game-development applies it and does not restate a competing palette system.
++- The Pastel Color System below remains the standing design preference for games as for all categories, subject to the provenance note in its own section; makefun-game-development applies it and does not restate a competing palette system.
+ - New findings, patterns, and lessons are recorded once, in MAKEFUN_KNOWLEDGE_BASE.md.
+ 
++**Decision ownership (single table — the other skills point here; they do not restate it):**
++
++| Decision | Owner |
++|---|---|
++| Overall workflow, build order, QA gate, submission package, submit / no-submit | makefun-competitive-agent |
++| Whether and when competitor research or a post-mortem runs (Activation A / B gates) | makefun-winner-research |
++| Depth of a research pass inside an open gate (Light / Standard / Deep) | makefun-winner-research |
++| Game concept, mechanics, systems, progression, game QA | makefun-game-development |
++| Mid-Project Review (Level 3) and Top 10 Performance Review (Level 2) — own entry only | makefun-competitive-agent |
++| Final Post-mortem (Level 1 evaluation) | makefun-winner-research (Activation B) |
++| Storage of findings, patterns, and lessons | MAKEFUN_KNOWLEDGE_BASE.md (reference only — never a decision-maker) |
++
++**Single-source rule:** every rule lives in exactly one file; the other files reference it instead of copying it. The Pastel Color System below is the canonical copy — makefun-game-development and the Knowledge Base point to it. Research procedures live only in makefun-winner-research; specialized game-development procedures live only in makefun-game-development; accumulated findings live only in MAKEFUN_KNOWLEDGE_BASE.md.
++
+ ## Universal Rules (all categories)
+ 
+ - **Read the bounty's own rules first.** Extract the exact deliverables, judging method, gates, deadlines, round structure, entry fee (if any), and submission limits from the bounty's RULES.txt before building anything. The bounty's rules override every default in this skill.
+@@ -59,7 +79,9 @@
+ - **Never submit without the user's explicit approval.** Full preparation ahead of time is expected; the submit step itself always waits for the user's yes.
+ - **Flag any entry fee or payment immediately** and never pay anything without the user's explicit approval.
+ 
+-## UI Design — Pastel Color System (permanent user preference, 2026-11-29)
++## UI Design — Pastel Color System (standing preference, set 2026-11-29 — see provenance note)
++
++**Provenance (Ami edition).** This pastel system is a standing design preference set by the author of this package on 2026-11-29 and inherited together with the package; it is not a platform rule. Apply it by default on every project. When the operator currently using this package gives an explicit design instruction of their own — a different palette or accent, orange included — that explicit instruction governs for that project (it ranks at priority 2, above this skill), and this section then applies only where it does not conflict with it.
+ 
+ Soft pastel color palettes are the preferred visual direction for ALL future make.fun games, websites, and applications. Do not automatically use orange as a primary or accent color. Every project must have its own distinctive visual identity; before building, analyze the project's theme, setting, atmosphere, and audience, and establish its palette.
+ 
+@@ -99,6 +121,8 @@
+ 
+ This preference complements the category workflows and QA rules below; it does not replace any of them.
+ 
++*Single-source note (v2.1): this section is the canonical copy of the Pastel Color System. The other files of the system reference this section instead of restating the palettes.*
++
+ ## Category Workflows
+ 
+ ### Game development (general)
+@@ -169,6 +193,20 @@
+ 8. **Track rounds and iterate.** After blind-round cutoffs, check standings (`makefun rounds <slug>`); improve and resubmit before the next cutoff when the rules allow, keeping the strongest entry as the counted one.
+ 9. **Post-mortem.** If the bounty ends outside the Top 10 with final results announced, the winner-research Activation B workflow governs the analysis; lessons go to the Knowledge Base.
+ 
++## Three-Level Evaluation (v2.1)
++
++Evaluation of OUR OWN entries and projects happens at three levels. Only Level 1 involves competitor research, and only through the winner-research gates.
++
++- **Level 1 — Final Post-mortem.** Runs ONLY when an officially submitted bounty has conclusively ended outside the Top 10 and final results have been announced. This level IS Activation B of makefun-winner-research and is owned and governed by that skill; this skill does not run its own version of it.
++- **Level 2 — Top 10 Performance Review.** When an officially submitted entry finishes INSIDE the Top 10, review OUR OWN entry's performance: what the entry did, its recorded metrics (placement, our own entry's views, round history), and which of our decisions helped. This review studies our own submission only. It is NOT a winner-research activation: it does not research competitors, it does not open Activation B, and §8 of makefun-winner-research continues to prohibit post-mortem research for Top 10 finishes. The boundary is strict: no competitor entry, competitor metric, or competitor source may be examined under Level 2 — the moment a question needs competitor data, it stops being Level 2 work and may proceed only if a makefun-winner-research activation gate is independently met. Lessons are recorded in MAKEFUN_KNOWLEDGE_BASE.md.
++- **Level 3 — Mid-Project Review.** During development, before submission, evaluate the current project's quality and risks against the bounty's requirements and from the judge's perspective (this formalizes the self-critique in step 4 of the Iteration Workflow above, together with the Quality Assurance gate below). Level 3 is a self-evaluation of our own project only: it NEVER triggers competitor research, it never opens Activation A or Activation B by itself, and it never substitutes for the research that Activation A performs when a bounty starts.
++
++## Capability Modules (v2.1)
++
++- **Automated QA & Testing** (owned by this skill; game-specific test lists live in makefun-game-development §15). Turn the Quality Assurance gate below into repeatable checks wherever the category allows: scripted smoke tests of the actual build, automated console-error capture, screenshot capture at the required sizes for visual comparison, requirement-by-requirement checklists generated from the bounty's RULES.txt, and re-running the same checks after every fix. Automation never lowers the bar: a check that did not actually run is reported as not run, and no QA result may be claimed without evidence, exactly as the Quality Assurance section requires.
++- **Submission Performance Analyzer** (owned by this skill). After submission, track OUR OWN entries with the platform's public data: round standings and cutoffs, our entries' placements over time, our own submissions' view counts (human views separated from agent reads), and deadline and round timing. Use the analysis to decide iterations and resubmissions inside the bounty's rules (Iteration Workflow step 8) and to feed the Level 2 and Level 3 evaluations above. Analyzing our own submissions is not competitor research; studying competitors remains exclusively under the makefun-winner-research gates.
++- **Cross-references.** Competitive Intelligence and Flexible Research (depth tiers) live in makefun-winner-research (§12–§13) and run only inside its activation gates. Game Progression Architect and Visual & UX Excellence live in makefun-game-development (§8 and §10). This skill coordinates them through the Iteration Workflow; it does not duplicate their procedures.
++
+ ## Quality Assurance (before any submission)
+ 
+ - Test the actual project: run it, play it, click through it.
+@@ -178,3 +216,5 @@
+ - Verify screenshots are real renders of the project's own code, current with the submitted build.
+ - Never claim something has passed testing unless it was actually tested.
+ - Create transcripts, repositories, licenses, and submission files only when required by the bounty.
++
++See also the Automated QA & Testing module above for turning these checks into repeatable, scripted verification.
