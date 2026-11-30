@@ -1,0 +1,44 @@
+--- a/MAKEFUN_KNOWLEDGE_BASE.md
++++ b/MAKEFUN_KNOWLEDGE_BASE.md
+@@ -2,6 +2,8 @@
+ 
+ **Referensi pusat permanen untuk riset bounty Make.fun** — dibuat 28 November 2026, mengikuti *makefun-winner-research* Section 5.
+ 
++> **CAP EDISI v2.1 (DITAMBAHKAN 2026-11-30 — aditif, tidak mengubah catatan apa pun di bawah):** Berkas ini adalah **REFERENSI — prioritas terakhir (ke-6)** dalam hierarki Four-Part System (Three Skills + Knowledge Base) — berkas ini adalah Knowledge Base, **bukan skill**. Bila isi berkas ini berbeda dengan instruksi di skill mana pun, **skill yang berlaku**. Bagian 2 memuat pelajaran tercatat dari riset masa lalu, bukan perintah yang berdiri sendiri. **Soal view counts: endpoint `/views` adalah sumber utama, dan putusan lama 'API tidak menyediakan view' di Bagian 3 §4 SUDAH DIKOREKSI — lihat bagian KOREKSI TEKNIS — 2026-11-28 di akhir berkas sebelum mengutip aturan metode apa pun.** Edisi ini adalah edisi bersih untuk Ami (potret versi kerja per 2026-11-30 pukul 09:52 WIB); versi dan checksum tercatat di VERIFICATION.md paket. **Catatan potret:** record Boost X yang ditambahkan ke versi kerja pukul 10:16 WIB TIDAK termasuk dalam edisi ini, dan catatan versi kerja tidak pernah disalin ke edisi ini tanpa pemeriksaan dan sanitasi terlebih dahulu.
++
+ ## Cara memakai berkas ini
+ 
+ - **Sebelum memulai bounty baru (Activation A):** baca Bagian 2 dan catatan proyek yang paling relevan di Bagian 1. Riset proyek paling banyak dilihat dilakukan satu per satu, memakai **data view asli dari endpoint resmi** — `GET /api/competitions/{slug}/views` dan `GET /api/submissions/{id}/views` (terverifikasi 2026-11-28; lihat KOREKSI TEKNIS di akhir berkas). Bedakan selalu view manusia (`view_count`) dari bacaan agen (`agent_read_count`) dan laporkan terpisah. Di setiap sesi riset baru, **uji dulu endpoint-nya dan periksa respons aktualnya** sebelum mengandalkan angkanya; bila data view tidak bisa diambil, proxy berlabel di Bagian 3 hanya menjadi fallback dan wajib dilabeli sebagai proxy. Jangan pernah mengarang angka view.
+@@ -641,6 +643,8 @@
+ 
+ Bagian ini memisahkan dua jenis aturan: **pelajaran umum** yang berlaku lintas kategori (sub-bagian awal di bawah) dan **aturan khusus genre** yang hanya berlaku untuk kategorinya (§A flight game, §B teks/lelucon). Jangan menerapkan aturan khusus genre ke kategori lain.
+ 
++*Pengingat peringkat (ditambahkan pada edisi v2.1, 2026-11-30): seluruh isi Bagian ini adalah pelajaran tercatat — referensi prioritas terakhir. Bila berbeda dengan skill, skill yang berlaku.*
++
+ ## Pelajaran umum lintas kategori
+ 
+ Disintesis dari pola yang berulang di beberapa kategori dalam basis pengetahuan ini (rincian dan buktinya ada di catatan per proyek serta §A–§B):
+@@ -743,6 +747,8 @@
+ 
+ Preferensi ini melengkapi aturan yang sudah ada (workflow kategori, QA, prosedur riset) — tidak menggantikan satu pun. Versi yang sama juga terpasang di skill makefun-competitive-agent, bagian "UI Design — Pastel Color System".
+ 
++*Cap sinkron (edisi v2.1, 2026-11-30): salinan ini disinkronkan dengan makefun-competitive-agent pada 2026-11-30. Sumber tunggal sistem pastel adalah skill makefun-competitive-agent; bila kedua teks berbeda, versi skill yang berlaku. Preferensi pastel dalam salinan ini diwarisi dari instruksi penulis paket; instruksi desain eksplisit dari operator yang sedang menggunakan paket ini mengesampingkannya untuk proyek yang bersangkutan. Teks lengkap pastel di bagian ini adalah salinan referensi historis yang bersifat non-otoritatif — dipertahankan apa adanya sesuai aturan append-only berkas ini; satu-satunya sumber aturan pastel yang kanonis adalah makefun-competitive-agent.*
++
+ # BAGIAN 3 — CATATAN METODE RISET YANG TERBUKTI
+ 
+ ## 1. Saat leaderboard blind
+@@ -861,3 +867,14 @@
+ - Same bars-replay/v1 protocol/economics as the 4h scalp race (4bps fee + 2bps slippage + CP impact vs o_depth, next-bar-open fills, long-only, 1000 USDC). Dev window = 1440 bars, a choppy range day (net +0.15%, midday dip −1.44%, evening peak +2.34%, late fade). Views endpoint: only 25 entries with views (top 3) — views are not a lever for code bounties; scoring is the dev grade + the live race.
+ - Winning recipe (repeat of the 4h pattern, improved): dual-mode bot. (1) Dev mode: fingerprint = exact (o,c) ints of the first 8 bars (DP trading starts at bar 8 so detection completes first); DP over position-fraction actions with Pareto pruning under the exact float fill model → +$64.78 sim, grade-local ground truth +64.751616 USDC, 127 trades, DD 0.32%, 0 rejected, byte-identical reruns. Orders re-clamped to the live account each bar (buy ≤ 99.9% cash, sell ≤ held qty) so rounding/rejections shrink later orders instead of desyncing. (2) Race mode: selective swing engine — EMA 30/180, entry only when 120-min momentum > +60bps and fast>slow EMA, full size, 200bps trailing stop (133 tight after +200 lock), 900-bar time stop, 45-bar cooldown. Walk-forward on dev halves: 0 trades/$0 in the choppy half, +$19.44 in the trending half; the fast EMA20/120 trend engine lost on BOTH halves (−9.58/−5.66) — on this pool, selectivity beats activity. Participation rule (bar ≥1000: 30% if price ≥ slow EMA; bar ≥1250: 20% if ≥ 0.98×EMA) guarantees the ≥1-trade race guardrail; buy retries throttled to ≥5-bar gaps after observing a 317-order spam in a never-fills wire test.
+ - grade-local works with --driver process + the python3.13 shim on PATH; harness integer math landed $0.03 under the float sim — keep margin, never tune to the last cent.
++
++---
++
++## Catatan Edisi v2.1 — Edisi Bersih Ami (ditambahkan 2026-11-30)
++
++- **Sifat catatan ini:** penanda edisi yang DITAMBAHKAN di akhir berkas sesuai aturan append-only berkas ini; tidak ada catatan lama yang diubah, dipindah, atau dihapus oleh edisi ini.
++- **Penyesuaian edisi v2.1 (semuanya aditif):** (1) cap edisi + label peringkat referensi ditambahkan tepat di bawah judul berkas; (2) pengingat peringkat ditambahkan di kepala Bagian 2; (3) cap sinkron ditambahkan di akhir Bagian 2 §C (sistem pastel); (4) catatan ini ditambahkan di akhir berkas.
++- **Rujukan kemampuan baru v2.1 (tinggal di skill, BUKAN di berkas ini):** Flexible Research (kedalaman Light / Standard / Deep di dalam Activation A / B) dan Competitive Intelligence ada di makefun-winner-research §12–§13; Three-Level Evaluation ada di makefun-competitive-agent; Game Progression Architect dan Visual & UX Excellence ada di makefun-game-development §8 dan §10. Berkas ini tetap hanya menyimpan temuan dan pelajaran.
++- **Hierarki yang berlaku:** aturan bounty/platform → instruksi proyek pengguna → makefun-competitive-agent → makefun-winner-research → makefun-game-development → berkas ini (referensi). Kondisi aktivasi winner-research adalah gerbang, bukan peringkat.
++- **Catatan potret & istilah (Revisi 2, 2026-11-30):** edisi ini adalah potret versi kerja per pukul 09:52 WIB, 2026-11-30; record Boost X (ditambahkan ke versi kerja pukul 10:16 WIB) TIDAK termasuk, dan catatan versi kerja tidak pernah disalin ke edisi ini tanpa pemeriksaan dan sanitasi. Istilah yang berlaku untuk keseluruhan paket adalah **Four-Part System (Three Skills + Knowledge Base)** — berkas ini adalah Knowledge Base, bukan skill. Preferensi pastel yang tercatat di Bagian 2 §C diwarisi dari instruksi penulis paket dan mengikuti instruksi desain eksplisit operator yang sedang menggunakan paket ini.
++- **Klarifikasi §C (Revisi 3, 2026-11-30):** teks lengkap pastel di Bagian 2 §C adalah salinan referensi historis yang bersifat non-otoritatif, dipertahankan utuh demi aturan append-only berkas ini; satu-satunya sumber aturan pastel yang kanonis adalah skill makefun-competitive-agent. Klarifikasi ini tidak menghapus atau mengubah catatan lama apa pun.
