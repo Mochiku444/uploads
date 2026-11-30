@@ -79,6 +79,16 @@ Atas otorisasi eksplisit Rama, paket ini telah dipasang ke `~/workspace/custom-s
 
 Audit dokumentasi sesudah pemasangan mencatat dua hal. (1) **Label DRAF**: header ketiga file SKILL.md masih memuat kata-kata pra-pemasangan "(DRAFT — prepared for review; not installed until the user approves)"; kata-kata itu sengaja dipertahankan byte-per-byte karena mengubahnya akan mengubah MD5 file aktif yang terverifikasi — status resmi ketiga skill adalah **TERPASANG / AKTIF** sebagaimana dicatat di sini, di VERIFICATION.md, dan di AUDIT-REPORT.md §11. (2) **Jumlah baris**: jumlah resmi adalah 220 / 333 / 521 baris (sama dengan hitung newline maupun baris logis, dan sama pada file aktif maupun salinan GitHub yang MD5-nya identik); angka berbeda di GitHub adalah metrik tampilan baris non-kosong (sloc 162 / 217 / 386), bukan perbedaan isi. Rincian: AUDIT-REPORT.md §11.
 
+## Patch Status & Klarifikasi — 2026-11-30 (atas perintah Rama)
+
+Patch minimal pada ketiga skill terpasang (dicerminkan ke salinan paket; nomor versi tidak berubah; tidak ada aturan yang dihapus):
+
+1. **Status header**: "(DRAFT — prepared for review; not installed until the user approves)" → "(FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization)" di ketiga skill. (Ini menyelesaikan catatan label DRAF pada bagian Instalasi di atas.)
+2. **winner-research §5**: paragraf klarifikasi kewenangan pembaruan Knowledge Base — hanya melalui Activation A/B yang sah; di luar aktivasi tidak ada riset/perubahan KB; temuan lama tidak pernah dihapus atau ditimpa.
+3. **game-development §9**: paragraf klarifikasi cakupan Pastel Color System — proyek game/UI/visual saja; tidak dipaksakan ke bounty teks; palet sesuai tema dan bervariasi (jangan selalu ungu); oranye bukan default.
+
+MD5 sesudah patch: competitive-agent `10ae3d68…` (220 baris), winner-research `1ba56876…` (335 baris), game-development `2e876874…` (523 baris). Audit menyeluruh yang menyertai patch ini (integritas Knowledge Base read-only: utuh; verifikasi checksum manifest: cocok; konsistensi antar-skill: lulus) dirinci di AUDIT-REPORT.md §12 dan VERIFICATION.md.
+
 ---
 
 ## 1. makefun-competitive-agent — SKILL.md
