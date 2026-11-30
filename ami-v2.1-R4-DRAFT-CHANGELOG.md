@@ -73,6 +73,12 @@ Dua koreksi dokumentasi diterapkan setelah Rama memeriksa R4; isi aturan tidak b
 
 Checksum game-development diperbarui (lihat VERIFICATION.md) dan kedua diff game-development dibuat ulang; angka diff tidak berubah (+71/−12 kanonis, +32/−1 dari Revisi 3).
 
+## Instalasi — 2026-11-30 (TERPASANG / AKTIF)
+
+Atas otorisasi eksplisit Rama, paket ini telah dipasang ke `~/workspace/custom-skills/`: competitive-agent v2.1.0 (R3), winner-research v2.1.0 (R3), game-development v2.1.1 (R4) — MD5 terverifikasi satu per satu (`9ba95a6f…`, `d8ef5b92…`, `bf902855…`), uji asap lulus, Knowledge Base aktif tidak berubah, backup & rollback pra-v2.1 tetap utuh.
+
+Audit dokumentasi sesudah pemasangan mencatat dua hal. (1) **Label DRAF**: header ketiga file SKILL.md masih memuat kata-kata pra-pemasangan "(DRAFT — prepared for review; not installed until the user approves)"; kata-kata itu sengaja dipertahankan byte-per-byte karena mengubahnya akan mengubah MD5 file aktif yang terverifikasi — status resmi ketiga skill adalah **TERPASANG / AKTIF** sebagaimana dicatat di sini, di VERIFICATION.md, dan di AUDIT-REPORT.md §11. (2) **Jumlah baris**: jumlah resmi adalah 220 / 333 / 521 baris (sama dengan hitung newline maupun baris logis, dan sama pada file aktif maupun salinan GitHub yang MD5-nya identik); angka berbeda di GitHub adalah metrik tampilan baris non-kosong (sloc 162 / 217 / 386), bukan perbedaan isi. Rincian: AUDIT-REPORT.md §11.
+
 ---
 
 ## 1. makefun-competitive-agent — SKILL.md
