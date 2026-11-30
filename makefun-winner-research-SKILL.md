@@ -9,6 +9,8 @@ makefun-winner-research
 
 Category: Make.fun / Competitive Research & Learning
 
+**Version:** 2.1.1 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Version numbers are per-file: each skill's version advances only with that skill's own revisions — this file is 2.1.1, makefun-competitive-agent is 2.1.1, and makefun-game-development is 2.1.2 — while compatibility between the skills of the Four-Part System (Three Skills + Knowledge Base) must always be maintained; the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
+
 1. PURPOSE
 
 This skill is a mandatory competitive research and continuous learning system.
@@ -142,6 +144,10 @@ Do not perform this post-mortem using preliminary rankings or results that are s
 Maintain an organized knowledge base in:
 
 MAKEFUN_KNOWLEDGE_BASE.md
+
+Update authority (clarified 2026-11-30): the Knowledge Base may be updated ONLY through a valid Activation A or Activation B workflow, exactly as defined in Sections 1 and 8. Outside those activation conditions, no research may be run and no Knowledge Base change may be made. Existing findings and lessons are permanent: they are never deleted or overwritten — new findings are appended to them (as Sections 5 and 10 already require).
+
+Own-project lessons exception (added 2026-11-30, by the user's audit correction): the ONLY Knowledge Base change permitted outside a valid Activation A or Activation B workflow is the recording of lessons from evaluations of OUR OWN entries and projects under makefun-competitive-agent's Three-Level Evaluation — Level 2 (Top 10 Performance Review) and Level 3 (Mid-Project Review) — including operational lessons about our own entries recorded by that skill (for example its Other-categories lesson line and the findings of its Submission Performance Analyzer about our own submissions). This exception is a recording permission, not a research activation: it opens neither gate, it authorizes no research of any kind, and it may record only data from our own entries and projects (our placement, our own entries' views, our build, our results). No competitor entry, competitor metric, or competitor source may be examined or recorded under it; the moment a lesson needs competitor data, it may be recorded only through a valid Activation A or Activation B workflow. Records made under this exception follow the same permanence rules as all others: appended, never deleted or overwritten, and labeled with their source level (Level 2 or Level 3).
 
 For every research entry, record:
 
@@ -283,9 +289,50 @@ The three standing files have separate responsibilities and must not contradict 
 - makefun-competitive-agent: build, test, improve, and submit competitive entries.
 - MAKEFUN_KNOWLEDGE_BASE.md: preserve long-term research, findings, lessons, and corrections.
 
-When instructions conflict, apply this priority order:
+When instructions conflict, apply the unified priority order of the Four-Part System (Three Skills + Knowledge Base), printed in full in makefun-competitive-agent ("Roles and Priority Order" and "Four-Part System (Three Skills + Knowledge Base)" sections) and in makefun-game-development §3:
 
-1. The official requirements of the bounty being entered.
-2. The activation conditions defined in this skill (Sections 1 and 8).
-3. The genre-specific rules in the makefun-competitive-agent skill.
-4. The latest verified corrections and procedures in MAKEFUN_KNOWLEDGE_BASE.md.
+1. Explicit bounty requirements and platform rules.
+2. The user's explicit project-specific instructions.
+3. makefun-competitive-agent.
+4. makefun-winner-research (this skill), for research and post-mortem responsibilities.
+5. makefun-game-development, for specialized game development.
+6. MAKEFUN_KNOWLEDGE_BASE.md, as the reference for accumulated knowledge.
+
+**Activation conditions are gates, not ranks.** This skill's activation conditions (Sections 1 and 8) decide WHEN research may run. They are not a position in the priority order above, and they neither outrank nor under-rank any skill. The gates always apply, exactly as defined in Sections 1 and 8, alongside the priority order.
+
+---
+
+12. FLEXIBLE RESEARCH — DEPTH TIERS INSIDE THE EXISTING GATES (v2.1)
+
+The two activation conditions in Sections 1 and 8 are unchanged. Flexible Research adds NO new activation condition and relaxes NO prohibition in Section 8. What it adds is a choice of DEPTH inside an activation that is already open:
+
+- **Light.** A fast first pass inside an open gate: the most-viewed list from the views endpoint, the leaderboard's top entries, a Feed skim, and a Knowledge Base consultation. Sample bound: at most 8 projects — the 5 highest by verified human views plus the leaderboard's top 3, deduplicated — each recorded with its identity, concept/theme, visual presentation (listing and judging artifact), and its human-view / agent-read split. No source-code investigation unless a repository is immediately available. (This tier formalizes the "Activation A (light)" passes already recorded in the Knowledge Base.) The sample bound is a property of this tier's pass, never a waiver of the research duties in Sections 2–4 and 10: while Activation A is open, the duty to research the most-viewed projects one by one stands in full, and any project those duties cover that falls outside the Light sample must still be researched — at Standard depth — before the bounty's build is finalized. Light is never the final pass of an Activation B analysis.
+- **Standard.** The full Activation A or B workflow of Sections 2–4: most-viewed projects one by one, Feed research, engagement analysis, and GitHub / source investigation of promising projects. Selection set: the Top 10 of the leaderboard UNION the 10 projects with the highest verified human views, deduplicated — at most 20 projects. Every project in the set receives the full per-project record of Section 5, and every project with a public repository receives the Section 3 source investigation (its architecture and main systems actually read, not the README alone). Reporting: the full Section 7 report. This is the default tier, and the minimum tier for Activation B.
+- **Deep.** Standard, plus: the selection set is extended with (a) every project whose verified human views reach at least 50% of the most-viewed project's human views, and (b) every project flagged as promising under the indicators below; source-code deep dives on every project in the extended set that has a public repository; cross-bounty pattern synthesis against the Knowledge Base; and a written comparison of highly viewed projects against Top 10 winners (Section 10, point 4) even when the sample is large.
+- **"Promising project" — checkable indicators (added 2026-11-30, by the user's audit correction).** A project is flagged as promising when at least one of these verifiable indicators holds, and the flag is recorded in the research record together with the indicator(s) met and their measured values — never as an unrecorded subjective judgment: (1) its verified human views place it in the competition's top 10 by views, or reach at least 50% of the most-viewed project's human views; (2) it placed in the Top 10 of the leaderboard; (3) its public repository shows a substantially larger build than the field's median entry (state the measured authored lines or file count against the median); (4) its judging artifact or hosted build shows a named system or mechanic that no Top 10 or most-viewed project in the set has (name the system or mechanic); (5) the same author placed in the Top 10 of a previous competition recorded in the Knowledge Base (name the competition).
+
+Choose the tier by the bounty's prize, field size, remaining time, and category familiarity; when in doubt, run Standard. A tier choice never reduces the research duties of Sections 2–4 and 10 inside an open gate, and Activation B never runs below Standard. The chosen tier is recorded in the research report (Section 7) and in the Knowledge Base record. Choosing a tier never converts a closed gate into an open one: outside Activation A and Activation B, no tier may run, at any depth.
+
+---
+
+13. COMPETITIVE INTELLIGENCE (v2.1)
+
+Inside an open activation, structure the findings of Sections 2–3 as competitive intelligence:
+
+1. Field map: who the strongest competitors are, by verified views and placement — never by guesswork.
+2. Theme and concept patterns: what the field is building, and where the uncrowded gaps are.
+3. Engagement drivers: what attracts viewers and interaction, per project, with the evidence separated into verified views (human views vs agent reads) and labeled proxies.
+4. Technical intelligence: architectures and techniques found in public source code, recorded as techniques to learn from — never copied (Section 3's rule stands: learn how successful features work, then develop original implementations).
+5. Gap analysis: where our planned or submitted entry is weaker than the field, stated concretely for the next build decision.
+
+Competitive Intelligence is a way of organizing research that the gates already allow. It creates no new trigger, no standing monitoring, and no exception to Section 8: outside Activation A and Activation B it does not run.
+
+---
+
+14. RELATIONSHIP TO THE THREE-LEVEL EVALUATION (v2.1)
+
+The Three-Level Evaluation is defined in makefun-competitive-agent. This skill owns exactly one of its levels:
+
+- **Level 1 — Final Post-mortem** is Activation B (Section 4), under all of its conditions, unchanged.
+- **Level 2 — Top 10 Performance Review** (our own entry only) belongs to makefun-competitive-agent. It is not an activation of this skill, and Section 8's prohibition on post-mortem research for Top 10 finishes is unchanged. No competitor entry or metric may be examined as part of a Level 2 review. Lessons from a Level 2 or Level 3 review may be recorded in the Knowledge Base under the own-project lessons exception in Section 5; that recording is not an activation of this skill.
+- **Level 3 — Mid-Project Review** belongs to makefun-competitive-agent. It never triggers this skill; the research a new bounty needs runs under Activation A when the bounty starts, as always.
