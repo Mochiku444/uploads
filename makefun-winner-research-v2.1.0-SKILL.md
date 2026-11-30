@@ -9,7 +9,7 @@ makefun-winner-research
 
 Category: Make.fun / Competitive Research & Learning
 
-**Version:** 2.1.0 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (DRAFT — prepared for review; not installed until the user approves). Versioning is aligned across the three skills of the Four-Part System (Three Skills + Knowledge Base); the Knowledge Base carries the same edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
+**Version:** 2.1.0 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Versioning is aligned across the three skills of the Four-Part System (Three Skills + Knowledge Base); the Knowledge Base carries the same edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
 
 1. PURPOSE
 
@@ -144,6 +144,8 @@ Do not perform this post-mortem using preliminary rankings or results that are s
 Maintain an organized knowledge base in:
 
 MAKEFUN_KNOWLEDGE_BASE.md
+
+Update authority (clarified 2026-11-30): the Knowledge Base may be updated ONLY through a valid Activation A or Activation B workflow, exactly as defined in Sections 1 and 8. Outside those activation conditions, no research may be run and no Knowledge Base change may be made. Existing findings and lessons are permanent: they are never deleted or overwritten — new findings are appended to them (as Sections 5 and 10 already require).
 
 For every research entry, record:
 
