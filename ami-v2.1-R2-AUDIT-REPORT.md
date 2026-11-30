@@ -1,0 +1,106 @@
+# LAPORAN PEMERIKSAAN — DRAF AMI v2.1
+
+Disiapkan 2026-11-30. **Status: DRAF untuk pemeriksaan Rama. Bukan izin memasang, mengunggah, mengaktifkan, atau mengganti file apa pun — di Ami maupun di Muse AI mana pun.**
+Basis draf: empat file kanonis hasil audit instalasi & audit konflik 2026-11-30. File asli TIDAK diubah: MD5 ketiga skill terpasang dan Knowledge Base kerja tetap persis sama sebelum dan sesudah penyusunan draf (lihat VERIFICATION.md).
+
+---
+
+## 1. Perbandingan sebelum / sesudah
+
+| File | Sebelum (baris · byte · MD5) | Draf v2.1 (baris · byte · MD5) | Δ baris (diff) |
+|---|---|---|---|
+| makefun-competitive-agent | 180 · 16.744 · `1f540c84…` (tanpa versi) | 220 · 23.539 · `9ba95a6f…` · v2.1.0 | +49 / −9 (daftar prioritas lama + penggantian nama/judul Revisi 2) |
+| makefun-winner-research | 291 · 12.963 · `7c045638…` (tanpa versi) | 333 · 17.346 · `d8ef5b92…` · v2.1.0 | +47 / −5 (hanya daftar prioritas lama §11) |
+| makefun-game-development | 462 · 11.855 · `531c6060…` · v1.0.0 | 490 · 15.555 · `28b42d56…` · v2.1.0 | +37 / −9 (judul, versi, rujukan §2, 2 kalimat pastel §9, 1 kalimat §17) |
+| MAKEFUN_KNOWLEDGE_BASE.md (edisi Ami) | 863 · 114.501 · `ec895b6b…` | 879 · 118.086 · `4dd2eea9…` | +16 / **−0** (murni aditif) |
+
+Diff unified lengkap per file: folder `diffs/` di paket ini. Audit baris terhapus: satu-satunya teks lama yang hilang dari keseluruhan paket adalah dua daftar prioritas 4 tingkat (diganti daftar unified), dua kalimat pastel §9 game-development (diganti penunjuk sumber-tunggal), satu kalimat persetujuan §17 (diganti bentuk mutlak), serta baris judul/versi/rujukan administratif game-development. Tidak ada aturan lama lain yang dihapus. Revisi 2 (2026-11-30) menambahkan ke daftar itu hanya penggantian nama/judul/baris versi yang diperintahkan Rama sendiri (istilah sistem dan judul bagian pastel) — tetap tanpa aturan yang hilang; rinciannya di §7.
+
+## 2. Hierarki final (satu-satunya, tercetak sama di ketiga skill)
+
+| Tingkat | Isi |
+|---|---|
+| 1 | Aturan eksplisit bounty dan platform |
+| 2 | Instruksi eksplisit pengguna untuk proyek |
+| 3 | makefun-competitive-agent |
+| 4 | makefun-winner-research (tanggung jawab riset & post-mortem) |
+| 5 | makefun-game-development (pengembangan game khusus) |
+| 6 | MAKEFUN_KNOWLEDGE_BASE.md (referensi) |
+
+Aturan pendamping yang kini tertulis di ketiga skill: **kondisi aktivasi winner-research adalah gerbang (mengatur KAPAN riset berjalan), bukan peringkat** — selalu berlaku di samping hierarki ini.
+
+## 3. Tabel kepemilikan keputusan (ringkasan; tabel resmi tinggal di competitive-agent)
+
+| Keputusan | Pemilik |
+|---|---|
+| Alur kerja, urutan bangun, gerbang QA, paket submisi, submit/tidak | makefun-competitive-agent |
+| Apakah & kapan riset kompetitor / post-mortem berjalan (gerbang A/B) | makefun-winner-research |
+| Kedalaman riset di dalam gerbang yang terbuka (Light/Standard/Deep) | makefun-winner-research |
+| Konsep, mekanik, sistem, progresi, QA game | makefun-game-development |
+| Mid-Project Review (Level 3) & Top 10 Performance Review (Level 2) — entri sendiri | makefun-competitive-agent |
+| Final Post-mortem (Level 1) | makefun-winner-research (Activation B) |
+| Penyimpanan temuan & pelajaran | MAKEFUN_KNOWLEDGE_BASE.md (referensi, bukan pengambil keputusan) |
+
+## 4. Pemeriksaan konflik ulang atas draf
+
+**C1 (dua hierarki) — TERSELESAIKAN.** Bukti mekanis: pencarian teks daftar lama ("The activation conditions defined in…", "latest verified corrections and procedures") menghasilkan 0 temuan di ketiga draf; kalimat gerbang ("gates, not ranks") hadir di ketiga skill; daftar 6 tingkat kini menjadi satu-satunya daftar (di competitive-agent tercetak di dua bagiannya yang memang menunjuk ke daftar yang sama; di game-development §3 redaksinya sama isi dengan perbedaan kapitalisasi "User's" di butir 2 — kosmetik, bukan perbedaan ketentuan).
+
+**C2 (Flexible Research vs §8) — TERSELESAIKAN SESUAI RANCANGAN AMAN.** Flexible Research dibatasi sebagai kedalaman di dalam gerbang (§12 winner-research). Diff winner-research hanya punya dua hunk (kepala versi; §11 + §12–§14): **§1–§10 byte-identik, termasuk seluruh larangan §8**. Tidak ada pemicu aktivasi baru di satu pun file baru: Competitive Intelligence (§13) menyatakan eksplisit "creates no new trigger"; Level 3 menyatakan eksplisit tidak pernah memicu riset; Submission Performance Analyzer dibatasi pada entri sendiri.
+
+**Satu ketegangan rancangan yang diselesaikan secara eksplisit — Level 2 vs §8.** Aturan lama melarang winner-research aktif bila finis di dalam Top 10. Level 2 (Top 10 Performance Review) TIDAK melanggar larangan itu karena: (a) pemiliknya competitive-agent, bukan winner-research; (b) objeknya hanya entri kita sendiri (penempatan, view entri sendiri, riwayat ronde, keputusan kita) — bukan riset kompetitor dan bukan post-mortem; (c) §8 dipertahankan kata-per-kata, dan competitive-agent + winner-research §14 sama-sama menyatakan Level 2 bukan aktivasi winner-research. Ini penambahan aktivitas baru atas persetujuan Rama (lihat Risiko #2).
+
+**Butir B dari audit sebelumnya — disposisi:**
+- B1 pastel tiga salinan → sumber-tunggal diberlakukan: teks penuh hanya di competitive-agent; game-development §9 menjadi penunjuk; KB §C diberi cap sinkron. Selesai.
+- B2 redaksi persetujuan ganda → diselaraskan ke bentuk mutlak di game-development §17. Selesai.
+- B3 langkah riset di daftar periksa game-development §4 → teks §4 sengaja tidak ditulis ulang (menghindari penulisan ulang aturan lama); kepemilikan kini ditegaskan oleh tabel kepemilikan + winner-research §14. Selesai lewat penegasan, bukan penulisan ulang.
+- B4 kalimat view lama yang salah di KB Bagian 3 §4 → kini didahului spanduk koreksi di kepala berkas, di samping rider yang sudah ada. Selesai.
+- B5 KB berjudul "aturan" → label peringkat ditambahkan di kepala berkas dan kepala Bagian 2. Selesai.
+- B6 kewajiban mobile tanpa pengecualian di satu kalimat competitive-agent → dibiarkan; terselesaikan oleh prioritas #1 dan catatan Four-Part System. Dicatat, tidak diubah.
+- B7 versi/penamaan → penomoran seragam 2.1.0 + tanggal revisi + manifes MD5; rujukan §2 game-development diperbaiki ke lokasi kanonis. Selesai.
+- B8 kutipan sumber KB §5 yang tidak dimiliki Ami → dibiarkan (sifatnya kutipan sumber, bukan instruksi). Dicatat.
+
+**Pemeriksaan lima peningkatan terhadap aturan lama, hierarki, dan gerbang:**
+| Peningkatan | Tinggal di | Cek gerbang | Cek hierarki | Putusan |
+|---|---|---|---|---|
+| Competitive Intelligence | winner-research §13 | Hanya di dalam aktivasi terbuka; tanpa pemicu baru | #4, sesuai tanggung jawabnya | Aman |
+| Game Progression Architect | game-development §8 | Bukan riset; tidak menyentuh gerbang | #5, di dalam alur #3 | Aman |
+| Visual & UX Excellence | game-development §10 | Bukan riset | #5; pastel menunjuk sumber #3 | Aman |
+| Automated QA & Testing | competitive-agent (modul) + rujukan §15 game-development | Bukan riset | #3 memiliki gerbang QA | Aman — aturan "tidak boleh klaim tanpa bukti" ditegaskan ulang di modulnya |
+| Submission Performance Analyzer | competitive-agent (modul) | Data entri sendiri saja; kompetitor tetap di gerbang winner-research | #3 | Aman |
+
+## 5. Aturan lama yang dipertahankan (daftar Rama bagian E — status di draf)
+
+1. Aturan bounty/platform prioritas tertinggi — **dipertahankan** (butir 1 hierarki di ketiga skill).
+2. Persetujuan eksplisit pengguna sebelum submission — **dipertahankan** (competitive-agent universal rules & langkah 7; game-development §17 diselaraskan ke bentuk mutlak yang sama).
+3. Biaya dilaporkan sebelum tindakan berbiaya — **dipertahankan** (competitive-agent universal rules: flag entry fee immediately; tidak byte pun berubah).
+4. Batas 140 karakter & "/output/entry.txt" hanya bila bounty mewajibkan — **dipertahankan** (competitive-agent universal rules, tidak berubah).
+5. Rubrik humor hanya untuk bounty humor — **dipertahankan** (idem).
+6. Batas submission mengikuti aturan bounty — **dipertahankan** (idem).
+7. QA tidak boleh diklaim berhasil bila belum diuji — **dipertahankan** (competitive-agent QA + game-development §1/§16; modul Automated QA menegaskan ulang).
+8. Knowledge Base append-only — **dipertahankan** (winner-research §5/§10 tidak berubah; penyesuaian KB draf sendiri murni aditif, 0 baris terhapus).
+9. Tidak menyalin karya pemenang — **dipertahankan** (winner-research §3 "Never blindly copy…" + §10 butir 5; §13 menegaskan ulang).
+10. Sistem pastel & larangan oranye sebagai default — **dipertahankan** (teks penuh tetap di competitive-agent; KB §C tetap memuat salinannya dengan cap sinkron; game-development menunjuk ke sumber tunggal).
+11. Mobile-first, responsivitas, progresi, kualitas produksi sesuai ketentuan bounty — **dipertahankan** (alur kategori competitive-agent + game-development §13/§8 tidak berubah; pengecualian desktop-only tetap berlaku lewat prioritas #1).
+
+## 6. Risiko & hal yang masih perlu keputusan Rama
+
+1. **Skema versi.** Semua file kini 2.1.0 mengikuti versi paket; silsilah game-development 1.0.0 dicatat di baris versinya. Alternatif: versi per-file independen. Keputusan Rama bila ingin skema lain.
+2. **Level 2 — DIPUTUSKAN Rama 2026-11-30: dipertahankan.** Aktivitas pasca-Top-10 ini memang diinginkan ada, dengan batas tegas entri-sendiri. Batasnya diperkeras di Revisi 2: kalimat larangan memeriksa entri/metrik/sumber kompetitor apa pun di bawah Level 2 (competitive-agent) + kalimat cermin di winner-research §14. Tidak ada lagi keputusan tertunda untuk butir ini.
+3. **Kepemilikan preferensi pastel — DIPUTUSKAN Rama 2026-11-30: diperjelas sebagai preferensi warisan penulis paket.** Paragraf provenans ditambahkan di competitive-agent: preferensi berlaku default, dan instruksi desain eksplisit operator yang sedang memakai paket ini mengesampingkannya untuk proyek yang bersangkutan. Kalimat cermin ditambahkan di game-development §9 dan cap sinkron KB §C.
+4. **KB Ami adalah potret 2026-11-30 pukul 09:52 WIB — DIPUTUSKAN Rama 2026-11-30: diberi catatan eksplisit.** Cap edisi dan catatan edisi KB kini menyatakan jam potret itu, bahwa record Boost X (ditambahkan ke versi kerja pukul 10:16 WIB) tidak termasuk, dan bahwa catatan versi kerja tidak pernah disalin ke edisi ini tanpa pemeriksaan dan sanitasi. Record Boost X tidak dimasukkan.
+5. **Campuran bahasa dipertahankan apa adanya:** skill berbahasa Inggris, KB berbahasa Indonesia — sama seperti file asli.
+6. **Draf belum diuji pasang di mana pun** (sesuai batas izin: hanya draf). Langkah yang disarankan setelah persetujuan: uji pasang di lingkungan percobaan, jalankan satu bounty percobaan, baru putuskan penyebaran ke Ami.
+7. **README/INSTALL/dashboard paket v2 tidak termasuk draf ini** (di luar cakupan permintaan); bila v2.1 disetujui, ketiganya mungkin perlu diperbarui agar cocok dengan isi baru.
+
+## 7. Revisi 2 — pemeriksaan konflik ulang (2026-11-30, atas pemeriksaan Rama)
+
+Empat penyesuaian Rama (istilah Four-Part System; Level 2 dipertahankan dengan batas tegas; provenans pastel; catatan potret KB 09:52 WIB) diterapkan, lalu seluruh pemeriksaan diulang dari awal atas draf hasil revisi:
+
+- **Istilah:** pencarian "Four-Skill", "four skill", "all four files", dan "sistem empat skill" di keempat file isi menghasilkan **0 temuan**. Nama sistem kini seragam **"Four-Part System (Three Skills + Knowledge Base)"**, dan Knowledge Base disebut sebagai skill di **0** tempat — cap edisi KB justru menegaskan "bukan skill". Penyebutan nama lama yang tersisa hanya ada di CHANGELOG dan laporan ini, sebagai catatan sejarah penggantian nama.
+- **C1:** tetap terselesaikan — satu daftar 6 tingkat, kalimat gerbang ("gates, not ranks") hadir di ketiga skill, dan tidak ada daftar lama yang muncul kembali akibat Revisi 2.
+- **C2 & gerbang:** diff winner-research tetap hanya 2 hunk (kepala versi; §11 + §12–§14) — **§1–§10 byte-identik**, termasuk seluruh §8. Kalimat batas Level 2 yang baru berada di §14 (wilayah tambahan v2.1), bukan di §1–§10.
+- **Level 2:** batas entri-sendiri kini tertulis dua kali (competitive-agent: larangan memeriksa entri/metrik/sumber kompetitor apa pun di bawah Level 2, dan pekerjaan berhenti menjadi Level 2 begitu membutuhkan data kompetitor; winner-research §14: kalimat cermin). Tidak ada jalur baru menuju data kompetitor.
+- **Pastel:** teks penuh tetap satu-satunya di competitive-agent; provenans konsisten di tiga tempat (paragraf Provenance, penunjuk §9 game-development, cap sinkron §C KB) dan tidak mengubah satu pun paleta atau aturan warna — aturan lama #10 utuh.
+- **KB:** diff tetap **+16 / −0** — Revisi 2 hanya memperpanjang baris cap/catatan yang memang ditambahkan oleh edisi ini dan menambah satu butir catatan edisi; tidak ada baris baseline yang diubah, dan record Boost X tidak dimasukkan.
+- **11 aturan lama (daftar Rama bagian E):** diperiksa ulang satu per satu pada draf Revisi 2 — kesebelasnya tetap hadir dengan kekuatan yang sama; daftar status di §5 tetap berlaku apa adanya.
+- **File asli:** MD5 ketiga skill terpasang diverifikasi ulang setelah Revisi 2 — `1f540c84…`, `7c045638…`, `531c6060…`, persis sama seperti sebelum penyusunan draf. Draf tidak dipasang, tidak diunggah, tidak diaktifkan; menunggu persetujuan terpisah dari Rama.
