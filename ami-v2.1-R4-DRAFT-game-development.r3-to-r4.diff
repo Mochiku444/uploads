@@ -1,0 +1,65 @@
+--- /home/hatch/workspace/your_files/ami-v2.1-draft/skills-transfer-package-ami-v2.1-DRAFT/01-skills/makefun-game-development/SKILL.md	2026-11-30 12:03:26.323514227 +0700
++++ /home/hatch/workspace/your_files/ami-v2.1-r4-draft/skills-transfer-package-ami-v2.1-R4-DRAFT/01-skills/makefun-game-development/SKILL.md	2026-11-30 19:39:59.718063249 +0700
+@@ -5,7 +5,7 @@
+ 
+ # makefun-game-development
+ 
+-**Version:** 2.1.0 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (DRAFT — prepared for review; not installed until the user approves). Supersedes 1.0.0; version numbering aligned across the three skills of the Four-Part System (Three Skills + Knowledge Base) on 2026-11-30, and the Knowledge Base carries the same edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
++**Version:** 2.1.1 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 R4 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Supersedes 1.0.0. Version numbers are per-file: each skill's version advances with its own revisions — this file is 2.1.1, while makefun-competitive-agent and makefun-winner-research remain 2.1.0 (unchanged since R3); the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md. **R4 revision note (2026-11-30):** this file alone advances to 2.1.1 — it adds the Mobile Control UX — Dynamic Floating Joystick standard (Section 10) and the Control Testing requirements (Section 15), integrated from the verified WHISPERS OF THE DEEP v1.1.0 training project. No R3 rule was removed or weakened; the other two skills and the Knowledge Base are unchanged from R3.
+ 
+ ## 1. Mission
+ 
+@@ -248,6 +248,8 @@
+ 
+ Follow the Pastel Color System in makefun-competitive-agent (its "UI Design — Pastel Color System" section is the single canonical copy: the palettes, implementation rules, and restrictions live there and are not restated here). In short: never use orange as the automatic primary or accent color, and prefer soft pastel palettes when they fit the theme. The preference itself is inherited from the package author (see the provenance note in that section): an explicit design instruction from the operator currently using this package governs over it for their project.
+ 
++Scope clarification (2026-11-30): the Pastel Color System applies to game projects, user interfaces, and other visual projects; it is not forced onto text-based bounties or categories that require no visual design. Within its scope: choose pastel colors that fit the project's theme, and vary the palette from project to project — do not default to purple or repeat one combination. Orange is not a default color: use it only when it genuinely fits the theme or is explicitly requested.
++
+ The visual identity must support the game's atmosphere and concept.
+ 
+ Avoid generic layouts and repetitive visual styles.
+@@ -282,6 +284,23 @@
+ 
+ This pass complements Section 15's testing; it never replaces functional testing, and its findings are verified in the actual build, not asserted.
+ 
++### Mobile Control UX — Dynamic Floating Joystick (v2.1 R4 addition)
++
++For mobile games involving character movement, consider a Dynamic Floating Joystick as the preferred default control when it suits the genre and gameplay. This is a flexible design principle, not a mandate: do not force floating joysticks into games where fixed controls, tap-to-move, gesture controls, or another input method is more suitable.
++
++When a dynamic floating joystick is used, its expected behavior is:
++
++- The joystick appears at the player's initial touch position, and that touch position becomes the joystick origin.
++- Drag direction and magnitude control movement; the handle is clamped within its maximum radius.
++- When the finger is released, the joystick disappears and its input resets to zero.
++- The next touch can spawn the joystick at a different position.
++- The active pointer ID is tracked, so other fingers cannot interfere with movement input.
++- Multitouch support is preserved for separate action buttons (commonly placed on the opposite side of the screen).
++- Movement never stays stuck after release, orientation changes, or window resizing.
++- Desktop keyboard and mouse controls remain fully independent of the touch control scheme.
++
++Practical reference — WHISPERS OF THE DEEP v1.1.0 (training project, 2026-11-30): touching anywhere on the left half of the screen spawns the joystick at the touch point, action buttons live on the right side, an orientation change mid-drag resets the stick, and desktop keyboard/mouse play was regression-tested unchanged. That game's 42 px handle radius and its dead zone were implementation choices specific to it, not universal requirements — choose such values per game and verify them by playing.
++
+ ## 11. Animation and Audio
+ 
+ When appropriate, include:
+@@ -392,6 +411,20 @@
+ - Inconsistent styling.
+ - Missing visual feedback.
+ 
++### Control Testing (v2.1 R4 addition)
++
++For games with touch controls — and for a dynamic floating joystick in particular — actually test:
++
++- Responding or spawning at different touch positions.
++- Diagonal movement.
++- Releasing and spawning again at a new position.
++- Multitouch, including simultaneous action-button interaction.
++- Orientation changes and window resizing, during and between inputs.
++- No stuck movement after any release, rotation, or resize.
++- Desktop keyboard and mouse regression, where the game supports them.
++
++Never claim physical-device testing when only browser or emulator testing was performed; state the test environment honestly in the QA report.
++
+ Do not rely exclusively on source-code inspection when actual gameplay testing is possible.
+ 
+ See also the Automated QA & Testing module in makefun-competitive-agent for turning these checks into repeatable, scripted verification; the game-specific lists above remain the content of the checks.
