@@ -2,7 +2,7 @@
 
 Cara memeriksa: jalankan `md5sum <file>` dan bandingkan dengan tabel di bawah.
 MD5 baseline dicatat dari file kanonis terverifikasi pada audit 2026-11-30, sebelum draf disusun.
-MD5 draf dicatat dari file draf pada saat paket ini ditutup (2026-11-30; diperbarui pada Revisi 2 setelah empat penyesuaian Rama, 2026-11-30).
+MD5 draf dicatat dari file draf pada saat paket ini ditutup (2026-11-30; diperbarui pada Revisi 2 setelah empat penyesuaian Rama dan pada Revisi 3 setelah dua penyelarasan terakhir, 2026-11-30; diverifikasi ulang pada koreksi integritas 2026-11-30 — sesuai tabel checksum di bawah).
 
 ## File asli (baseline — TIDAK diubah oleh penyusunan draf)
 

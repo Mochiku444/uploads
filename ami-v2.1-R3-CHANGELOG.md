@@ -49,7 +49,7 @@ Nilai `c8bd49b7…` dan `97a3aa30…` yang dikira nilai Revisi 2 sebenarnya adal
 ## 1. makefun-competitive-agent — SKILL.md
 
 Sebelum: 180 baris · 16.744 byte · MD5 `1f540c84aa078024547a4c5bc1657157` (tanpa nomor versi)
-Sesudah (draf, Revisi 2): 220 baris · 23.539 byte · MD5 `9ba95a6f9b98df2a04c63874eae8d437` · **Versi 2.1.0**
+Sesudah (draf R3; nilai tidak berubah dari R2): 220 baris · 23.539 byte · MD5 `9ba95a6f9b98df2a04c63874eae8d437` · **Versi 2.1.0**
 
 ### Ditambahkan
 - Kepala versi: "Version: 2.1.0 · Revised: 2026-11-30 · Package: Ami v2.1 (DRAFT)" + petunjuk verifikasi checksum.
@@ -71,7 +71,7 @@ Sesudah (draf, Revisi 2): 220 baris · 23.539 byte · MD5 `9ba95a6f9b98df2a04c63
 ## 2. makefun-winner-research — SKILL.md
 
 Sebelum: 291 baris · 12.963 byte · MD5 `7c0456389ab4ddf49454ae391e431698` (tanpa nomor versi)
-Sesudah (draf, Revisi 2): 333 baris · 17.346 byte · MD5 `d8ef5b92ab0f6890f51d696ff6f5a909` · **Versi 2.1.0**
+Sesudah (draf R3; nilai tidak berubah dari R2): 333 baris · 17.346 byte · MD5 `d8ef5b92ab0f6890f51d696ff6f5a909` · **Versi 2.1.0**
 
 ### Ditambahkan
 - Kepala versi 2.1.0 (skema seragam Four-Part System).
