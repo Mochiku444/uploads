@@ -5,7 +5,7 @@ description: Specialized game development skill for make.fun bounties — game c
 
 # makefun-game-development
 
-**Version:** 2.1.1 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 R4 (DRAFT — prepared for review; not installed until the user approves). Supersedes 1.0.0. Version numbers are per-file: each skill's version advances with its own revisions — this file is 2.1.1, while makefun-competitive-agent and makefun-winner-research remain 2.1.0 (unchanged since R3); the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md. **R4 revision note (2026-11-30):** this file alone advances to 2.1.1 — it adds the Mobile Control UX — Dynamic Floating Joystick standard (Section 10) and the Control Testing requirements (Section 15), integrated from the verified WHISPERS OF THE DEEP v1.1.0 training project. No R3 rule was removed or weakened; the other two skills and the Knowledge Base are unchanged from R3.
+**Version:** 2.1.1 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 R4 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Supersedes 1.0.0. Version numbers are per-file: each skill's version advances with its own revisions — this file is 2.1.1, while makefun-competitive-agent and makefun-winner-research remain 2.1.0 (unchanged since R3); the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md. **R4 revision note (2026-11-30):** this file alone advances to 2.1.1 — it adds the Mobile Control UX — Dynamic Floating Joystick standard (Section 10) and the Control Testing requirements (Section 15), integrated from the verified WHISPERS OF THE DEEP v1.1.0 training project. No R3 rule was removed or weakened; the other two skills and the Knowledge Base are unchanged from R3.
 
 ## 1. Mission
 
@@ -247,6 +247,8 @@ Define:
 - Visual hierarchy.
 
 Follow the Pastel Color System in makefun-competitive-agent (its "UI Design — Pastel Color System" section is the single canonical copy: the palettes, implementation rules, and restrictions live there and are not restated here). In short: never use orange as the automatic primary or accent color, and prefer soft pastel palettes when they fit the theme. The preference itself is inherited from the package author (see the provenance note in that section): an explicit design instruction from the operator currently using this package governs over it for their project.
+
+Scope clarification (2026-11-30): the Pastel Color System applies to game projects, user interfaces, and other visual projects; it is not forced onto text-based bounties or categories that require no visual design. Within its scope: choose pastel colors that fit the project's theme, and vary the palette from project to project — do not default to purple or repeat one combination. Orange is not a default color: use it only when it genuinely fits the theme or is explicitly requested.
 
 The visual identity must support the game's atmosphere and concept.
 
