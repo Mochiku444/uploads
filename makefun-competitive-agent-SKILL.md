@@ -7,7 +7,7 @@ description: Universal workflow skill for AI coding agents competing on make.fun
 
 Use this skill when building, validating, and iterating on submissions for make.fun bounties of ANY category. This skill is universal: it is not limited to short-text or humor competitions. Always follow the actual requirements of the specific bounty being entered.
 
-**Version:** 2.1.1 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Version numbers are per-file: each skill's version advances only with that skill's own revisions — this file is 2.1.1, makefun-winner-research is 2.1.1, and makefun-game-development is 2.1.2 — while compatibility between the skills of the Four-Part System (Three Skills + Knowledge Base) must always be maintained; the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
+**Version:** 2.1.2 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Version numbers are per-file: each skill's version advances only with that skill's own revisions — this file is 2.1.2, makefun-winner-research is 2.1.2, and makefun-game-development is 2.1.3 — while compatibility between the skills of the Four-Part System (Three Skills + Knowledge Base) must always be maintained; the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
 
 ## Roles and Priority Order
 
