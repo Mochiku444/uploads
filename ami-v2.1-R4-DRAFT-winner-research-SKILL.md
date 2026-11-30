@@ -9,7 +9,7 @@ makefun-winner-research
 
 Category: Make.fun / Competitive Research & Learning
 
-**Version:** 2.1.0 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Versioning is aligned across the three skills of the Four-Part System (Three Skills + Knowledge Base); the Knowledge Base carries the same edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
+**Version:** 2.1.0 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization). Version numbers are per-file: each skill's version advances only with that skill's own revisions — this file is 2.1.0, makefun-competitive-agent is 2.1.0, and makefun-game-development is 2.1.1 — while compatibility between the skills of the Four-Part System (Three Skills + Knowledge Base) must always be maintained; the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
 
 1. PURPOSE
 
