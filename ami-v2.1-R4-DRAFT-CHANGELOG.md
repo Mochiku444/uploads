@@ -1,7 +1,7 @@
 # CHANGELOG — Paket Ami v2.1 (DRAF)
 
 Disiapkan 2026-11-30 atas persetujuan Rama terhadap perbaikan C1, C2, dan enam rekomendasi arsitektur dari laporan audit konflik.
-**Status: DRAF untuk pemeriksaan. Belum dipasang, belum diunggah, belum diaktifkan di mana pun.**
+**Status: DRAF untuk pemeriksaan. Belum dipasang dan belum diaktifkan; salinan file draf tersedia di GitHub (repo uploads, nama berkas berawalan `ami-v2.1-R4-DRAFT-`) untuk pemeriksaan.**
 Basis: empat file kanonis terverifikasi audit 2026-11-30. File asli tidak diubah (MD5 file asli tetap sama — lihat VERIFICATION.md).
 Diff lengkap per file tersedia di folder `diffs/` paket ini.
 
@@ -63,6 +63,15 @@ Atas perintah Rama setelah proyek training WHISPERS OF THE DEEP selesai dengan s
 - Hierarki prioritas enam tingkat, gerbang aktivasi riset, dan seluruh aturan Revisi 3 lainnya utuh; tidak ada persyaratan yang dihapus atau dilemahkan.
 - Diff kanonis game-development terhadap baseline terpasang dibuat ulang: **+71/−12** (Revisi 3: +40/−12). Diff R3→R4 disimpan terpisah sebagai `diffs/game-development.r3-to-r4.diff`.
 - Folder backup dan rollback pra-v2.1 tidak disentuh.
+
+### Koreksi dokumentasi R4 — 2026-11-30 (atas pemeriksaan Rama)
+
+Dua koreksi dokumentasi diterapkan setelah Rama memeriksa R4; isi aturan tidak berubah:
+
+1. **Header game-development**: kalimat yang menyatakan nomor versi ketiga skill selaras dihapus. Versi kini dinyatakan per-file: nomor versi tiap skill mengikuti revisi file masing-masing — game-development 2.1.1, sedangkan competitive-agent dan winner-research tetap 2.1.0.
+2. **Status pembuka changelog ini**: status "belum diunggah di mana pun" dikoreksi. Salinan draf R4 sudah diunggah ke GitHub untuk pemeriksaan; status yang benar: **belum dipasang dan belum diaktifkan; file draf tersedia untuk pemeriksaan.**
+
+Checksum game-development diperbarui (lihat VERIFICATION.md) dan kedua diff game-development dibuat ulang; angka diff tidak berubah (+71/−12 kanonis, +32/−1 dari Revisi 3).
 
 ---
 
