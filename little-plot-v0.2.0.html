@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Little Plot — a cozy gardening game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FFF6E5; --cream2:#FFF1D6;
+    --sage:#B9CBB0; --sage-deep:#7FA36F; --mint:#C9EBD9; --mint-deep:#5FA88A;
+    --sky:#C8E3F5; --sky-deep:#5B8DB8; --blush:#F3C9DC; --blush-deep:#C97B9E;
+    --ink:#43543B; --ink-soft:#6B7A5E; --earth:#776B54; --soil:#A98A68; --soil-wet:#7C6247;
+    --panel:#FFFDF6; --line:#DCE5D2;
+    --shadow:0 6px 18px rgba(90,110,80,.16);
+    --r-lg:18px; --r-md:12px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0; font-family:"Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink);
+    background:linear-gradient(180deg, var(--sky) 0%, #E4F2E4 46%, var(--cream) 100%);
+    min-height:100dvh; overflow-x:hidden;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  button{font-family:inherit; cursor:pointer; border:none; color:inherit;}
+  .hidden{display:none !important;}
+
+  /* ---------- shared ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:44px; padding:10px 20px; border-radius:999px; font-size:clamp(15px,2.4vw,17px); font-weight:700;
+    background:var(--sage-deep); color:#fff; box-shadow:var(--shadow); transition:transform .08s ease, filter .15s ease;
+  }
+  .btn:hover{filter:brightness(1.07);} .btn:active{transform:scale(.97);}
+  .btn.secondary{background:var(--panel); color:var(--ink); border:2px solid var(--sage);}
+  .btn.blush{background:var(--blush-deep);}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none;}
+  .card{background:var(--panel); border:2px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow);}
+
+  /* ---------- menu screen ---------- */
+  #menuScreen{min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:20px 14px;}
+  .menu-card{max-width:560px; width:100%; text-align:center; padding:clamp(20px,4vw,38px);}
+  .menu-card h1{margin:0 0 4px; font-size:clamp(38px,8vw,58px); letter-spacing:.5px; color:var(--ink);}
+  .menu-card h1 .leaf{color:var(--sage-deep);}
+  .tagline{margin:0 0 18px; color:var(--ink-soft); font-size:clamp(14px,2.6vw,17px);}
+  .menu-flowers{font-size:clamp(22px,5vw,30px); letter-spacing:8px; margin-bottom:16px;}
+  .menu-actions{display:flex; flex-direction:column; gap:10px; align-items:stretch; margin:18px 0 8px;}
+  .howto{text-align:left; background:var(--cream); border:2px dashed var(--sage); border-radius:var(--r-md); padding:12px 16px; margin-top:16px; font-size:14.5px; line-height:1.55;}
+  .howto b{color:var(--sage-deep);}
+  .quality-row{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; flex-wrap:wrap;}
+  .quality-row span{font-weight:700; color:var(--ink-soft); font-size:14px;}
+  .qbtn{min-height:44px; padding:8px 16px; border-radius:999px; background:var(--panel); border:2px solid var(--line); font-weight:700; font-size:14px;}
+  .qbtn.active{background:var(--mint); border-color:var(--mint-deep); color:var(--ink);}
+  .ver{margin-top:14px; font-size:12px; color:var(--ink-soft);}
+
+  /* ---------- game screen ---------- */
+  #gameScreen{min-height:100dvh; display:flex; flex-direction:column; max-width:1180px; margin:0 auto; padding:10px clamp(8px,2vw,18px) 14px;}
+  header.hud{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    background:var(--panel); border:2px solid var(--line); border-radius:var(--r-lg);
+    padding:8px 12px; box-shadow:var(--shadow); position:sticky; top:8px; z-index:30;
+  }
+  .hud .title{font-weight:800; font-size:clamp(16px,3vw,20px); margin-right:2px;}
+  .pill{display:inline-flex; align-items:center; gap:6px; background:var(--cream); border:2px solid var(--line);
+    border-radius:999px; padding:5px 12px; font-weight:700; font-size:clamp(13px,2.4vw,15px); min-height:36px;}
+  .pill .num{font-variant-numeric:tabular-nums;}
+  .pill.rank{background:var(--mint); border-color:var(--mint-deep);}
+  .hud .spacer{flex:1;}
+  .icon-btn{width:44px; height:44px; border-radius:50%; background:var(--cream); border:2px solid var(--line); font-size:19px; display:inline-flex; align-items:center; justify-content:center;}
+  .icon-btn:hover{background:var(--mint);}
+  #dayBar{height:8px; background:#E9EFE2; border-radius:99px; overflow:hidden; margin:8px 2px 0;}
+  #dayFill{height:100%; width:0%; background:linear-gradient(90deg, var(--sky-deep), var(--blush-deep)); border-radius:99px;}
+
+  main.layout{display:flex; gap:14px; margin-top:12px; align-items:flex-start; flex:1;}
+  .garden-wrap{flex:1 1 auto; min-width:0; padding:clamp(10px,2vw,18px);}
+  .garden-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+  .garden-head h2{margin:0; font-size:clamp(17px,3vw,21px);}
+  #hintBar{font-size:13.5px; color:var(--ink-soft); font-weight:600;}
+  #grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(6px,1.4vw,12px);}
+  .plot{
+    position:relative; aspect-ratio:1/1; border-radius:14px; border:3px solid #C9B18C;
+    background:linear-gradient(180deg, #B9926B, var(--soil)); overflow:hidden;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; user-select:none;
+    transition:transform .08s ease, box-shadow .15s ease; touch-action:manipulation; min-height:44px;
+  }
+  .plot:hover{box-shadow:0 0 0 3px var(--mint-deep) inset;}
+  .plot.cursor{box-shadow:0 0 0 3px var(--sky-deep) inset, var(--shadow);}
+  .plot.wet{background:linear-gradient(180deg, #8A6B4D, var(--soil-wet)); border-color:#A98A68;}
+  .plot.locked{background:repeating-linear-gradient(45deg, #D9E4CF, #D9E4CF 10px, #CFE0C2 10px, #CFE0C2 20px); border:3px dashed var(--sage-deep); flex-direction:column; gap:2px; color:var(--ink); font-weight:800; font-size:clamp(11px,2vw,13px); text-align:center; padding:4px;}
+  .plot.locked .lock-emoji{font-size:clamp(18px,3.4vw,26px);}
+  .plot .plant{font-size:clamp(26px,6vw,46px); line-height:1; filter:drop-shadow(0 2px 2px rgba(60,40,20,.25)); transition:transform .3s ease;}
+  body.q-high .plot .plant.sway{animation:sway 2.6s ease-in-out infinite;}
+  @keyframes sway{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+  .plot .stagebar{position:absolute; left:8px; right:8px; bottom:7px; height:6px; background:rgba(255,255,255,.45); border-radius:99px; overflow:hidden;}
+  .plot .stagefill{height:100%; background:var(--mint-deep); width:0%; border-radius:99px;}
+  .plot .moistbar{position:absolute; left:8px; right:8px; bottom:16px; height:5px; background:rgba(255,255,255,.35); border-radius:99px; overflow:hidden;}
+  .plot .moistfill{height:100%; background:var(--sky-deep); width:0%; border-radius:99px;}
+  .plot .badge{position:absolute; top:5px; right:6px; font-size:15px; animation:bob 1s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+  .plot .ready-tag{position:absolute; top:5px; left:6px; background:var(--blush-deep); color:#fff; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:99px; letter-spacing:.4px;}
+  .plot.mature{border-color:var(--blush-deep); box-shadow:0 0 0 3px var(--blush) inset;}
+
+  aside.side{flex:0 0 300px; width:300px; display:flex; flex-direction:column; gap:12px;}
+  .side .card{padding:12px 14px;}
+  .side h3{margin:0 0 8px; font-size:15.5px; letter-spacing:.3px;}
+  .seed-card{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--cream); border:2px solid var(--line);
+    border-radius:var(--r-md); padding:8px 10px; margin-bottom:8px; min-height:56px; transition:border-color .12s ease, background .12s ease;}
+  .seed-card:hover{border-color:var(--sage-deep);}
+  .seed-card.selected{border-color:var(--mint-deep); background:var(--mint);}
+  .seed-card .crop-emoji{font-size:26px;}
+  .seed-card .info{flex:1; min-width:0;}
+  .seed-card .name{font-weight:800; font-size:14.5px;}
+  .seed-card .sub{font-size:12px; color:var(--ink-soft); font-weight:600;}
+  .seed-card .own{font-weight:800; font-size:13px; background:var(--panel); border:2px solid var(--line); border-radius:99px; padding:2px 9px;}
+  .buy-btn{min-height:44px; padding:8px 12px; border-radius:99px; background:var(--sage-deep); color:#fff; font-weight:800; font-size:13px; white-space:nowrap;}
+  .buy-btn:disabled{opacity:.45; cursor:not-allowed;}
+  .up-row{display:flex; align-items:center; gap:10px; background:var(--cream); border:2px solid var(--line); border-radius:var(--r-md); padding:8px 10px; margin-bottom:8px; min-height:56px;}
+  .up-row .info{flex:1;} .up-row .name{font-weight:800; font-size:14px;} .up-row .sub{font-size:12px; color:var(--ink-soft); font-weight:600;}
+  .quest{display:flex; gap:9px; align-items:flex-start; padding:7px 2px; border-bottom:1px dashed var(--line); font-size:13.5px;}
+  .quest:last-child{border-bottom:none;}
+  .quest .qicon{font-size:16px; line-height:1.2;}
+  .quest .qtext{flex:1;} .quest .qprog{font-weight:800; color:var(--sky-deep); white-space:nowrap;}
+  .quest.done{opacity:.55;} .quest.done .qtext{text-decoration:line-through;}
+  footer.keys{margin-top:12px; text-align:center; font-size:12.5px; color:var(--ink-soft); font-weight:600; padding:0 8px;}
+
+  /* ---------- v0.2.0 additions: focus, journal, confirm, water feedback ---------- */
+  :focus-visible{outline:3px solid var(--sky-deep); outline-offset:2px; border-radius:8px;}
+  .seed-card:focus-visible, .plot:focus-visible{outline:3px solid var(--sky-deep); outline-offset:2px;}
+  .plot.cursor{box-shadow:0 0 0 3px var(--sky-deep) inset, 0 0 0 5px rgba(200,227,245,.85), var(--shadow);}
+  .pill.water-empty{background:#F9E3EC; border-color:var(--blush-deep); color:#8A4460; animation:bob 1s ease-in-out infinite;}
+  #waterLegend{margin:0 0 10px; font-size:13px; font-weight:600; color:var(--ink-soft); background:var(--cream); border:2px dashed var(--sage); border-radius:var(--r-md); padding:8px 12px; line-height:1.5;}
+  .journal-row{display:flex; align-items:center; gap:10px; padding:6px 2px; border-bottom:1px dashed var(--line); font-size:13.5px;}
+  .journal-row:last-child{border-bottom:none;}
+  .journal-row .crop-emoji{font-size:22px;}
+  .journal-row .info{flex:1;} .journal-row .name{font-weight:800; font-size:13.5px;}
+  .journal-row .sub{font-size:12px; color:var(--ink-soft); font-weight:600;}
+  .journal-row .star{font-size:16px;}
+  .journal-row .undiscovered{opacity:.45;}
+  #confirmOverlay{z-index:90;}
+  #confirmOverlay .panel{border:3px solid var(--blush);}
+  #saveNote{display:none; margin-top:10px; background:#F9E3EC; border:2px solid var(--blush-deep); color:#8A4460; border-radius:var(--r-md); padding:10px 14px; font-size:13.5px; font-weight:600; line-height:1.5;}
+  /* ---------- toasts / banner / pause ---------- */
+  #toastWrap{position:fixed; top:calc(10px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:60; display:flex; flex-direction:column; gap:6px; align-items:center; pointer-events:none; width:min(92vw, 430px);}
+  .toast{background:var(--ink); color:#FFF6E5; padding:9px 16px; border-radius:99px; font-weight:700; font-size:14px; box-shadow:var(--shadow); text-align:center; animation:toastIn .18s ease;}
+  .toast.good{background:var(--mint-deep);} .toast.bad{background:#B0576B;}
+  @keyframes toastIn{from{opacity:0; transform:translateY(-6px);}to{opacity:1; transform:none;}}
+  #questBanner{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:70; background:rgba(67,84,59,.35); padding:16px;}
+  #questBanner .banner-card{background:var(--panel); border:3px solid var(--blush); border-radius:22px; padding:26px 30px; text-align:center; max-width:400px; width:100%; box-shadow:var(--shadow);}
+  #questBanner h2{margin:0 0 6px; font-size:24px;}
+  #questBanner p{margin:0 0 16px; color:var(--ink-soft); font-weight:600;}
+  .overlay{position:fixed; inset:0; background:rgba(67,84,59,.45); z-index:80; display:flex; align-items:center; justify-content:center; padding:16px;}
+  .overlay .panel{background:var(--panel); border-radius:22px; padding:24px; max-width:380px; width:100%; text-align:center; box-shadow:var(--shadow);}
+  .overlay .panel h2{margin:0 0 14px;}
+  .overlay .panel .col{display:flex; flex-direction:column; gap:10px;}
+  .particle{position:fixed; z-index:65; pointer-events:none; font-weight:800; font-size:15px; color:var(--mint-deep); text-shadow:0 1px 0 #fff; transition:transform 0.9s ease-out, opacity 0.9s ease-out;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 820px){
+    main.layout{flex-direction:column;}
+    aside.side{flex:none; width:100%;}
+    #grid{grid-template-columns:repeat(4, 1fr);}
+  }
+  @media (max-width: 420px){
+    #grid{grid-template-columns:repeat(3, 1fr);}
+    .hud .title{display:none;}
+  }
+</style>
+</head>
+<body class="q-high">
+
+  <!-- ================= MENU ================= -->
+  <section id="menuScreen">
+    <div class="card menu-card">
+      <div class="menu-flowers">🌷 🥬 🫐 🍓</div>
+      <h1>Little <span class="leaf">Plot</span> 🌱</h1>
+      <p class="tagline">A cozy little garden of your own. Plant, water, harvest, and grow — one peaceful plot at a time.</p>
+      <div class="menu-actions">
+        <button class="btn" id="btnContinue" type="button">▶ Continue Garden</button>
+        <button class="btn secondary" id="btnNew" type="button">🌱 New Garden</button>
+      </div>
+      <div id="saveNote" role="alert"></div>
+      <div class="howto">
+        <b>How to play</b><br>
+        1. Pick a seed on the right, then click a soil plot to plant it.<br>
+        2. Click a thirsty plant (💧) to water it — plants only grow while moist.<br>
+        3. Harvest glowing mature crops for coins and score.<br>
+        4. Spend coins on more seeds, extra plots, and upgrades. Finish quests for bonuses!<br>
+        <b>Keys:</b> Arrow keys move the plot cursor · Enter = plant / water / harvest · 1–4 select seed · P pause · M mute
+      </div>
+      <div class="quality-row">
+        <span>Graphics:</span>
+        <button class="qbtn" data-q="low" type="button">Low</button>
+        <button class="qbtn" data-q="medium" type="button">Medium</button>
+        <button class="qbtn" data-q="high" type="button">High</button>
+      </div>
+      <div class="ver">Little Plot v0.2.0 · a standalone cozy experiment</div>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="gameScreen" class="hidden">
+    <header class="hud">
+      <span class="title">🌱 Little Plot</span>
+      <span class="pill">🪙 <span class="num" id="hudCoins">0</span></span>
+      <span class="pill" id="waterPill">💧 <span class="num" id="hudWater">0/10</span></span>
+      <span class="pill">⭐ <span class="num" id="hudScore">0</span></span>
+      <span class="pill">☀️ Day <span class="num" id="hudDay">1</span></span>
+      <span class="pill rank" id="hudRank">🌱 Seedling</span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="btnMute" type="button" title="Mute / unmute (M)">🔊</button>
+      <button class="icon-btn" id="btnPause" type="button" title="Pause (P)">⏸️</button>
+    </header>
+    <div id="dayBar"><div id="dayFill"></div></div>
+
+    <main class="layout">
+      <div class="card garden-wrap">
+        <div class="garden-head">
+          <h2>Your Garden</h2>
+          <span id="hintBar">Pick a seed, then click a plot to plant it.</span>
+        </div>
+        <p id="waterLegend">💧 Plants grow <b>only while their soil is moist</b> (dark soil, blue bar). A 💧 badge means "I'm thirsty!" — click the plant to water it. The can refills slowly on its own, and completely at dawn ☀️</p>
+        <div id="grid" role="grid" aria-label="Garden plots"></div>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <h3>🌰 Seed Basket — click to select, Buy to restock</h3>
+          <div id="seedList"></div>
+        </div>
+        <div class="card">
+          <h3>🛠️ Upgrades</h3>
+          <div id="upgradeList"></div>
+        </div>
+        <div class="card">
+          <h3>📜 Quests</h3>
+          <div id="questList"></div>
+        </div>
+        <div class="card">
+          <h3>📖 Garden Journal</h3>
+          <div id="journalList"></div>
+          <p style="margin:8px 0 0; font-size:12px; color:var(--ink-soft); font-weight:600;">Harvest 10 of a crop to earn its ⭐ Mastery and a 🪙50 bonus. Try growing everything!</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="keys">Arrows: move cursor · Enter: plant / water / harvest · 1–4: select seed · P: pause · M: mute · Your watering can refills slowly, and fully at dawn.</footer>
+  </section>
+
+  <!-- ================= OVERLAYS ================= -->
+  <div id="toastWrap" aria-live="polite"></div>
+
+  <div id="questBanner" class="hidden">
+    <div class="banner-card">
+      <div style="font-size:40px">🎉</div>
+      <h2 id="bannerTitle">Quest Complete!</h2>
+      <p id="bannerText"></p>
+      <button class="btn blush" id="btnBannerOk" type="button">Lovely!</button>
+    </div>
+  </div>
+
+  <div id="confirmOverlay" class="overlay hidden">
+    <div class="panel" role="alertdialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmText" style="margin:0 0 16px; color:var(--ink-soft); font-weight:600; line-height:1.55;"></p>
+      <div class="col" style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn blush" id="btnConfirmYes" type="button">Yes, continue</button>
+        <button class="btn secondary" id="btnConfirmNo" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="panel">
+      <h2>⏸️ Paused</h2>
+      <div class="col">
+        <button class="btn" id="btnResume" type="button">▶ Resume</button>
+        <button class="btn secondary" id="btnSoundToggle" type="button">🔊 Sound: On</button>
+        <button class="btn secondary" id="btnRestart" type="button">↺ Restart Garden</button>
+        <button class="btn secondary" id="btnToMenu" type="button">🏠 Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+/* ============================================================
+   Little Plot — a cozy gardening game (single-file, no deps)
+   Loop: select seed -> plant -> water -> grow -> harvest ->
+   coins/score -> buy seeds, plots, upgrades -> quests -> ranks
+   ============================================================ */
+
+/* ---------- data ---------- */
+const CROPS = {
+  lettuce:    { name:"Lettuce",    emoji:"🥬", seedCost:4,  sell:9,  growNeed:14, blurb:"Fast & friendly" },
+  tulip:      { name:"Tulip",      emoji:"🌷", seedCost:8,  sell:18, growNeed:24, blurb:"A blush of spring" },
+  blueberry:  { name:"Blueberry",  emoji:"🫐", seedCost:12, sell:26, growNeed:34, blurb:"Slow, sweet, sky-blue" },
+  strawberry: { name:"Strawberry", emoji:"🍓", seedCost:15, sell:34, growNeed:44, blurb:"The garden treasure" }
+};
+const CROP_KEYS = Object.keys(CROPS);
+const PLOT_COSTS = [25, 40, 60, 85, 115, 150, 190]; /* plots 10..16 */
+const TOTAL_PLOTS = 16, START_PLOTS = 9;
+const MOIST_FULL = 100, MOIST_DRAIN = 100 / 9;      /* v0.2.0 balance: one watering keeps soil moist ~9s (was ~7s) — less stall, water still matters */
+const DAY_LENGTH = 75;                              /* seconds per day */
+const WATER_REGEN = 1 / 2;                          /* v0.2.0 balance: can refills 1 per 2s (was 2.5s) — smoother pacing with a full garden */
+const RANKS = [
+  { min:0,   label:"🌱 Seedling" },
+  { min:100, label:"🌿 Sprout" },
+  { min:250, label:"🧑‍🌾 Gardener" },
+  { min:500, label:"🌻 Green Thumb" },
+  { min:900, label:"👑 Master Gardener" }
+];
+const QUESTS = [
+  { id:"q1", icon:"🌱", text:"Plant 3 crops",            goal:3,  metric:()=>S.stats.planted,          reward:15 },
+  { id:"q2", icon:"🧺", text:"Harvest 3 crops",          goal:3,  metric:()=>S.stats.harvested,        reward:20 },
+  { id:"q3", icon:"🌷", text:"Harvest 2 tulips",         goal:2,  metric:()=>S.stats.tulips,           reward:30 },
+  { id:"q4", icon:"🪙", text:"Earn 150 coins in total",  goal:150, metric:()=>S.stats.earned,          reward:40 },
+  { id:"q5", icon:"🌻", text:"Harvest 15 crops",         goal:15, metric:()=>S.stats.harvested,        reward:60 },
+  { id:"q6", icon:"👑", text:"Reach 500 score",          goal:500, metric:()=>S.score,                  reward:100 },
+  /* long-term goals (v0.2.0): keep giving direction after the first six are done */
+  { id:"q7", icon:"🧺", text:"Harvest 40 crops (long-term)",  goal:40,   metric:()=>S.stats.harvested, reward:120 },
+  { id:"q8", icon:"💰", text:"Earn 1,000 coins in total (long-term)", goal:1000, metric:()=>S.stats.earned, reward:150 },
+  { id:"q9", icon:"🏆", text:"Reach 1,500 score (long-term)", goal:1500, metric:()=>S.score,            reward:200 }
+];
+const MASTERY_GOAL = 10, MASTERY_REWARD = 50;   /* harvest 10 of one crop -> mastery star + bonus */
+const FULL_GARDEN_REWARD = 75;                  /* one-time bonus for unlocking all 16 plots */
+
+/* ---------- state ---------- */
+const SAVE_KEY = "little_plot_save_v1";
+let S = null;
+const SAVE_VERSION = 2;
+function freshState(){
+  return {
+    v:SAVE_VERSION,
+    coins:30, score:0, day:1, dayT:0,
+    water:10, canMax:10,
+    seeds:{ lettuce:3, tulip:1, blueberry:0, strawberry:0 },
+    selected:"lettuce",
+    plots:Array.from({length:TOTAL_PLOTS}, ()=>null),
+    unlocked:START_PLOTS,
+    canLevel:0, golden:false,
+    stats:{ planted:0, harvested:0, tulips:0, earned:0, perCrop:{ lettuce:0, tulip:0, blueberry:0, strawberry:0 } },
+    questsDone:{},
+    rankSeen:0, masteryPaid:{}, fullGardenPaid:false,
+    startedAt:Date.now()
+  };
+}
+
+/* ---------- dom ---------- */
+const $ = id => document.getElementById(id);
+const gridEl=$("grid"), seedListEl=$("seedList"), upListEl=$("upgradeList"), questListEl=$("questList");
+let plotEls=[], cursorIdx=0, paused=false, inGame=false, lastTs=0;
+
+/* ---------- audio (Web Audio, synthesized; no assets) ---------- */
+let AC=null, masterGain=null, muted = localStorage.getItem("little_plot_mute")==="1";
+function ensureAudio(){
+  if (AC) { if (AC.state==="suspended") AC.resume(); return; }
+  try{
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    masterGain = AC.createGain(); masterGain.gain.value = muted?0:0.5; masterGain.connect(AC.destination);
+  }catch(e){ AC=null; }
+}
+function tone(freq, dur, type, pan, vol, slideTo){
+  if (!AC || muted) return;
+  const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain();
+  let out=masterGain;
+  if (typeof pan==="number" && AC.createStereoPanner){ const p=AC.createStereoPanner(); p.pan.value=Math.max(-1,Math.min(1,pan)); p.connect(masterGain); out=p; }
+  o.type=type||"sine"; o.frequency.setValueAtTime(freq,t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(vol||0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+dur+0.02);
+}
+const sfx = {
+  click : ()=>tone(660,0.07,"sine",0,0.15),
+  plant : (pan)=>{ tone(196,0.14,"triangle",pan,0.3); setTimeout(()=>tone(294,0.1,"sine",pan,0.2),60); },
+  water : (pan)=>tone(880,0.28,"sine",pan,0.16,220),
+  harvest:(pan)=>{ tone(523,0.1,"sine",pan,0.22); setTimeout(()=>tone(659,0.1,"sine",pan,0.22),70); setTimeout(()=>tone(784,0.16,"sine",pan,0.24),140); },
+  coin  : ()=>{ tone(988,0.08,"square",0,0.12); setTimeout(()=>tone(1319,0.14,"square",0,0.12),60); },
+  error : ()=>tone(160,0.18,"sawtooth",0,0.12),
+  quest : ()=>{ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,0.16,"sine",0,0.2), i*90)); },
+  dawn  : ()=>{ tone(392,0.2,"sine",0,0.15); setTimeout(()=>tone(523,0.25,"sine",0,0.15),120); }
+};
+function panFor(idx){ const col=idx%4; return (col-1.5)/1.5 * 0.8; }
+
+/* ---------- particles (pooled) ---------- */
+const particlePool=[];
+function spawnParticle(x, y, text, color){
+  const q = quality();
+  if (q==="low" && particlePool.length>6) return;
+  let el = particlePool.find(p=>!p.active);
+  if (!el){
+    if (particlePool.length >= (q==="high"?28:14)) return;
+    el = { node:document.createElement("div"), active:false };
+    el.node.className="particle"; document.body.appendChild(el.node); particlePool.push(el);
+  }
+  el.active=true; el.node.textContent=text; el.node.style.color=color||"var(--mint-deep)";
+  el.node.style.left=x+"px"; el.node.style.top=y+"px"; el.node.style.opacity="1"; el.node.style.transform="translate(-50%,0)";
+  requestAnimationFrame(()=>{ el.node.style.transform="translate(-50%,-56px)"; el.node.style.opacity="0"; });
+  setTimeout(()=>{ el.active=false; }, 950);
+}
+
+/* ---------- toasts & banner ---------- */
+let lastToast = { msg:"", at:0 };
+function toast(msg, kind){
+  const now = Date.now();
+  if (msg === lastToast.msg && now - lastToast.at < 2500) return; /* v0.2.0: no toast spam */
+  lastToast = { msg, at: now };
+  const t=document.createElement("div"); t.className="toast"+(kind?" "+kind:""); t.textContent=msg;
+  $("toastWrap").appendChild(t); setTimeout(()=>{ t.style.opacity="0"; t.style.transition="opacity .3s"; setTimeout(()=>t.remove(),320); }, 2300);
+}
+let bannerQueue=[];
+function showBanner(title, text){
+  bannerQueue.push({title,text});
+  if ($("questBanner").classList.contains("hidden")) nextBanner();
+}
+function nextBanner(){
+  const b=bannerQueue.shift(); if(!b) return;
+  $("bannerTitle").textContent=b.title; $("bannerText").textContent=b.text;
+  $("questBanner").classList.remove("hidden"); sfx.quest();
+}
+$("btnBannerOk").addEventListener("click", ()=>{ sfx.click(); $("questBanner").classList.add("hidden"); if (bannerQueue.length) nextBanner(); });
+
+/* ---------- build static UI ---------- */
+function buildGrid(){
+  gridEl.innerHTML=""; plotEls=[];
+  for (let i=0;i<TOTAL_PLOTS;i++){
+    const d=document.createElement("div"); d.className="plot"; d.dataset.idx=i; d.setAttribute("role","gridcell"); d.tabIndex=0;
+    d.innerHTML = '<span class="plant"></span><span class="badge hidden">💧</span><span class="ready-tag hidden">READY</span><div class="moistbar"><div class="moistfill"></div></div><div class="stagebar"><div class="stagefill"></div></div>';
+    d.addEventListener("click", ()=>{ ensureAudio(); cursorIdx=i; plotAction(i); refresh(); });
+    d.addEventListener("keydown", (e)=>{
+      if (e.key==="Enter"||e.key===" "){ e.preventDefault(); ensureAudio(); cursorIdx=i; plotAction(i); refresh(); }
+    });
+    gridEl.appendChild(d); plotEls.push(d);
+  }
+}
+function buildSeeds(){
+  seedListEl.innerHTML="";
+  CROP_KEYS.forEach((key, n)=>{
+    const c=CROPS[key];
+    const card=document.createElement("div"); card.className="seed-card"; card.dataset.crop=key; card.tabIndex=0;
+    card.setAttribute("role","button"); card.setAttribute("aria-label","Select "+c.name+" seeds");
+    card.innerHTML = '<span class="crop-emoji">'+c.emoji+'</span><span class="info"><span class="name">'+c.name+'</span><br><span class="sub">'+c.blurb+' · sells 🪙'+c.sell+'</span></span><span class="own">×0</span>';
+    const buy=document.createElement("button"); buy.type="button"; buy.className="buy-btn"; buy.textContent="Buy 🪙"+c.seedCost;
+    buy.setAttribute("aria-label","Buy one "+c.name+" seed for "+c.seedCost+" coins");
+    buy.addEventListener("click", (e)=>{ e.stopPropagation(); ensureAudio(); buySeed(key); });
+    card.appendChild(buy);
+    card.addEventListener("click", ()=>{ ensureAudio(); S.selected=key; sfx.click(); refresh(); });
+    card.addEventListener("keydown", (e)=>{
+      if (e.target !== card) return; /* keys from the inner Buy button belong to the button — never hijack them */
+      if (e.key==="Enter"||e.key===" "){ e.preventDefault(); ensureAudio(); S.selected=key; sfx.click(); refresh(); }
+    });
+    seedListEl.appendChild(card);
+  });
+}
+function buildUpgrades(){
+  upListEl.innerHTML="";
+  const rows=[
+    { id:"can",    emoji:"🪣", name:"Bigger Watering Can", sub:()=> "Capacity "+S.canMax+" → "+(S.canMax+5)+" · level "+S.canLevel+"/3", cost:()=>50+S.canLevel*25, can:()=>S.canLevel<3 },
+    { id:"golden", emoji:"✨", name:"Golden Watering",     sub:()=> S.golden? "Owned — soil stays moist longer" : "Soil stays moist 40% longer", cost:()=>80, can:()=>!S.golden }
+  ];
+  rows.forEach(r=>{
+    const row=document.createElement("div"); row.className="up-row"; row.dataset.up=r.id;
+    row.innerHTML='<span style="font-size:24px">'+r.emoji+'</span><span class="info"><span class="name">'+r.name+'</span><br><span class="sub"></span></span>';
+    const b=document.createElement("button"); b.type="button"; b.className="buy-btn";
+    b.addEventListener("click", ()=>{ ensureAudio(); buyUpgrade(r); });
+    row.appendChild(b); upListEl.appendChild(row); r._sub=row.querySelector(".sub"); r._btn=b; r._row=row;
+    r.refresh=()=>{ r._sub.textContent=r.sub(); if(!r.can()){ r._btn.textContent="Owned ✓"; r._btn.disabled=true; } else { r._btn.textContent="Buy 🪙"+r.cost(); r._btn.disabled = S.coins < r.cost(); } };
+    r._def=r;
+  });
+  upListEl._rows=rows;
+}
+function buildQuests(){
+  questListEl.innerHTML="";
+  QUESTS.forEach(q=>{
+    const d=document.createElement("div"); d.className="quest"; d.id="quest-"+q.id;
+    d.innerHTML='<span class="qicon">'+q.icon+'</span><span class="qtext">'+q.text+' <span style="color:var(--blush-deep);font-weight:700">(reward 🪙'+q.reward+')</span></span><span class="qprog"></span>';
+    questListEl.appendChild(d);
+  });
+}
+function buildJournal(){
+  const wrap=$("journalList"); wrap.innerHTML="";
+  CROP_KEYS.forEach(key=>{
+    const c=CROPS[key];
+    const row=document.createElement("div"); row.className="journal-row undiscovered"; row.dataset.crop=key;
+    row.innerHTML='<span class="crop-emoji">'+c.emoji+'</span><span class="info"><span class="name">'+c.name+'</span><br><span class="sub">Not yet harvested</span></span><span class="star"></span>';
+    wrap.appendChild(row);
+  });
+}
+
+/* ---------- actions ---------- */
+function plotAction(i){
+  if (paused || !inGame) return;
+  if (i >= S.unlocked){ /* locked plot: try to buy */
+    const cost = PLOT_COSTS[i-START_PLOTS];
+    if (cost===undefined) return;
+    if (S.coins >= cost){
+      S.coins-=cost; S.unlocked++; sfx.coin(); toast("New plot unlocked! 🌾","good"); burstAt(plotEls[i], "🌾");
+      if (S.unlocked >= TOTAL_PLOTS && !S.fullGardenPaid){
+        S.fullGardenPaid = true; S.coins += FULL_GARDEN_REWARD;
+        showBanner("🌾 The Full Garden!", "All 16 plots are yours — a one-time bonus of 🪙"+FULL_GARDEN_REWARD+" for completing the garden.");
+      }
+    }
+    else { sfx.error(); toast("That plot costs 🪙"+cost+" — you need more coins."); }
+    save(); return;
+  }
+  const p=S.plots[i];
+  if (!p){ /* plant */
+    const key=S.selected;
+    if (S.seeds[key]<=0){ sfx.error(); toast("No "+CROPS[key].name+" seeds left — buy more in the Seed Basket."); return; }
+    S.seeds[key]--; S.plots[i]={ crop:key, growth:0, moisture:0 };
+    S.stats.planted++; sfx.plant(panFor(i)); burstAt(plotEls[i], "🌱");
+    setHint("Planted "+CROPS[key].name+"! Click it again to water 💧");
+    checkQuests(); save(); return;
+  }
+  const c=CROPS[p.crop];
+  if (p.growth >= c.growNeed){ /* harvest */
+    S.plots[i]=null; S.coins+=c.sell; S.score+=c.sell; S.stats.harvested++; S.stats.earned+=c.sell;
+    if (p.crop==="tulip") S.stats.tulips++;
+    S.stats.perCrop[p.crop]++;
+    sfx.harvest(panFor(i)); burstAt(plotEls[i], "+🪙"+c.sell);
+    setHint("Harvested "+c.name+"! +🪙"+c.sell);
+    if (S.stats.perCrop[p.crop] >= MASTERY_GOAL && !S.masteryPaid[p.crop]){
+      S.masteryPaid[p.crop]=true; S.coins+=MASTERY_REWARD;
+      showBanner("⭐ Crop Mastery: "+c.emoji+" "+c.name+"!", "You've harvested "+MASTERY_GOAL+" "+c.name+" — mastery bonus 🪙"+MASTERY_REWARD+". It's recorded in your Garden Journal.");
+    }
+    checkQuests(); checkRank(); save(); return;
+  }
+  if (p.moisture < 60){ /* water */
+    if (S.water < 1){ sfx.error(); toast("The watering can is empty — it refills slowly, and fully at dawn ☀️"); return; }
+    S.water-=1; p.moisture=MOIST_FULL; sfx.water(panFor(i)); burstAt(plotEls[i], "💧");
+    setHint("Watered! Watch it grow while the soil stays dark & moist.");
+    save(); return;
+  }
+  const pct=Math.round(p.growth/c.growNeed*100);
+  toast(CROPS[p.crop].name+" is "+pct+"% grown — soil still moist 💧");
+}
+function buySeed(key){
+  const c=CROPS[key];
+  if (S.coins < c.seedCost){ sfx.error(); toast("Not enough coins for a "+c.name+" seed (🪙"+c.seedCost+")."); return; }
+  S.coins-=c.seedCost; S.seeds[key]++; S.selected=key; sfx.coin(); toast(c.name+" seed added 🌱","good"); refresh(); save();
+}
+function buyUpgrade(r){
+  if (!r.can()) return;
+  const cost=r.cost();
+  if (S.coins < cost){ sfx.error(); toast("Not enough coins (needs 🪙"+cost+")."); return; }
+  S.coins-=cost;
+  if (r.id==="can"){ S.canLevel++; S.canMax+=5; S.water=S.canMax; }
+  if (r.id==="golden"){ S.golden=true; }
+  sfx.coin(); toast(r.name+" purchased! 🎉","good"); refresh(); save();
+}
+function rankIndex(score){ let idx=0; RANKS.forEach((r,i)=>{ if (score>=r.min) idx=i; }); return idx; }
+function checkRank(){
+  const idx = rankIndex(S.score);
+  if (idx > S.rankSeen){
+    S.rankSeen = idx;
+    showBanner("🎉 New Rank: "+RANKS[idx].label+"!", "Your garden is flourishing — you've reached the rank of "+RANKS[idx].label.replace(/^[^ ]+ /,"")+". Keep growing!");
+    save();
+  }
+}
+function checkQuests(){
+  QUESTS.forEach(q=>{
+    if (S.questsDone[q.id]) return;
+    if (q.metric() >= q.goal){
+      S.questsDone[q.id]=true; S.coins+=q.reward; S.score+=25;
+      showBanner("Quest Complete! 🎉", q.text+" — reward 🪙"+q.reward+" and +25 score.");
+      checkRank();
+    }
+  });
+  if (QUESTS.every(q=>S.questsDone[q.id]) && !S.questsDone._all){
+    S.questsDone._all=true;
+    showBanner("👑 Master of the Little Plot!", "Every quest is complete. Your garden is a pastel paradise — keep growing for score!");
+  }
+}
+function burstAt(el, text){
+  if (!el) return; const r=el.getBoundingClientRect();
+  spawnParticle(r.left+r.width/2, r.top+r.height/3, text);
+  if (quality()==="high"){ spawnParticle(r.left+r.width/3, r.top+r.height/2, "✨"); spawnParticle(r.left+r.width*2/3, r.top+r.height/2, "✨"); }
+}
+function setHint(t){ $("hintBar").textContent=t; }
+
+/* ---------- render ---------- */
+function rankFor(score){ let r=RANKS[0]; RANKS.forEach(x=>{ if (score>=x.min) r=x; }); return r.label; }
+const hudCache={};
+function setText(id, val){ const v=String(val); if (hudCache[id]!==v){ hudCache[id]=v; $(id).textContent=v; } }
+function refresh(){
+  if (!S) return;
+  setText("hudCoins", S.coins);
+  setText("hudWater", Math.floor(S.water)+"/"+S.canMax);
+  setText("hudScore", S.score);
+  setText("hudDay", S.day);
+  setText("hudRank", rankFor(S.score));
+  $("waterPill").classList.toggle("water-empty", Math.floor(S.water)<=0);
+  $("dayFill").style.width=(S.dayT/DAY_LENGTH*100)+"%";
+  /* plots */
+  for (let i=0;i<TOTAL_PLOTS;i++){
+    const el=plotEls[i]; if(!el) continue;
+    const plant=el.querySelector(".plant"), badge=el.querySelector(".badge"), tag=el.querySelector(".ready-tag");
+    const mf=el.querySelector(".moistfill"), sf=el.querySelector(".stagefill");
+    el.classList.toggle("cursor", i===cursorIdx);
+    if (i>=S.unlocked){
+      el.className="plot locked"+(i===cursorIdx?" cursor":"");
+      const cost=PLOT_COSTS[i-START_PLOTS];
+      if (el.dataset.lockCost != String(cost)){
+        el.dataset.lockCost=String(cost);
+        el.innerHTML='<span class="lock-emoji">🔒</span><span>Buy plot</span><span>🪙'+cost+'</span>';
+        el.setAttribute("aria-label","Locked plot — buy for "+cost+" coins");
+      }
+      continue;
+    }
+    if (el.classList.contains("locked")){ /* just unlocked: rebuild inner structure */
+      el.classList.remove("locked"); delete el.dataset.lockCost;
+      el.innerHTML='<span class="plant"></span><span class="badge hidden">💧</span><span class="ready-tag hidden">READY</span><div class="moistbar"><div class="moistfill"></div></div><div class="stagebar"><div class="stagefill"></div></div>';
+    }
+    const p=S.plots[i];
+    const plant2=el.querySelector(".plant"), badge2=el.querySelector(".badge"), tag2=el.querySelector(".ready-tag");
+    const mf2=el.querySelector(".moistfill"), sf2=el.querySelector(".stagefill");
+    if (!p){
+      el.classList.remove("wet","mature"); plant2.textContent=""; plant2.style.transform="";
+      badge2.classList.add("hidden"); tag2.classList.add("hidden");
+      mf2.style.width="0%"; sf2.style.width="0%";
+      el.querySelector(".moistbar").style.display="none"; el.querySelector(".stagebar").style.display="none";
+      if (el.dataset.sig!=="E"){ el.dataset.sig="E"; el.setAttribute("aria-label","Empty plot "+(i+1)); }
+      continue;
+    }
+    const c=CROPS[p.crop], f=Math.min(1, p.growth/c.growNeed), mature=f>=1;
+    el.querySelector(".moistbar").style.display=""; el.querySelector(".stagebar").style.display="";
+    el.classList.toggle("wet", p.moisture>0); el.classList.toggle("mature", mature);
+    plant2.textContent = mature ? c.emoji : (f<0.3 ? "🌱" : (f<0.7 ? "🌿" : c.emoji));
+    plant2.style.transform = "scale("+(mature?1.15:(0.55+f*0.5))+")";
+    plant2.classList.toggle("sway", quality()!=="low");
+    badge2.classList.toggle("hidden", !( !mature && p.moisture<35 )); /* v0.2.0: thirst warning appears before the soil is bone dry */
+    tag2.classList.toggle("hidden", !mature);
+    mf2.style.width=p.moisture+"%"; sf2.style.width=(f*100)+"%";
+    const sig = p.crop+":"+Math.floor(f*4)+":"+(p.moisture>0?1:0)+":"+(mature?1:0);
+    if (el.dataset.sig!==sig){
+      el.dataset.sig=sig;
+      el.setAttribute("aria-label", mature ? CROPS[p.crop].name+" — ready to harvest"
+        : CROPS[p.crop].name+", "+Math.round(f*100)+"% grown"+(p.moisture<=0 ? ", needs water" : ""));
+    }
+  }
+  /* seeds */
+  seedListEl.querySelectorAll(".seed-card").forEach(card=>{
+    const key=card.dataset.crop;
+    card.classList.toggle("selected", S.selected===key);
+    card.querySelector(".own").textContent="×"+S.seeds[key];
+    card.querySelector(".buy-btn").disabled = S.coins < CROPS[key].seedCost;
+  });
+  /* upgrades */
+  if (upListEl._rows) upListEl._rows.forEach(r=>r.refresh());
+  /* quests */
+  QUESTS.forEach(q=>{
+    const d=$("quest-"+q.id); if(!d) return;
+    const done=!!S.questsDone[q.id], cur=Math.min(q.metric(), q.goal);
+    d.classList.toggle("done", done);
+    d.querySelector(".qprog").textContent = done ? "✓" : cur+"/"+q.goal;
+  });
+  /* journal */
+  document.querySelectorAll(".journal-row").forEach(row=>{
+    const key=row.dataset.crop, n=S.stats.perCrop[key]||0, mastered=!!S.masteryPaid[key];
+    const label = n===0 ? "Not yet harvested" : "Harvested ×"+n+(mastered ? " · Mastery earned!" : " · "+Math.min(n,MASTERY_GOAL)+"/"+MASTERY_GOAL+" to mastery");
+    if (row._label!==label){ row._label=label; row.querySelector(".sub").textContent=label; }
+    const star = mastered ? "⭐" : "";
+    if (row._star!==star){ row._star=star; row.querySelector(".star").textContent=star; }
+    row.classList.toggle("undiscovered", n===0);
+  });
+  $("btnMute").textContent = muted ? "🔇" : "🔊";
+  $("btnSoundToggle").textContent = muted ? "🔇 Sound: Off" : "🔊 Sound: On";
+}
+
+/* ---------- main loop ---------- */
+function loop(ts){
+  requestAnimationFrame(loop);
+  if (!inGame || paused || !S) return;
+  if (!lastTs) lastTs=ts;
+  let dt=(ts-lastTs)/1000; lastTs=ts;
+  if (dt>0.05) dt=0.05; if (dt<0) dt=0;
+  /* water regen */
+  S.water=Math.min(S.canMax, S.water + WATER_REGEN*dt);
+  /* day cycle */
+  S.dayT+=dt;
+  if (S.dayT>=DAY_LENGTH){
+    S.dayT=0; S.day++; S.water=S.canMax; sfx.dawn();
+    toast("☀️ Day "+S.day+" — the watering can is full again!","good");
+  }
+  /* plants */
+  const drain = MOIST_DRAIN * (S.golden?0.6:1);
+  for (let i=0;i<S.unlocked;i++){
+    const p=S.plots[i]; if(!p) continue;
+    const c=CROPS[p.crop];
+    if (p.growth < c.growNeed && p.moisture>0){
+      p.moisture=Math.max(0, p.moisture - drain*dt);
+      p.growth=Math.min(c.growNeed, p.growth + dt);
+      if (p.growth>=c.growNeed){ burstAt(plotEls[i], "✨"); }
+    }
+  }
+  refresh();
+}
+
+/* ---------- save / load (v0.2.0: validated + corruption-safe) ---------- */
+const BACKUP_KEY = SAVE_KEY + "_corrupt_backup";
+let saveCorrupt = false;
+function save(){
+  if (!S) return;
+  try{ S.v = SAVE_VERSION; localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
+}
+function num(v, fallback, min, max){
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+/* Validate + repair a parsed save; returns a clean state or null when unusable. */
+function sanitizeSave(obj){
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+  if (!Array.isArray(obj.plots) || obj.plots.length !== TOTAL_PLOTS) return null;
+  const st = freshState();
+  st.coins = Math.floor(num(obj.coins, st.coins, 0, 1e9));
+  st.score = Math.floor(num(obj.score, 0, 0, 1e9));
+  st.day = Math.floor(num(obj.day, 1, 1, 1e6));
+  st.dayT = num(obj.dayT, 0, 0, DAY_LENGTH);
+  st.canMax = num(obj.canMax, 10, 10, 25);
+  st.water = num(obj.water, st.canMax, 0, st.canMax);
+  st.unlocked = Math.floor(num(obj.unlocked, START_PLOTS, START_PLOTS, TOTAL_PLOTS));
+  st.canLevel = Math.floor(num(obj.canLevel, 0, 0, 3));
+  st.golden = !!obj.golden;
+  if (obj.seeds && typeof obj.seeds === "object") CROP_KEYS.forEach(k=>{ st.seeds[k] = Math.floor(num(obj.seeds[k], st.seeds[k], 0, 1e6)); });
+  if (CROP_KEYS.includes(obj.selected)) st.selected = obj.selected;
+  st.plots = obj.plots.map(p=>{
+    if (!p || typeof p !== "object" || !CROPS[p.crop]) return null;
+    return { crop:p.crop, growth:num(p.growth, 0, 0, CROPS[p.crop].growNeed), moisture:num(p.moisture, 0, 0, MOIST_FULL) };
+  });
+  if (obj.stats && typeof obj.stats === "object"){
+    ["planted","harvested","tulips","earned"].forEach(k=>{ st.stats[k] = Math.floor(num(obj.stats[k], 0, 0, 1e9)); });
+    if (obj.stats.perCrop && typeof obj.stats.perCrop === "object") CROP_KEYS.forEach(k=>{ st.stats.perCrop[k] = Math.floor(num(obj.stats.perCrop[k], 0, 0, 1e6)); });
+  }
+  if (obj.questsDone && typeof obj.questsDone === "object"){
+    QUESTS.forEach(q=>{ if (obj.questsDone[q.id]) st.questsDone[q.id] = true; });
+    if (obj.questsDone._all) st.questsDone._all = true;
+  }
+  st.rankSeen = Math.floor(num(obj.rankSeen, 0, 0, RANKS.length-1));
+  if (obj.masteryPaid && typeof obj.masteryPaid === "object") CROP_KEYS.forEach(k=>{ if (obj.masteryPaid[k]) st.masteryPaid[k] = true; });
+  st.fullGardenPaid = !!obj.fullGardenPaid;
+  if (Number.isFinite(Number(obj.startedAt))) st.startedAt = Number(obj.startedAt);
+  return st;
+}
+/* Returns a sanitized state or null. Corrupt data is preserved under BACKUP_KEY
+   and never silently overwritten; saveCorrupt flags it for the menu note. */
+function loadSave(){
+  let raw = null;
+  try{ raw = localStorage.getItem(SAVE_KEY); }catch(e){ return null; }
+  if (!raw) return null;
+  let parsed = null;
+  try{ parsed = JSON.parse(raw); }catch(e){ parsed = null; }
+  const clean = parsed ? sanitizeSave(parsed) : null;
+  if (!clean){
+    saveCorrupt = true;
+    try{ if (!localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e){}
+    return null;
+  }
+  return clean;
+}
+function hasValidSave(){ return !!loadSave(); }
+function refreshMenuSaveUI(){
+  const ok = hasValidSave();
+  $("btnContinue").style.display = ok ? "" : "none";
+  const note = $("saveNote");
+  if (saveCorrupt && !ok){
+    note.style.display = "block";
+    note.textContent = "⚠️ Your previous saved garden couldn't be read — the data was damaged. A backup copy was kept safely and nothing was overwritten. You can start a New Garden whenever you're ready.";
+  } else { note.style.display = "none"; }
+}
+setInterval(()=>{ if (inGame && S && !paused) save(); }, 5000);
+document.addEventListener("visibilitychange", ()=>{ if (document.hidden && inGame && S) save(); });
+window.addEventListener("beforeunload", ()=>{ if (inGame && S) save(); });
+
+/* ---------- quality ---------- */
+function quality(){ return localStorage.getItem("little_plot_quality")||"high"; }
+function applyQuality(){
+  const q=quality();
+  document.body.classList.remove("q-low","q-medium","q-high"); document.body.classList.add("q-"+q);
+  document.querySelectorAll(".qbtn").forEach(b=>b.classList.toggle("active", b.dataset.q===q));
+}
+document.querySelectorAll(".qbtn").forEach(b=>b.addEventListener("click", ()=>{ localStorage.setItem("little_plot_quality", b.dataset.q); applyQuality(); sfx.click(); }));
+
+/* ---------- screen flow ---------- */
+function startGame(useSave){
+  ensureAudio();
+  const saved = useSave ? loadSave() : null;
+  S = saved || freshState();
+  S.rankSeen = rankIndex(S.score); /* never banner a rank the player already had */
+  if (!useSave) save();
+  buildGrid(); buildSeeds(); buildUpgrades(); buildQuests(); buildJournal();
+  cursorIdx=0; paused=false; inGame=true; lastTs=0;
+  $("menuScreen").classList.add("hidden"); $("gameScreen").classList.remove("hidden");
+  $("pauseOverlay").classList.add("hidden");
+  setHint(saved? "Welcome back, gardener! 🌼" : "Pick a seed, then click a plot to plant it.");
+  refresh();
+}
+function toMenu(){
+  inGame=false; save();
+  $("gameScreen").classList.add("hidden"); $("menuScreen").classList.remove("hidden");
+  refreshMenuSaveUI();
+}
+/* ---------- confirmation dialog (v0.2.0) ---------- */
+let confirmCb = null;
+function showConfirm(title, text, yesLabel, cb){
+  $("confirmTitle").textContent = title;
+  $("confirmText").textContent = text;
+  $("btnConfirmYes").textContent = yesLabel;
+  confirmCb = cb;
+  $("confirmOverlay").classList.remove("hidden");
+  $("btnConfirmNo").focus();
+}
+function hideConfirm(){ $("confirmOverlay").classList.add("hidden"); confirmCb = null; }
+$("btnConfirmYes").addEventListener("click", ()=>{ const cb = confirmCb; hideConfirm(); sfx.click(); if (cb) cb(); });
+$("btnConfirmNo").addEventListener("click", ()=>{ hideConfirm(); sfx.click(); });
+$("btnNew").addEventListener("click", ()=>{
+  ensureAudio();
+  if (hasValidSave() || saveCorrupt){
+    showConfirm("Start a new garden?",
+      "Your current garden will be replaced — its coins, plants, plots, and progress will be lost. This cannot be undone.",
+      "Yes, start fresh",
+      ()=>{ saveCorrupt = false; startGame(false); });
+  } else { sfx.click(); startGame(false); }
+});
+$("btnContinue").addEventListener("click", ()=>{ sfx.click(); startGame(true); });
+$("btnToMenu").addEventListener("click", ()=>{ sfx.click(); setPaused(false); toMenu(); });
+$("btnRestart").addEventListener("click", ()=>{
+  ensureAudio();
+  showConfirm("Restart your garden?",
+    "Restarting resets everything — coins, seeds, plots, upgrades, quests, and score all return to the very beginning. This cannot be undone.",
+    "Yes, restart",
+    ()=>{ setPaused(false); startGame(false); toast("A fresh garden begins 🌱","good"); });
+});
+function setPaused(v){
+  paused=v; $("pauseOverlay").classList.toggle("hidden", !v); if (!v) lastTs=0;
+}
+$("btnPause").addEventListener("click", ()=>{ ensureAudio(); setPaused(true); });
+$("btnResume").addEventListener("click", ()=>{ sfx.click(); setPaused(false); });
+function toggleMute(){
+  muted=!muted; localStorage.setItem("little_plot_mute", muted?"1":"0");
+  if (masterGain) masterGain.gain.value = muted?0:0.5;
+  refresh();
+}
+$("btnMute").addEventListener("click", ()=>{ ensureAudio(); toggleMute(); });
+$("btnSoundToggle").addEventListener("click", ()=>{ ensureAudio(); toggleMute(); });
+
+/* ---------- keyboard (v0.2.0: focus-safe) ---------- */
+function gridColumnCount(){
+  const tpl = getComputedStyle(gridEl).gridTemplateColumns;
+  const n = tpl ? tpl.trim().split(/\s+/).length : 4;
+  return n>0 ? n : 4;
+}
+document.addEventListener("keydown", (e)=>{
+  if (!inGame) return;
+  const t = e.target;
+  if (t && (t.tagName==="INPUT" || t.tagName==="TEXTAREA" || t.tagName==="SELECT")) return; /* never hijack form fields */
+  ensureAudio();
+  if (e.key==="m"||e.key==="M"){ toggleMute(); return; }
+  if (e.key==="p"||e.key==="P"||e.key==="Escape"){
+    if (!$("confirmOverlay").classList.contains("hidden")){ hideConfirm(); return; }
+    setPaused(!paused); return;
+  }
+  if (paused) return;
+  /* Enter/Space belong to the focused control itself (button, seed card, plot) —
+     its own handler or native click fires; the global shortcut must not double-fire. */
+  if ((e.key==="Enter"||e.key===" ") && t && (t.tagName==="BUTTON" || t.classList.contains("seed-card") || t.classList.contains("plot"))) return;
+  const cols = gridColumnCount();
+  if (e.key==="ArrowLeft"){ cursorIdx=Math.max(0,cursorIdx-1); e.preventDefault(); }
+  else if (e.key==="ArrowRight"){ cursorIdx=Math.min(TOTAL_PLOTS-1,cursorIdx+1); e.preventDefault(); }
+  else if (e.key==="ArrowUp"){ cursorIdx=Math.max(0,cursorIdx-cols); e.preventDefault(); }
+  else if (e.key==="ArrowDown"){ cursorIdx=Math.min(TOTAL_PLOTS-1,cursorIdx+cols); e.preventDefault(); }
+  else if (e.key==="Enter"||e.key===" "){ plotAction(cursorIdx); e.preventDefault(); }
+  else if (["1","2","3","4"].includes(e.key)){ S.selected=CROP_KEYS[Number(e.key)-1]; sfx.click(); }
+  if (e.key.startsWith("Arrow")){ /* cursor and DOM focus must never disagree */
+    const el=plotEls[cursorIdx];
+    if (el && document.activeElement!==el) el.focus({ preventScroll:true });
+  }
+  refresh();
+});
+
+/* ---------- boot ---------- */
+applyQuality();
+refreshMenuSaveUI();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
