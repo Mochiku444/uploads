@@ -1,0 +1,75 @@
+LITTLE PLOT v0.2.0 — COMPREHENSIVE QA RESULTS
+PASS  A1 menu: Continue hidden on fresh profile
+PASS  A1 New Garden: coins 30
+PASS  A1 journal present with 4 undiscovered crops
+PASS  A8 quest 1 completes after planting 3 (coins 30+15) — coins=45
+PASS  A8 quest 1 row marked done
+PASS  A5/A6 lettuces mature with watering
+PASS  A6 harvest x3 + quest 2 reward: coins 45+27+20=92 — coins=92
+PASS  A6 score after quests 1-2 and 3 harvests = 77 — score=77
+PASS  A7 buy Bigger Watering Can: coins 92-50=42 — coins=42
+PASS  A7 can capacity now 15 — 15/15
+PASS  A7 unlock plot 10: coins 42-25=17 — coins=17
+PASS  A7 plot 10 no longer locked
+PASS  A3 tulip grows to maturity
+PASS  A6 tulip harvest: coins 17+18=35, score 95 — coins=35 score=95
+PASS  D journal records tulip x1
+PASS  A2 buy 2 lettuce seeds: coins 35-8=27 — coins=27
+PASS  A9 rank reaches Sprout at score >=100 — 🌿 Sprout
+PASS  A9 rank-up banner was shown — ["🎉 New Rank: 🌿 Sprout!"]
+PASS  A8 quest rewards fire exactly once (net +5, no duplicate quest bonus) — coins 45 -> 50
+PASS  A10 pause overlay opens
+PASS  A10 resume closes overlay
+PASS  A10 mute icon toggles
+PASS  A11 restart shows confirmation dialog
+PASS  A11 garden untouched while dialog open
+PASS  A11 cancel closes dialog, garden intact
+PASS  A11 confirmed restart resets coins to 30 — coins=30
+PASS  A11 confirmed restart clears plots and journal
+PASS  B buy blueberry+strawberry seeds: coins 30-12-15=3 — coins=3
+PASS  B plant all 4 crops (sprouts on plots 0-3) — ["🌱","🌱","🌱","🌱"]
+PASS  B plants do NOT grow while dry (stage stays 0) — 0 -> 0
+PASS  B watering fills moisture — moisture=100
+PASS  B plant grows once moist — stage=17.9757
+PASS  C setup: coins 26 after buying a seed
+PASS  C12 Continue appears after refresh
+PASS  C12 Continue restores coins (26) — coins=26
+PASS  C12 Continue restores the planted crop
+PASS  C13 malformed save: page loads, Continue hidden
+PASS  C13 malformed save: warning note shown on menu
+PASS  C13 malformed save: raw data preserved in backup key
+PASS  C13 New Garden after corruption asks for confirmation
+PASS  C13 fresh garden starts cleanly after corruption
+PASS  C13 wrong-shape save rejected safely (Continue hidden, note shown)
+PASS  C13 first corrupt backup still intact (not overwritten)
+PASS  C13 recoverable save is sanitized (coins floored to 123) — coins=123
+PASS  C13 unlocked clamped to 16 (no locked plots)
+PASS  D seed card: Enter selects the seed
+PASS  D seed card: Space selects the seed
+PASS  D Space on focused Buy button buys exactly once (30->26) — coins=26
+PASS  D Space on Buy button does NOT also trigger a plot action
+PASS  D Enter on a focused plot plants the selected seed
+PASS  D arrow keys move the cursor by the real column count (+4 on desktop) — cursor 2 -> 6
+PASS  D Tab reaches plots, seed cards and buy buttons — plot|plot|plot locked|plot locked|plot locked|plot locked|plot locked|plot locked|plot locked|seed-card selected|buy-btn|seed-card
+PASS  D focused seed card shows a visible focus outline
+PASS  E 360x800: tap plants a crop
+PASS  E 360x800: no horizontal overflow — overflow=0
+PASS  E 360x800: plots are comfortably tappable (>=60px) — {"w":102.65625,"h":102.65625}
+PASS  E 360x800: pause dialog fits the screen — {"l":16,"r":344,"t":249.5,"b":550.5,"iw":360,"ih":800}
+PASS  E 360x800: confirmation dialog fits the screen — {"l":16,"r":344,"t":230.5,"b":569.484375,"iw":360,"ih":800}
+PASS  E 360x800: grid uses 3 columns — cols=3
+PASS  E 390x844: tap plants a crop
+PASS  E 390x844: no horizontal overflow — overflow=0
+PASS  E 390x844: plots are comfortably tappable (>=60px) — {"w":112.65625,"h":112.65625}
+PASS  E 390x844: pause dialog fits the screen — {"l":16,"r":374,"t":271.5,"b":572.5,"iw":390,"ih":844}
+PASS  E 390x844: confirmation dialog fits the screen — {"l":16,"r":374,"t":264.90625,"b":579.09375,"iw":390,"ih":844}
+PASS  E 412x915: tap plants a crop
+PASS  E 412x915: no horizontal overflow — overflow=0
+PASS  E 412x915: plots are comfortably tappable (>=60px) — {"w":119.84375,"h":119.84375}
+PASS  E 412x915: pause dialog fits the screen — {"l":16,"r":396,"t":307,"b":608,"iw":412,"ih":915}
+PASS  E 412x915: confirmation dialog fits the screen — {"l":16,"r":396,"t":300.40625,"b":614.59375,"iw":412,"ih":915}
+PASS  F 1366x768: no horizontal overflow — overflow=0
+PASS  F 1920x1080: no horizontal overflow — overflow=0
+PASS  ALL: zero console/page errors across every suite
+
+Console/page errors captured: 0
