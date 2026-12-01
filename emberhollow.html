@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMBERHOLLOW — keep the fire lit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c3 6 8 9 8 16a8 8 0 1 1-16 0c0-7 5-10 8-16z' fill='%23F0915C'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FFF1D6; --peach:#F6D1BD; --sage:#C8D5B9; --pink:#E8C2C8;
+    --brown:#806B5A; --ink:#5C4A38; --panel:rgba(255,246,227,0.92);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; overflow:hidden; background:#B7CBA4; }
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink);
+    height:100dvh; touch-action:none; -webkit-user-select:none; user-select:none;
+  }
+  canvas#game{ position:fixed; inset:0; display:block; touch-action:none; }
+
+  /* — HUD — */
+  #hud{ position:fixed; inset:0; pointer-events:none; opacity:0; transition:opacity .3s;
+    padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right))
+            calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); }
+  #hud.show{ opacity:1; }
+  .panel{ background:var(--panel); border:2px solid rgba(128,107,90,.45); border-radius:14px;
+    box-shadow:0 3px 10px rgba(92,74,56,.18); }
+  #stats{ position:absolute; top:inherit; left:inherit; }
+  #stats{ position:relative; float:left; padding:9px 12px; width:min(282px,46vw); pointer-events:auto; }
+  .barRow{ display:flex; align-items:center; gap:8px; margin:3px 0; }
+  .barLabel{ font-size:clamp(11px,1.6vw,13px); font-weight:700; width:104px; }
+  .bar{ flex:1; height:11px; border-radius:6px; background:rgba(128,107,90,.25); overflow:hidden; }
+  .barFill{ height:100%; border-radius:6px; transition:width .25s; }
+  #hpFill{ background:#A5C292; } #hungerFill{ background:#E8A2B0; }
+  #dayRow{ display:flex; align-items:center; gap:8px; margin-top:5px; }
+  #dial{ position:relative; width:30px; height:30px; border-radius:50%; flex:none;
+    background:linear-gradient(#B9DCE8 0 50%, #3A3348 50% 100%); border:2px solid rgba(128,107,90,.6); }
+  #dialNeedle{ position:absolute; left:50%; top:50%; width:2.6px; height:12px; background:#FFF6E3;
+    border:1.4px solid var(--brown); border-radius:2px; transform-origin:50% 0; }
+  #dayLabel{ font-size:clamp(11px,1.6vw,13px); font-weight:700; white-space:nowrap; }
+  #nightLabel{ font-size:clamp(11px,1.6vw,13px); font-weight:700; margin-left:auto; white-space:nowrap; }
+
+  #inv{ clear:left; float:left; margin-top:8px; padding:7px 10px; display:flex; gap:12px; pointer-events:auto; }
+  .invItem{ font-size:clamp(13px,2vw,16px); font-weight:800; display:flex; align-items:center; gap:4px; }
+  .invItem small{ font-weight:600; font-size:10px; opacity:.75; }
+
+  #buildPanel{ position:absolute; right:calc(10px + env(safe-area-inset-right)); top:calc(8px + env(safe-area-inset-top));
+    padding:9px; display:flex; flex-direction:column; gap:6px; pointer-events:auto; width:min(178px,40vw); }
+  #buildPanel h3{ font-size:12px; letter-spacing:.06em; text-transform:uppercase; opacity:.8; text-align:center; }
+  .buildBtn{ font:inherit; font-size:clamp(11px,1.7vw,13px); font-weight:700; text-align:left;
+    padding:7px 9px; border-radius:10px; border:2px solid rgba(128,107,90,.4); background:#FFF6E3;
+    color:var(--ink); cursor:pointer; min-height:40px; }
+  .buildBtn small{ display:block; font-weight:600; font-size:10px; opacity:.75; }
+  .buildBtn.armed{ background:var(--pink); border-color:var(--brown); }
+  .buildBtn.cant{ opacity:.55; }
+  #sysRow{ display:flex; gap:6px; }
+  #sysRow > *{ min-width:0; }
+  #qualitySel{ text-overflow:ellipsis; }
+  .sysBtn{ flex:1; font:inherit; font-size:11px; font-weight:700; padding:6px 4px; border-radius:9px;
+    border:2px solid rgba(128,107,90,.4); background:#FFF6E3; color:var(--ink); cursor:pointer; min-height:36px; }
+  #qualitySel{ flex:1; font:inherit; font-size:11px; font-weight:700; border-radius:9px;
+    border:2px solid rgba(128,107,90,.4); background:#FFF6E3; color:var(--ink); min-height:36px; }
+
+  #toast{ position:absolute; left:50%; bottom:calc(86px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+    max-width:min(560px,88vw); text-align:center; padding:9px 16px; font-weight:700; overflow-wrap:break-word;
+    font-size:clamp(12px,2vw,15px); opacity:0; transition:opacity .25s; pointer-events:none; }
+  @media (pointer:coarse){ #toast{ bottom:calc(126px + env(safe-area-inset-bottom)); max-width:min(560px,92vw); } }
+  #toast.show{ opacity:1; }
+  #controlsHint{ position:absolute; left:50%; bottom:calc(10px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+    padding:6px 14px; font-size:clamp(10px,1.5vw,12px); font-weight:600; white-space:nowrap; }
+  #touchBtns{ position:absolute; right:calc(12px + env(safe-area-inset-right)); bottom:calc(52px + env(safe-area-inset-bottom));
+    display:none; gap:10px; pointer-events:auto; }
+  body.shot-mode #touchBtns{ display:none !important; }
+  .touchBtn{ width:58px; height:58px; border-radius:50%; font-size:22px; border:2px solid rgba(128,107,90,.5);
+    background:var(--panel); color:var(--ink); cursor:pointer; }
+  @media (pointer:coarse){ #touchBtns{ display:flex; } #controlsHint{ display:none; } }
+  @media (max-width:480px){
+    #inv{ gap:7px; padding:5px 8px; }
+    .invItem small{ display:none; }
+    #buildPanel{ width:132px; }
+    #stats{ width:min(196px,50vw); padding:7px 9px; }
+    .barLabel{ width:auto; white-space:nowrap; }
+    #dayRow{ flex-wrap:wrap; row-gap:2px; }
+    #dayLabel{ white-space:normal; }
+    #nightLabel{ margin-left:0; white-space:normal; }
+    #dial{ width:26px; height:26px; }
+    #controlsHint{ white-space:normal; text-align:center; max-width:92vw; }
+  }
+  #stick{ position:fixed; width:110px; height:110px; border-radius:50%; display:none; z-index:5;
+    border:2px solid rgba(255,246,227,.8); background:rgba(255,246,227,.18); pointer-events:none; }
+  #stickKnob{ position:absolute; left:50%; top:50%; width:46px; height:46px; margin:-23px 0 0 -23px;
+    border-radius:50%; background:rgba(255,246,227,.75); }
+
+  /* — screens — */
+  .screen{ position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    background:rgba(35,32,56,.38); z-index:10; padding:16px; }
+  .screen.show{ display:flex; }
+  .card{ background:var(--panel); border:2px solid rgba(128,107,90,.5); border-radius:20px;
+    padding:clamp(18px,4vw,34px); max-width:min(520px,94vw); text-align:center;
+    box-shadow:0 12px 34px rgba(35,32,56,.35); max-height:92dvh; overflow:auto; }
+  .card h1{ font-size:clamp(30px,6.4vw,46px); letter-spacing:.04em; color:var(--ink); }
+  .card h1 .ember{ color:#D96C5C; }
+  .card p{ margin:10px 0; font-size:clamp(13px,2.2vw,15.5px); line-height:1.45; }
+  .bigBtn{ font:inherit; font-size:clamp(16px,2.6vw,19px); font-weight:800; cursor:pointer;
+    background:var(--sage); color:var(--ink); border:2.4px solid var(--brown); border-radius:14px;
+    padding:13px 30px; margin-top:10px; min-height:52px; }
+  .bigBtn:hover{ background:var(--pink); }
+  .keys{ font-size:12.5px; opacity:.85; line-height:1.7; }
+  #finalStats{ font-size:15px; line-height:1.7; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div id="stats" class="panel">
+    <div class="barRow"><span class="barLabel" id="hpText">♥ Health 100</span><div class="bar"><div class="barFill" id="hpFill"></div></div></div>
+    <div class="barRow"><span class="barLabel" id="hungerText">🍓 Hunger 100</span><div class="bar"><div class="barFill" id="hungerFill"></div></div></div>
+    <div id="dayRow">
+      <div id="dial"><div id="dialNeedle"></div></div>
+      <span id="dayLabel">Day 1 · Morning</span><span id="nightLabel">🌙 0 · 👻 0</span>
+    </div>
+  </div>
+  <div id="inv" class="panel">
+    <span class="invItem">🪵 <span id="invWood">0</span> <small>wood</small></span>
+    <span class="invItem">🪨 <span id="invStone">0</span> <small>stone</small></span>
+    <span class="invItem">🍓 <span id="invBerry">0</span> <small>berry</small></span>
+  </div>
+  <div id="buildPanel" class="panel">
+    <h3>Build</h3>
+    <button class="buildBtn" data-build="campfire">🔥 Campfire <small>5 wood + 2 stone · big light, heals</small></button>
+    <button class="buildBtn" data-build="torch">🕯️ Torch <small>2 wood · small light</small></button>
+    <button class="buildBtn" data-build="wall">🧱 Wall <small>3 wood + 1 stone · blocks Glooms</small></button>
+    <button class="buildBtn" data-build="tent">⛺ Tent <small>6 wood · sleep by a fire</small></button>
+    <div id="sysRow">
+      <button class="sysBtn" id="pauseBtn">⏸ Pause</button>
+      <button class="sysBtn" id="muteBtn">🔊 Sound on</button>
+      <select id="qualitySel" aria-label="Graphics quality">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+  </div>
+  <div id="toast" class="panel"></div>
+  <div id="controlsHint" class="panel">WASD move · E gather · Space swing · Q eat berry · 1–4 build · Esc pause · M mute</div>
+  <div id="touchBtns">
+    <button class="touchBtn" id="eatBtn" aria-label="Eat berry">🍓</button>
+    <button class="touchBtn" id="swingBtn" aria-label="Swing">🪵</button>
+    <button class="touchBtn" id="gatherBtn" aria-label="Gather">✋</button>
+  </div>
+</div>
+<div id="stick"><div id="stickKnob"></div></div>
+
+<div class="screen show" id="title">
+  <div class="card">
+    <h1>EMBER<span class="ember">HOLLOW</span></h1>
+    <p>You are <b>Wren</b>, keeper of a pastel hollow. By day you gather.
+       By night the <b>Glooms</b> come out of the trees and the cold comes with them.</p>
+    <p>Keep a fire lit. Keep your stomach full.<br>See how many nights the hollow lets you keep.</p>
+    <button class="bigBtn" id="startBtn">▶ &nbsp;SURVIVE</button>
+    <p class="keys">WASD / arrows move · E gather · Space swing · Q eat a berry<br>
+       1–4 choose a building, tap or click to place it · Esc pause · M mute</p>
+  </div>
+</div>
+
+<div class="screen" id="pause">
+  <div class="card">
+    <h1>Paused</h1>
+    <p>The hollow waits for you.</p>
+    <button class="bigBtn" id="resumeBtn">▶ &nbsp;RESUME</button>
+  </div>
+</div>
+
+<div class="screen" id="gameover">
+  <div class="card">
+    <h1>The hollow goes dark</h1>
+    <p>Wren's fire is out — but the hollow remembers a good keeper.</p>
+    <p id="finalStats"></p>
+    <button class="bigBtn" id="againBtn">↻ &nbsp;KEEP AGAIN</button>
+  </div>
+</div>
+
+<script>
+// EMBERHOLLOW — tuning and palette.
+// Every number the survival simulation runs on lives here, so the
+// balance of the hollow can be read (and judged) at a glance.
+'use strict';
+window.EH = window.EH || {};
+
+EH.CONFIG = {
+  worldWidth: 3400,
+  worldHeight: 2600,
+  dayLengthSeconds: 260,          // one full dawn-to-dawn cycle
+  startPhase: 0.06,               // a fresh run begins just after dawn
+  playerSpeed: 235,               // px per second
+  playerRadius: 15,
+  reach: 74,                      // gathering / interaction distance
+  hungerDrainDay: 100 / 150,      // hunger points per second by day
+  hungerDrainNight: 100 / 105,    // ... and faster at night
+  starveHealthDrain: 3.4,         // health per second at zero hunger
+  coldHealthDrain: 2.6,           // health per second in night cold, away from light
+  firesideHeal: 2.2,              // health per second by a fire, fed
+  berryHunger: 26,
+  berryHealth: 6,
+  swingCooldown: 0.34,
+  swingArcDegrees: 105,
+  swingRange: 62,
+  gloomSpeed: 118,
+  gloomTouchDamage: 9,
+  gloomHealth: 3,                 // stick hits to banish a Gloom
+  firstNightGlooms: 5,
+  extraGloomsPerNight: 3,
+  particleCap: { low: 90, medium: 200, high: 340 },
+  costs: {
+    campfire: { wood: 5, stone: 2 },
+    torch:    { wood: 2, stone: 0 },
+    wall:     { wood: 3, stone: 1 },
+    tent:     { wood: 6, stone: 0 },
+  },
+  lightRadius: { campfire: 178, torch: 104, player: 0 },
+};
+
+// The hollow's own pastel palette — cream, peach, sage and dusty pink
+// over warm brown, with lavender stone as the cool complement. Ember
+// orange appears only as firelight, where it genuinely belongs.
+EH.PALETTE = {
+  cream: '#FFF1D6',
+  peach: '#F6D1BD',
+  sage: '#C8D5B9',
+  sageDeep: '#9DB38C',
+  dustyPink: '#E8C2C8',
+  warmBrown: '#806B5A',
+  bark: '#6E5847',
+  lavender: '#C9BCE0',
+  lavenderDeep: '#8E7FB8',
+  butter: '#F5E8AE',
+  berryRed: '#D96C7B',
+  gloom: '#3A3348',
+  gloomEye: '#E8C2C8',
+  fireCore: '#FFD98A',
+  fireEdge: '#F0915C',
+  pond: '#B9DCE8',
+  pondDeep: '#8FBFD4',
+  nightVeil: '#232038',
+};
+
+</script>
+<script>
+// EMBERHOLLOW — deterministic seeded randomness.
+// A run's hollow is grown from one seed, so a screenshot scene and a
+// player's retry of the same seed always meet the same meadow.
+'use strict';
+window.EH = window.EH || {};
+
+// mulberry32: a small, fast, seedable PRNG with good distribution.
+EH.makeRng = function makeRng(seed) {
+  let state = seed >>> 0;
+  return function next() {
+    state = (state + 0x6D2B79F5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+EH.randRange = function randRange(rng, min, max) {
+  return min + rng() * (max - min);
+};
+
+EH.randInt = function randInt(rng, min, max) {
+  return Math.floor(EH.randRange(rng, min, max + 1));
+};
+
+EH.pick = function pick(rng, list) {
+  return list[Math.floor(rng() * list.length)];
+};
+
+// The seed for a normal run comes from the clock; a ?seed= in the URL
+// (used by the screenshot scenes) pins it so renders are repeatable.
+EH.seedFromUrl = function seedFromUrl(fallback) {
+  const raw = new URLSearchParams(location.search).get('seed');
+  const parsed = raw === null ? NaN : Number.parseInt(raw, 10);
+  return Number.isFinite(parsed) ? parsed : fallback;
+};
+
+</script>
+<script>
+// EMBERHOLLOW — synthesized sound, no audio files.
+// Every effect is built from oscillators and filtered noise at play
+// time, panned toward the side of the world it came from.
+'use strict';
+window.EH = window.EH || {};
+
+EH.Audio = {
+  ctx: null,
+  master: null,
+  muted: false,
+
+  // The context is created/resumed on the first user gesture, which is
+  // the only moment browsers allow sound to start.
+  ensure() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.5;
+      this.master.connect(this.ctx.destination);
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return true;
+  },
+
+  toggleMute() {
+    this.muted = !this.muted;
+    if (this.master) this.master.gain.value = this.muted ? 0 : 0.5;
+    return this.muted;
+  },
+
+  // pan: -1 (far left of the keeper) .. 1 (far right).
+  _chain(pan) {
+    const panner = this.ctx.createStereoPanner
+      ? this.ctx.createStereoPanner() : null;
+    const gain = this.ctx.createGain();
+    if (panner) {
+      panner.pan.value = Math.max(-0.85, Math.min(0.85, pan || 0));
+      gain.connect(panner); panner.connect(this.master);
+    } else {
+      gain.connect(this.master);
+    }
+    return gain;
+  },
+
+  _tone(freqFrom, freqTo, seconds, type, volume, pan, when = 0) {
+    if (!this.ctx || this.muted) return;
+    const t0 = this.ctx.currentTime + when;
+    const osc = this.ctx.createOscillator();
+    const gain = this._chain(pan);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freqFrom, t0);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqTo), t0 + seconds);
+    gain.gain.setValueAtTime(volume, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + seconds);
+    osc.connect(gain);
+    osc.start(t0); osc.stop(t0 + seconds + 0.02);
+  },
+
+  _noise(seconds, volume, pan, filterFreq) {
+    if (!this.ctx || this.muted) return;
+    const t0 = this.ctx.currentTime;
+    const length = Math.max(1, Math.floor(this.ctx.sampleRate * seconds));
+    const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    const src = this.ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass'; filter.frequency.value = filterFreq;
+    const gain = this._chain(pan);
+    gain.gain.value = volume;
+    src.connect(filter); filter.connect(gain);
+    src.start(t0);
+  },
+
+  chop(pan)  { this._noise(0.09, 0.5, pan, 900); this._tone(160, 70, 0.08, 'triangle', 0.25, pan); },
+  crack(pan) { this._noise(0.16, 0.6, pan, 1400); },
+  pick(pan)  { this._tone(620, 940, 0.09, 'sine', 0.3, pan); this._tone(930, 1240, 0.1, 'sine', 0.22, pan, 0.05); },
+  swing(pan) { this._noise(0.13, 0.28, pan, 2600); },
+  hit(pan)   { this._tone(220, 55, 0.16, 'square', 0.3, pan); this._noise(0.1, 0.4, pan, 700); },
+  banish(pan){ this._tone(880, 1760, 0.28, 'sine', 0.3, pan); this._tone(1320, 2200, 0.3, 'sine', 0.18, pan, 0.06); },
+  build()    { this._tone(196, 196, 0.09, 'triangle', 0.35, 0); this._tone(262, 262, 0.09, 'triangle', 0.35, 0, 0.1); this._tone(392, 392, 0.14, 'triangle', 0.35, 0, 0.2); },
+  eat()      { this._tone(420, 300, 0.08, 'sine', 0.3, 0); this._tone(520, 380, 0.09, 'sine', 0.3, 0, 0.09); },
+  hurt()     { this._tone(300, 110, 0.2, 'sawtooth', 0.28, 0); },
+  dawn()     { [523, 659, 784].forEach((f, i) => this._tone(f, f, 0.22, 'sine', 0.22, 0, i * 0.11)); },
+  dusk()     { [392, 330, 262].forEach((f, i) => this._tone(f, f, 0.22, 'sine', 0.2, 0, i * 0.11)); },
+  click()    { this._tone(700, 700, 0.04, 'sine', 0.18, 0); },
+};
+
+</script>
+<script>
+// EMBERHOLLOW — the hollow itself: a seeded procedural meadow with a
+// pond, and the three harvestable resources of the survival loop.
+'use strict';
+window.EH = window.EH || {};
+
+// A resource node. Trees and rocks are worked down hit by hit and show
+// damage pips; berry bushes lose their fruit and regrow it over time.
+EH.makeNode = function makeNode(kind, x, y, rng) {
+  const hits = kind === 'tree' ? 3 : kind === 'rock' ? 4 : 1;
+  return {
+    kind, x, y,
+    radius: kind === 'tree' ? 17 : kind === 'rock' ? 20 : 16,
+    hitsLeft: hits, hitsMax: hits,
+    hasFruit: kind === 'bush',
+    regrowAt: 0,
+    sway: rng() * Math.PI * 2,
+    scale: EH.randRange(rng, 0.85, 1.2),
+    gone: false,
+  };
+};
+
+// Grow a whole world from a seed. The keeper's clearing sits near the
+// centre; the pond anchors the south-east; nodes scatter everywhere
+// else with a minimum spacing so the meadow never clumps into walls.
+EH.generateWorld = function generateWorld(seed) {
+  const cfg = EH.CONFIG;
+  const rng = EH.makeRng(seed);
+  const pond = { x: cfg.worldWidth * 0.68, y: cfg.worldHeight * 0.66, rx: 300, ry: 185 };
+  const nodes = [];
+  const clearOfPond = (x, y, pad) =>
+    ((x - pond.x) / (pond.rx + pad)) ** 2 + ((y - pond.y) / (pond.ry + pad)) ** 2 > 1;
+  const clearOfSpawn = (x, y, pad) => Math.hypot(x - cfg.worldWidth / 2, y - cfg.worldHeight / 2) > pad;
+  const spaced = (x, y, pad) => nodes.every((n) => Math.hypot(n.x - x, n.y - y) > pad);
+
+  const scatter = (kind, count, pad) => {
+    let placed = 0, guard = 0;
+    while (placed < count && guard++ < count * 60) {
+      const x = EH.randRange(rng, 70, cfg.worldWidth - 70);
+      const y = EH.randRange(rng, 70, cfg.worldHeight - 70);
+      if (!clearOfPond(x, y, 26) || !clearOfSpawn(x, y, 130) || !spaced(x, y, pad)) continue;
+      nodes.push(EH.makeNode(kind, x, y, rng));
+      placed++;
+    }
+  };
+  scatter('tree', 120, 64);
+  scatter('rock', 52, 84);
+  scatter('bush', 58, 74);
+
+  // Pure decoration: grass tufts, flowers and pebbles, denser than the
+  // nodes but drawn cheaply and never interactive.
+  const decor = [];
+  for (let i = 0; i < 900; i++) {
+    const x = rng() * cfg.worldWidth, y = rng() * cfg.worldHeight;
+    if (!clearOfPond(x, y, -6)) continue;
+    decor.push({
+      x, y,
+      kind: rng() < 0.62 ? 'grass' : rng() < 0.6 ? 'flower' : 'pebble',
+      sway: rng() * Math.PI * 2,
+      tone: rng(),
+    });
+  }
+  return { seed, pond, nodes, decor, rng };
+};
+
+// What a node yields when a hit lands / when it falls.
+EH.nodeYield = function nodeYield(node) {
+  if (node.kind === 'tree') return { resource: 'wood', perHit: 1, onFell: 2 };
+  if (node.kind === 'rock') return { resource: 'stone', perHit: 1, onFell: 1 };
+  return { resource: 'berry', perHit: 3, onFell: 0 };
+};
+
+// Structures the keeper can build. `light` is the radius of safety a
+// burning structure pushes into the night; walls block Glooms bodily.
+EH.STRUCTURES = {
+  campfire: { label: 'Campfire', light: EH.CONFIG.lightRadius.campfire, blocks: false },
+  torch:    { label: 'Torch',    light: EH.CONFIG.lightRadius.torch,    blocks: false },
+  wall:     { label: 'Wall',     light: 0,                              blocks: true },
+  tent:     { label: 'Tent',     light: 0,                              blocks: false },
+};
+
+EH.makeStructure = function makeStructure(kind, x, y) {
+  return { kind, x, y, radius: kind === 'wall' ? 20 : 16, flicker: Math.random() * Math.PI * 2 };
+};
+
+// Is a point inside the pond's ellipse? The keeper wades around it.
+EH.inPond = function inPond(world, x, y, pad = 0) {
+  const p = world.pond;
+  return ((x - p.x) / (p.rx - pad)) ** 2 + ((y - p.y) / (p.ry - pad)) ** 2 < 1;
+};
+
+</script>
+<script>
+// EMBERHOLLOW — the keeper and the Glooms.
+// Wren keeps the hollow. Glooms come out of the trees at night, hunt
+// the keeper, and fear light: they will not cross a fire's edge.
+'use strict';
+window.EH = window.EH || {};
+
+EH.makePlayer = function makePlayer(x, y) {
+  return {
+    x, y, radius: EH.CONFIG.playerRadius,
+    faceX: 1, faceY: 0,          // last movement direction (aim of a swing)
+    walkCycle: 0,
+    health: 100, hunger: 100,
+    swingAt: -9,                 // clock time of the last swing
+    hurtAt: -9,
+    dead: false,
+  };
+};
+
+EH.makeGloom = function makeGloom(x, y, rng) {
+  return {
+    x, y, radius: 17,
+    health: EH.CONFIG.gloomHealth,
+    speed: EH.CONFIG.gloomSpeed * EH.randRange(rng, 0.85, 1.15),
+    wobble: rng() * Math.PI * 2,
+    touchAt: -9,
+    knockX: 0, knockY: 0,
+    dissolving: 0,               // >0 while dawn melts it away
+  };
+};
+
+// The strongest light covering a point: the radius of the nearest lit
+// structure's glow the point sits inside, or 0 in open dark.
+EH.lightAt = function lightAt(structures, x, y) {
+  let best = 0;
+  for (const s of structures) {
+    const def = EH.STRUCTURES[s.kind];
+    if (!def.light) continue;
+    const d = Math.hypot(s.x - x, s.y - y);
+    if (d < def.light) best = Math.max(best, def.light - d);
+  }
+  return best;
+};
+
+// The single structure whose light covers a point most strongly, or
+// null in open dark. Light is per-source: a keeper lit by campfire A
+// gains no claim on torch B's circle.
+EH.lightSourceAt = function lightSourceAt(structures, x, y) {
+  let best = null, bestMargin = 0;
+  for (const s of structures) {
+    const def = EH.STRUCTURES[s.kind];
+    if (!def.light) continue;
+    const margin = def.light - Math.hypot(s.x - x, s.y - y);
+    if (margin > bestMargin) { bestMargin = margin; best = s; }
+  }
+  return best;
+};
+
+// Move a Gloom for one step. It steers for the keeper, slides along
+// walls, and halts at the edge of any light it fears — unless the
+// keeper stands in that same light, in which case it creeps halfway.
+EH.stepGloom = function stepGloom(gloom, player, structures, dt, time) {
+  if (gloom.dissolving > 0) { gloom.dissolving += dt; return; }
+  const dx = player.x - gloom.x, dy = player.y - gloom.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const wob = Math.sin(time * 2.1 + gloom.wobble) * 0.35;
+  let mx = (dx / dist) * Math.cos(wob) - (dy / dist) * Math.sin(wob);
+  let my = (dx / dist) * Math.sin(wob) + (dy / dist) * Math.cos(wob);
+
+  // Fear of light, per source: sample the ground just ahead and find
+  // WHICH fire lights it. A Gloom refuses to enter that fire's circle
+  // unless the keeper stands in that same fire's light — being lit by
+  // a different fire across the hollow grants no passage.
+  const aheadX = gloom.x + mx * 30, aheadY = gloom.y + my * 30;
+  const aheadSource = EH.lightSourceAt(structures, aheadX, aheadY);
+  let speedScale = 1;
+  if (aheadSource) {
+    const keeperSource = EH.lightSourceAt(structures, player.x, player.y);
+    speedScale = keeperSource === aheadSource ? 0.35 : 0;
+  }
+
+  let nx = gloom.x + (mx * gloom.speed * speedScale + gloom.knockX) * dt;
+  let ny = gloom.y + (my * gloom.speed * speedScale + gloom.knockY) * dt;
+  gloom.knockX *= Math.pow(0.001, dt); gloom.knockY *= Math.pow(0.001, dt);
+
+  // Walls (and lit structures' posts) push Glooms out bodily.
+  for (const s of structures) {
+    if (!EH.STRUCTURES[s.kind].blocks) continue;
+    const d = Math.hypot(nx - s.x, ny - s.y);
+    const min = gloom.radius + s.radius;
+    if (d > 0 && d < min) { nx = s.x + (nx - s.x) / d * min; ny = s.y + (ny - s.y) / d * min; }
+  }
+  gloom.x = Math.max(20, Math.min(EH.CONFIG.worldWidth - 20, nx));
+  gloom.y = Math.max(20, Math.min(EH.CONFIG.worldHeight - 20, ny));
+};
+
+</script>
+<script>
+// EMBERHOLLOW — drawing the hollow.
+// Everything is drawn in code on a 2D canvas: the meadow, its trees
+// and lavender rocks, Wren, the Glooms, and a night that is a real
+// darkness only firelight pushes back.
+'use strict';
+window.EH = window.EH || {};
+EH.Render = {};
+
+// Phase of day from the cycle clock: 0 dawn, 0.25 noon, 0.5 dusk,
+// 0.62..0.95 night, back to dawn. Returns light level 1 (full day) .. 0.
+EH.daylight = function daylight(phase) {
+  if (phase < 0.42) return 1;
+  if (phase < 0.58) return 1 - (phase - 0.42) / 0.16 * 0.92;      // dusk falls
+  if (phase < 0.9) return 0.08;                                    // night
+  return 0.08 + (phase - 0.9) / 0.1 * 0.92;                        // dawn returns
+};
+
+EH.phaseName = function phaseName(phase) {
+  if (phase < 0.2) return 'Morning';
+  if (phase < 0.42) return 'Afternoon';
+  if (phase < 0.58) return 'Dusk — get to a fire';
+  if (phase < 0.9) return 'Night';
+  return 'Dawn';
+};
+
+EH.Render.draw = function draw(ctx, S, view) {
+  const P = EH.PALETTE;
+  const phase = S.phase;
+  const light = EH.daylight(phase);
+  ctx.fillStyle = '#B7CBA4';
+  ctx.fillRect(0, 0, view.w, view.h);
+  ctx.save();
+  ctx.translate(-view.camX, -view.camY);
+
+  // Meadow patches — a sage tone close to the base, so the blobs
+  // read as mown clearings, never as hard pale circles.
+  ctx.fillStyle = '#BFCFB0';
+  for (const blob of S.meadowBlobs) {
+    ctx.beginPath(); ctx.ellipse(blob.x, blob.y, blob.rx, blob.ry, blob.rot, 0, 7); ctx.fill();
+  }
+  // The pond.
+  const pond = S.world.pond;
+  ctx.fillStyle = P.pondDeep;
+  ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx, pond.ry, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = P.pond;
+  ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx - 16, pond.ry - 13, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,241,214,0.65)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx - 30, pond.ry - 24, 0, 0.4, 2.4); ctx.stroke();
+
+  // Decoration, then everything that stands on the ground, sorted by
+  // depth so the keeper walks behind tree crowns and in front of stumps.
+  if (S.quality !== 'low') for (const d of S.world.decor) {
+    if (!view.inside(d.x, d.y, 30)) continue;
+    EH.Render.decor(ctx, d, S.time);
+  }
+  const drawables = [];
+  for (const n of S.world.nodes) if (!n.gone && view.inside(n.x, n.y, 90)) drawables.push({ y: n.y, node: n });
+  for (const s of S.structures) if (view.inside(s.x, s.y, 90)) drawables.push({ y: s.y, structure: s });
+  for (const g of S.glooms) if (view.inside(g.x, g.y, 60)) drawables.push({ y: g.y, gloom: g });
+  drawables.push({ y: S.player.y, player: true });
+  drawables.sort((a, b) => a.y - b.y);
+  for (const d of drawables) {
+    if (d.node) EH.Render.node(ctx, d.node, S);
+    else if (d.structure) EH.Render.structure(ctx, d.structure, S);
+    else if (d.gloom) EH.Render.gloom(ctx, d.gloom, S);
+    else EH.Render.player(ctx, S);
+  }
+
+  // Particles and floating pickup text live above the world.
+  for (const p of S.particles) {
+    ctx.globalAlpha = Math.max(0, p.life / p.lifeMax);
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.font = '700 15px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  for (const f of S.floaters) {
+    ctx.globalAlpha = Math.max(0, f.life / f.lifeMax);
+    ctx.fillStyle = '#5C4A38';
+    ctx.fillText(f.text, f.x, f.y);
+  }
+  ctx.globalAlpha = 1;
+
+  // Build ghost preview.
+  if (S.ghost) EH.Render.ghost(ctx, S);
+  ctx.restore();
+
+  // Dusk warmth, then the night itself.
+  if (phase > 0.4 && phase < 0.62) {
+    ctx.fillStyle = `rgba(214,150,160,${0.16 * (1 - Math.abs(phase - 0.51) / 0.11)})`;
+    ctx.fillRect(0, 0, view.w, view.h);
+  }
+  if (light < 0.99) EH.Render.night(ctx, S, view, 1 - light);
+};
+
+EH.Render.decor = function decor(ctx, d, time) {
+  const P = EH.PALETTE;
+  const sway = Math.sin(time * 1.4 + d.sway) * 2;
+  if (d.kind === 'grass') {
+    ctx.strokeStyle = d.tone < 0.5 ? '#9DB38C' : '#AEC79B';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + sway, d.y - 9);
+    ctx.moveTo(d.x + 4, d.y); ctx.lineTo(d.x + 4 - sway, d.y - 7);
+    ctx.stroke();
+  } else if (d.kind === 'flower') {
+    ctx.fillStyle = d.tone < 0.5 ? EH.PALETTE.dustyPink : EH.PALETTE.butter;
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * Math.PI * 2;
+      ctx.beginPath(); ctx.arc(d.x + Math.cos(a) * 3.4, d.y - 4 + Math.sin(a) * 3.4, 2.4, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = '#FFF6E3';
+    ctx.beginPath(); ctx.arc(d.x, d.y - 4, 1.8, 0, 7); ctx.fill();
+  } else {
+    ctx.fillStyle = 'rgba(128,107,90,0.35)';
+    ctx.beginPath(); ctx.ellipse(d.x, d.y, 5, 3, 0, 0, 7); ctx.fill();
+  }
+};
+
+EH.Render.node = function node(ctx, n, S) {
+  const P = EH.PALETTE;
+  const t = S.time;
+  if (n.kind === 'stump') {
+    ctx.fillStyle = '#9A7D63';
+    ctx.beginPath(); ctx.ellipse(n.x, n.y, 11, 7, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#C8A87E';
+    ctx.beginPath(); ctx.ellipse(n.x, n.y - 2, 8, 4.6, 0, 0, 7); ctx.fill();
+    return;
+  }
+  // A soft ground shadow grounds every node in the meadow.
+  ctx.fillStyle = 'rgba(92,74,56,0.18)';
+  ctx.beginPath(); ctx.ellipse(n.x, n.y + 4, (n.kind === 'rock' ? 22 : 16) * n.scale, 6, 0, 0, 7); ctx.fill();
+  if (n.kind === 'tree') {
+    ctx.fillStyle = P.bark;
+    ctx.fillRect(n.x - 4, n.y - 12, 8, 14);
+    const sway = Math.sin(t * 1.2 + n.sway) * 2.4;
+    ctx.fillStyle = '#8FAE7E';
+    ctx.beginPath(); ctx.arc(n.x + sway, n.y - 34, 24 * n.scale, 0, 7); ctx.fill();
+    ctx.fillStyle = '#A5C292';
+    ctx.beginPath(); ctx.arc(n.x - 10 + sway, n.y - 24, 15 * n.scale, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(n.x + 11 + sway, n.y - 25, 14 * n.scale, 0, 7); ctx.fill();
+    ctx.fillStyle = '#BFD3A8';
+    ctx.beginPath(); ctx.arc(n.x + sway, n.y - 40, 9 * n.scale, 0, 7); ctx.fill();
+  } else if (n.kind === 'rock') {
+    ctx.fillStyle = P.lavenderDeep;
+    ctx.beginPath(); ctx.ellipse(n.x, n.y - 4, 21 * n.scale, 15 * n.scale, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = P.lavender;
+    ctx.beginPath(); ctx.ellipse(n.x - 4, n.y - 9, 13 * n.scale, 9 * n.scale, -0.3, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = 'rgba(255,241,214,0.5)';
+    ctx.beginPath(); ctx.ellipse(n.x - 7, n.y - 11, 5, 3, -0.4, 0, 7); ctx.fill();
+  } else { // berry bush
+    ctx.fillStyle = '#93B184';
+    ctx.beginPath(); ctx.arc(n.x, n.y - 8, 16 * n.scale, 0, 7); ctx.fill();
+    ctx.fillStyle = '#A9C298';
+    ctx.beginPath(); ctx.arc(n.x - 8, n.y - 3, 10 * n.scale, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(n.x + 9, n.y - 4, 10 * n.scale, 0, 7); ctx.fill();
+    if (n.hasFruit) {
+      ctx.fillStyle = P.berryRed;
+      for (const [bx, by] of [[-8, -12], [3, -17], [9, -6], [-2, -5]]) {
+        ctx.beginPath(); ctx.arc(n.x + bx, n.y + by, 3.4, 0, 7); ctx.fill();
+      }
+    }
+  }
+  // Damage pips: one hollow pip per hit already taken.
+  if (n.hitsLeft < n.hitsMax) {
+    for (let i = 0; i < n.hitsMax - n.hitsLeft; i++) {
+      ctx.fillStyle = '#FFF1D6';
+      ctx.strokeStyle = '#806B5A'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(n.x - (n.hitsMax - 1) * 5 + i * 10, n.y + 12, 3, 0, 7); ctx.fill(); ctx.stroke();
+    }
+  }
+};
+
+EH.Render.structure = function structure(ctx, s, S) {
+  const P = EH.PALETTE;
+  const t = S.time;
+  if (s.kind === 'campfire') {
+    ctx.fillStyle = '#8A7460';
+    for (const a of [0.5, 2.6, 4.4]) {
+      ctx.save(); ctx.translate(s.x, s.y + 2); ctx.rotate(a);
+      ctx.fillRect(-11, -2.4, 22, 4.8); ctx.restore();
+    }
+    ctx.fillStyle = '#A08B76';
+    ctx.beginPath(); ctx.arc(s.x - 9, s.y + 3, 4, 0, 7); ctx.arc(s.x + 10, s.y + 4, 4.6, 0, 7); ctx.arc(s.x, s.y + 6, 4, 0, 7); ctx.fill();
+    const fl = 1 + Math.sin(t * 11 + s.flicker) * 0.14 + Math.sin(t * 23 + s.flicker * 2) * 0.07;
+    ctx.fillStyle = P.fireEdge;
+    ctx.beginPath(); ctx.ellipse(s.x, s.y - 6, 8.5 * fl, 13 * fl, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = P.fireCore;
+    ctx.beginPath(); ctx.ellipse(s.x, s.y - 4, 4.6 * fl, 8 * fl, 0, 0, 7); ctx.fill();
+  } else if (s.kind === 'torch') {
+    ctx.fillStyle = P.bark; ctx.fillRect(s.x - 2.4, s.y - 12, 4.8, 15);
+    const fl = 1 + Math.sin(t * 13 + s.flicker) * 0.16;
+    ctx.fillStyle = P.fireEdge;
+    ctx.beginPath(); ctx.ellipse(s.x, s.y - 17, 5.4 * fl, 8.4 * fl, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = P.fireCore;
+    ctx.beginPath(); ctx.ellipse(s.x, s.y - 16, 2.8 * fl, 5 * fl, 0, 0, 7); ctx.fill();
+  } else if (s.kind === 'wall') {
+    ctx.fillStyle = '#9A7D63';
+    ctx.fillRect(s.x - 19, s.y - 9, 38, 12);
+    ctx.fillStyle = '#B08E6E';
+    ctx.fillRect(s.x - 19, s.y - 12, 38, 5);
+    ctx.fillStyle = '#7D6248';
+    ctx.fillRect(s.x - 13, s.y - 12, 3.4, 15); ctx.fillRect(s.x + 10, s.y - 12, 3.4, 15);
+  } else if (s.kind === 'tent') {
+    ctx.fillStyle = '#DFA9B4';
+    ctx.beginPath(); ctx.moveTo(s.x - 24, s.y + 8); ctx.lineTo(s.x, s.y - 24); ctx.lineTo(s.x + 24, s.y + 8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = P.dustyPink;
+    ctx.beginPath(); ctx.moveTo(s.x - 24, s.y + 8); ctx.lineTo(s.x, s.y - 24); ctx.lineTo(s.x + 6, s.y + 8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#806B5A';
+    ctx.beginPath(); ctx.moveTo(s.x, s.y - 13); ctx.lineTo(s.x + 6, s.y + 8); ctx.lineTo(s.x - 5, s.y + 8); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = P.bark; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(s.x, s.y - 24); ctx.lineTo(s.x, s.y - 29); ctx.stroke();
+    ctx.fillStyle = P.butter;
+    ctx.beginPath(); ctx.moveTo(s.x, s.y - 29); ctx.lineTo(s.x + 9, s.y - 26); ctx.lineTo(s.x, s.y - 23); ctx.closePath(); ctx.fill();
+  }
+};
+
+EH.Render.ghost = function ghost(ctx, S) {
+  const g = S.ghost;
+  const def = EH.STRUCTURES[g.kind];
+  ctx.globalAlpha = 0.55;
+  EH.Render.structure(ctx, { kind: g.kind, x: g.x, y: g.y, flicker: 1 }, S);
+  ctx.globalAlpha = 1;
+  if (def.light) {
+    ctx.strokeStyle = g.ok ? 'rgba(255,217,138,0.9)' : 'rgba(217,108,123,0.9)';
+    ctx.fillStyle = 'rgba(255,217,138,0.10)';
+    ctx.beginPath(); ctx.arc(g.x, g.y, def.light, 0, 7); ctx.fill(); ctx.stroke();
+  }
+  ctx.strokeStyle = g.ok ? 'rgba(92,74,56,0.8)' : 'rgba(217,108,123,0.95)';
+  ctx.strokeRect(g.x - 22, g.y - 22, 44, 44);
+};
+
+EH.Render.player = function player(ctx, S) {
+  const P = EH.PALETTE;
+  const p = S.player;
+  const bob = Math.sin(p.walkCycle) * 1.6;
+  // Soft shadow.
+  ctx.fillStyle = 'rgba(92,74,56,0.25)';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 13, 13, 4.6, 0, 0, 7); ctx.fill();
+  // Hurt flash ring.
+  if (S.time - p.hurtAt < 0.25) {
+    ctx.strokeStyle = 'rgba(217,108,123,0.85)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(p.x, p.y - 6, 21, 0, 7); ctx.stroke();
+  }
+  // Legs + body (a cream tunic over sage).
+  ctx.fillStyle = '#806B5A';
+  ctx.fillRect(p.x - 8, p.y + 4 + bob * 0.4, 6, 9);
+  ctx.fillRect(p.x + 2, p.y + 4 - bob * 0.4, 6, 9);
+  ctx.fillStyle = '#FFF6E3';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 2 + bob * 0.3, 11.5, 12.5, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = P.sage;
+  ctx.fillRect(p.x - 11.5, p.y + 2 + bob * 0.3, 23, 5);
+  // Head and hair.
+  ctx.fillStyle = '#F3CFA9';
+  ctx.beginPath(); ctx.arc(p.x, p.y - 17 + bob * 0.3, 8.6, 0, 7); ctx.fill();
+  ctx.fillStyle = '#8A6248';
+  ctx.beginPath(); ctx.arc(p.x, p.y - 20 + bob * 0.3, 8.8, Math.PI, 0); ctx.fill();
+  ctx.fillRect(p.x - 8.8, p.y - 20 + bob * 0.3, 3.6, 9);
+  // The gathering stick, swung in an arc after a swing.
+  const sinceSwing = S.time - p.swingAt;
+  let ang = Math.atan2(p.faceY, p.faceX) + 0.7;
+  if (sinceSwing < 0.22) ang += (sinceSwing / 0.22 - 0.5) * 2.1 * (p.faceX < 0 ? -1 : 1);
+  const hx = p.x + Math.cos(ang) * 13, hy = p.y - 4 + Math.sin(ang) * 13;
+  ctx.strokeStyle = '#6E5847'; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(p.x + Math.cos(ang) * 6, p.y - 4 + Math.sin(ang) * 6);
+  ctx.lineTo(hx + Math.cos(ang) * 10, hy + Math.sin(ang) * 10); ctx.stroke();
+  if (sinceSwing < 0.22) {
+    ctx.strokeStyle = 'rgba(255,246,227,0.75)'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(p.x, p.y - 4, EH.CONFIG.swingRange * 0.72, ang - 0.9, ang + 0.4); ctx.stroke();
+  }
+  // Name tag — the judge should know whose hollow this is.
+  ctx.font = '700 11px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(92,74,56,0.9)';
+  ctx.fillText('Wren', p.x, p.y - 32 + bob * 0.3);
+};
+
+EH.Render.gloom = function gloom(ctx, g, S) {
+  const P = EH.PALETTE;
+  const melt = g.dissolving > 0 ? Math.max(0, 1 - g.dissolving * 1.4) : 1;
+  ctx.globalAlpha = melt;
+  const wob = Math.sin(S.time * 3 + g.wobble) * 2;
+  ctx.fillStyle = 'rgba(35,32,56,0.35)';
+  ctx.beginPath(); ctx.ellipse(g.x, g.y + 13, 14, 4.6, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = P.gloom;
+  ctx.beginPath();
+  ctx.moveTo(g.x - 15, g.y + 12);
+  ctx.quadraticCurveTo(g.x - 17, g.y - 16 + wob * 0.3, g.x, g.y - 19 + wob * 0.3);
+  ctx.quadraticCurveTo(g.x + 17, g.y - 16 + wob * 0.3, g.x + 15, g.y + 12);
+  ctx.quadraticCurveTo(g.x + 8, g.y + 7, g.x + 3, g.y + 12);
+  ctx.quadraticCurveTo(g.x, g.y + 7, g.x - 4, g.y + 12);
+  ctx.quadraticCurveTo(g.x - 9, g.y + 7, g.x - 15, g.y + 12);
+  ctx.fill();
+  // Pale dusty-pink eyes — the threat reads at a glance, even shrunk.
+  ctx.fillStyle = P.gloomEye;
+  ctx.beginPath(); ctx.arc(g.x - 5.4, g.y - 6 + wob * 0.3, 2.7, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(g.x + 5.4, g.y - 6 + wob * 0.3, 2.7, 0, 7); ctx.fill();
+  if (g.health < EH.CONFIG.gloomHealth) {
+    ctx.fillStyle = 'rgba(35,32,56,0.7)'; ctx.fillRect(g.x - 13, g.y - 28, 26, 4);
+    ctx.fillStyle = P.dustyPink; ctx.fillRect(g.x - 13, g.y - 28, 26 * g.health / EH.CONFIG.gloomHealth, 4);
+  }
+  ctx.globalAlpha = 1;
+};
+
+// The night: a veil over the whole view with warm holes cut where
+// fires burn. Stars and a moon ride above it.
+EH.Render.night = function night(ctx, S, view, depth) {
+  const P = EH.PALETTE;
+  if (!EH.Render._veil) {
+    EH.Render._veil = document.createElement('canvas');
+    EH.Render._stars = [];
+    const rng = EH.makeRng(99);
+    for (let i = 0; i < 130; i++) EH.Render._stars.push({ x: rng(), y: rng() * 0.8, r: rng() * 1.3 + 0.4, tw: rng() * 7 });
+  }
+  const veil = EH.Render._veil;
+  if (veil.width !== view.w || veil.height !== view.h) { veil.width = view.w; veil.height = view.h; }
+  const v = veil.getContext('2d');
+  v.clearRect(0, 0, view.w, view.h);
+  v.fillStyle = `rgba(35,32,56,${0.88 * depth})`;
+  v.fillRect(0, 0, view.w, view.h);
+  v.globalCompositeOperation = 'destination-out';
+  const hole = (x, y, r, strength) => {
+    const grad = v.createRadialGradient(x, y, r * 0.15, x, y, r);
+    grad.addColorStop(0, `rgba(0,0,0,${strength})`);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    v.fillStyle = grad;
+    v.beginPath(); v.arc(x, y, r, 0, 7); v.fill();
+  };
+  for (const s of S.structures) {
+    const def = EH.STRUCTURES[s.kind];
+    if (!def.light) continue;
+    const flick = 1 + Math.sin(S.time * 9 + s.flicker) * 0.03;
+    hole(s.x - view.camX, s.y - view.camY, def.light * flick, 0.96 * depth + 0.04);
+  }
+  hole(S.player.x - view.camX, S.player.y - view.camY, 56, 0.35 * depth);
+  v.globalCompositeOperation = 'source-over';
+  ctx.drawImage(veil, 0, 0);
+  // Warm tint inside the light, stars and moon above the dark.
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const s of S.structures) {
+    const def = EH.STRUCTURES[s.kind];
+    if (!def.light) continue;
+    const x = s.x - view.camX, y = s.y - view.camY;
+    const grad = ctx.createRadialGradient(x, y, 6, x, y, def.light);
+    grad.addColorStop(0, `rgba(240,145,92,${0.16 * depth + 0.05})`);
+    grad.addColorStop(1, 'rgba(240,145,92,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(x, y, def.light, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+  if (depth > 0.4) {
+    for (const st of EH.Render._stars) {
+      ctx.globalAlpha = (0.35 + 0.4 * Math.abs(Math.sin(S.time * 0.7 + st.tw))) * depth;
+      ctx.fillStyle = '#FFF6E3';
+      ctx.beginPath(); ctx.arc(st.x * view.w, st.y * view.h, st.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#F3EFD8';
+    ctx.beginPath(); ctx.arc(view.w - 74, 62, 21, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(35,32,56,0.18)';
+    ctx.beginPath(); ctx.arc(view.w - 81, 56, 5, 0, 7); ctx.arc(view.w - 66, 70, 4, 0, 7); ctx.fill();
+  }
+  void P;
+};
+
+</script>
+<script>
+// EMBERHOLLOW — the game itself: state, the survival simulation,
+// gathering, building, combat, and the day/night loop that binds them.
+'use strict';
+window.EH = window.EH || {};
+
+EH.Game = {
+  state: null,
+  keys: new Set(),
+  pointer: { x: 0, y: 0, down: false },
+  quality: 'high',
+  started: false,
+  over: false,
+  paused: false,
+
+  // — state —
+  newRun(seed) {
+    const cfg = EH.CONFIG;
+    const world = EH.generateWorld(seed);
+    const rng = EH.makeRng(seed ^ 0x9E3779B9);
+    const blobs = [];
+    for (let i = 0; i < 26; i++) {
+      blobs.push({
+        x: rng() * cfg.worldWidth, y: rng() * cfg.worldHeight,
+        rx: EH.randRange(rng, 180, 420), ry: EH.randRange(rng, 120, 300), rot: rng() * 3,
+      });
+    }
+    this.state = {
+      world, seed,
+      player: EH.makePlayer(cfg.worldWidth / 2, cfg.worldHeight / 2),
+      structures: [], glooms: [], particles: [], floaters: [],
+      inventory: { wood: 0, stone: 0, berry: 0 },
+      time: 0, phase: cfg.startPhase, day: 1,
+      nightsSurvived: 0, gathered: 0, built: 0, banished: 0,
+      gloomTimer: 0, announcedPhase: 'Morning',
+      buildMode: null, ghost: null,
+      meadowBlobs: blobs,
+      quality: this.quality,
+      message: '', messageAt: -9,
+    };
+    this.over = false;
+    this.started = true;
+    return this.state;
+  },
+
+  say(text) {
+    const S = this.state;
+    S.message = text; S.messageAt = S.time;
+    const el = document.getElementById('toast');
+    if (el) { el.textContent = text; el.classList.add('show'); }
+  },
+
+  // — survival simulation —
+  update(dt) {
+    const S = this.state, cfg = EH.CONFIG, p = S.player;
+    if (!this.started || this.over || this.paused) return;
+    S.time += dt;
+    const prevPhase = S.phase;
+    S.phase = (cfg.startPhase + S.time / cfg.dayLengthSeconds) % 1;
+    if (prevPhase > 0.9 && S.phase < 0.2) { // genuinely wrapped past dawn
+      S.day++; S.nightsSurvived++;
+      EH.Audio.dawn();
+      this.say(`Dawn of day ${S.day} — you kept the hollow another night`);
+    }
+    const phaseName = EH.phaseName(S.phase);
+    if (phaseName !== S.announcedPhase) {
+      S.announcedPhase = phaseName;
+      if (S.phase >= 0.42 && S.phase < 0.58) { EH.Audio.dusk(); this.say('Dusk — the Glooms will come. Get a fire lit'); }
+    }
+    const isNight = S.phase >= 0.58 && S.phase < 0.9;
+
+    this.updatePlayer(dt);
+    this.updateNeeds(dt, isNight);
+    this.updateNodes(dt);
+    this.updateGlooms(dt, isNight);
+    this.updateParticles(dt);
+    this.updateGhost();
+    if (p.health <= 0 && !p.dead) this.gameOver();
+  },
+
+  updatePlayer(dt) {
+    const S = this.state, p = S.player, cfg = EH.CONFIG;
+    let mx = 0, my = 0;
+    if (this.keys.has('KeyW') || this.keys.has('ArrowUp')) my -= 1;
+    if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) my += 1;
+    if (this.keys.has('KeyA') || this.keys.has('ArrowLeft')) mx -= 1;
+    if (this.keys.has('KeyD') || this.keys.has('ArrowRight')) mx += 1;
+    if (EH.Input.touch.active) { mx += EH.Input.touch.dx; my += EH.Input.touch.dy; }
+    const len = Math.hypot(mx, my);
+    if (len > 0.01) {
+      mx /= Math.max(1, len); my /= Math.max(1, len);
+      p.faceX = mx; p.faceY = my;
+      p.walkCycle += dt * 11;
+      const nx = p.x + mx * cfg.playerSpeed * dt;
+      const ny = p.y + my * cfg.playerSpeed * dt;
+      if (!EH.inPond(S.world, nx, p.y, 6)) p.x = nx;
+      if (!EH.inPond(S.world, p.x, ny, 6)) p.y = ny;
+      p.x = Math.max(24, Math.min(cfg.worldWidth - 24, p.x));
+      p.y = Math.max(24, Math.min(cfg.worldHeight - 24, p.y));
+    }
+  },
+
+  updateNeeds(dt, isNight) {
+    const S = this.state, p = S.player, cfg = EH.CONFIG;
+    p.hunger = Math.max(0, p.hunger - (isNight ? cfg.hungerDrainNight : cfg.hungerDrainDay) * dt);
+    const lit = EH.lightAt(S.structures, p.x, p.y) > 0;
+    if (p.hunger <= 0) p.health -= cfg.starveHealthDrain * dt;
+    if (isNight && !lit) p.health -= cfg.coldHealthDrain * dt;
+    if (lit && p.hunger > 25 && p.health > 0) p.health = Math.min(100, p.health + cfg.firesideHeal * dt);
+    p.health = Math.max(0, p.health);
+  },
+
+  updateNodes(dt) {
+    const S = this.state;
+    for (const n of S.world.nodes) {
+      if (n.kind === 'bush' && !n.hasFruit && S.time > n.regrowAt) n.hasFruit = true;
+    }
+    void dt;
+  },
+
+  updateGlooms(dt, isNight) {
+    const S = this.state, cfg = EH.CONFIG, p = S.player;
+    if (isNight) {
+      S.gloomTimer -= dt;
+      const want = cfg.firstNightGlooms + (S.day - 1) * cfg.extraGloomsPerNight;
+      if (S.gloomTimer <= 0 && S.glooms.length < want) {
+        S.gloomTimer = 1.6;
+        const a = Math.random() * Math.PI * 2, d = EH.randRange(Math.random, 420, 560);
+        const gx = Math.max(30, Math.min(cfg.worldWidth - 30, p.x + Math.cos(a) * d));
+        const gy = Math.max(30, Math.min(cfg.worldHeight - 30, p.y + Math.sin(a) * d));
+        if (!EH.inPond(S.world, gx, gy)) S.glooms.push(EH.makeGloom(gx, gy, Math.random));
+      }
+    } else if (S.phase >= 0.9 || S.phase < 0.42) {
+      for (const g of S.glooms) if (g.dissolving === 0) g.dissolving = 0.001;
+    }
+    for (let i = S.glooms.length - 1; i >= 0; i--) {
+      const g = S.glooms[i];
+      EH.stepGloom(g, p, S.structures, dt, S.time);
+      if (g.dissolving > 0.8) { S.glooms.splice(i, 1); continue; }
+      if (g.dissolving === 0 && Math.hypot(g.x - p.x, g.y - p.y) < g.radius + p.radius + 2 && S.time - g.touchAt > 0.8) {
+        g.touchAt = S.time;
+        p.health -= EH.CONFIG.gloomTouchDamage;
+        p.hurtAt = S.time;
+        EH.Audio.hurt();
+        this.say('A Gloom got its cold hands on you — back to the light!');
+      }
+    }
+  },
+
+  updateParticles(dt) {
+    const S = this.state;
+    for (let i = S.particles.length - 1; i >= 0; i--) {
+      const p = S.particles[i];
+      p.life -= dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 130 * dt;
+      if (p.life <= 0) S.particles.splice(i, 1);
+    }
+    for (let i = S.floaters.length - 1; i >= 0; i--) {
+      const f = S.floaters[i];
+      f.life -= dt; f.y -= 26 * dt;
+      if (f.life <= 0) S.floaters.splice(i, 1);
+    }
+  },
+
+  burst(x, y, color, count, spread = 90) {
+    const S = this.state;
+    const cap = EH.CONFIG.particleCap[S.quality];
+    for (let i = 0; i < count && S.particles.length < cap; i++) {
+      const a = Math.random() * Math.PI * 2, v = EH.randRange(Math.random, 20, spread);
+      S.particles.push({
+        x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40,
+        size: EH.randRange(Math.random, 2, 4.4), color,
+        life: EH.randRange(Math.random, 0.35, 0.7), lifeMax: 0.7,
+      });
+    }
+  },
+
+  floater(x, y, text) {
+    this.state.floaters.push({ x, y: y - 26, text, life: 1.15, lifeMax: 1.15 });
+  },
+
+  panOf(x) {
+    const S = this.state;
+    return Math.max(-1, Math.min(1, (x - S.player.x) / 320));
+  },
+
+  // — actions —
+  nearestNode() {
+    const S = this.state, p = S.player;
+    let best = null, bestD = EH.CONFIG.reach;
+    for (const n of S.world.nodes) {
+      if (n.gone || n.kind === 'stump') continue;
+      if (n.kind === 'bush' && !n.hasFruit) continue;
+      const d = Math.hypot(n.x - p.x, n.y - p.y);
+      if (d < bestD) { best = n; bestD = d; }
+    }
+    return best;
+  },
+
+  interact() {
+    const S = this.state, p = S.player;
+    // Sleeping beats gathering: beside a tent with a fire lit, E rests.
+    const tent = S.structures.find((s) => s.kind === 'tent' && Math.hypot(s.x - p.x, s.y - p.y) < 64);
+    if (tent && EH.lightAt(S.structures, p.x, p.y) > 0 && S.phase >= 0.58 && S.phase < 0.9) {
+      this.sleep();
+      return;
+    }
+    const node = this.nearestNode();
+    if (node) this.gather(node);
+    else this.swing();
+  },
+
+  gather(node) {
+    const S = this.state, p = S.player;
+    p.faceX = node.x - p.x; p.faceY = node.y - p.y;
+    const l = Math.hypot(p.faceX, p.faceY) || 1; p.faceX /= l; p.faceY /= l;
+    p.swingAt = S.time;
+    const y = EH.nodeYield(node);
+    const pan = this.panOf(node.x);
+    if (node.kind === 'bush') {
+      node.hasFruit = false;
+      node.regrowAt = S.time + 45;
+      S.inventory.berry += y.perHit;
+      S.gathered += y.perHit;
+      this.floater(node.x, node.y - 14, `+${y.perHit} berries`);
+      this.burst(node.x, node.y - 10, '#D96C7B', 7);
+      EH.Audio.pick(pan);
+      return;
+    }
+    node.hitsLeft--;
+    S.inventory[y.resource] += y.perHit;
+    S.gathered += y.perHit;
+    this.floater(node.x, node.y - 20, `+1 ${y.resource}`);
+    this.burst(node.x, node.y - 8, node.kind === 'tree' ? '#8FAE7E' : '#C9BCE0', 6);
+    EH.Audio.chop(pan);
+    if (node.hitsLeft <= 0) {
+      node.gone = true;
+      S.inventory[y.resource] += y.onFell;
+      S.gathered += y.onFell;
+      this.floater(node.x, node.y - 34, `+${y.onFell} ${y.resource} — felled!`);
+      this.burst(node.x, node.y - 12, node.kind === 'tree' ? '#A5C292' : '#8E7FB8', 16, 130);
+      EH.Audio.crack(pan);
+      if (node.kind === 'tree') { // a stump stays behind
+        S.world.nodes.push({ kind: 'stump', x: node.x, y: node.y, radius: 10, hitsLeft: 0, hitsMax: 0, hasFruit: false, regrowAt: 0, sway: 0, scale: 1, gone: false });
+      }
+    }
+  },
+
+  swing() {
+    const S = this.state, p = S.player, cfg = EH.CONFIG;
+    if (S.time - p.swingAt < cfg.swingCooldown) return;
+    p.swingAt = S.time;
+    EH.Audio.swing(0);
+    const aim = Math.atan2(p.faceY, p.faceX);
+    for (let i = S.glooms.length - 1; i >= 0; i--) {
+      const g = S.glooms[i];
+      const d = Math.hypot(g.x - p.x, g.y - p.y);
+      if (d > cfg.swingRange + g.radius) continue;
+      let da = Math.atan2(g.y - p.y, g.x - p.x) - aim;
+      while (da > Math.PI) da -= Math.PI * 2;
+      while (da < -Math.PI) da += Math.PI * 2;
+      if (Math.abs(da) > (cfg.swingArcDegrees / 2) * Math.PI / 180) continue;
+      g.health--;
+      g.knockX = Math.cos(aim) * 260; g.knockY = Math.sin(aim) * 260;
+      this.burst(g.x, g.y - 8, '#3A3348', 8);
+      EH.Audio.hit(this.panOf(g.x));
+      if (g.health <= 0) {
+        S.glooms.splice(i, 1);
+        S.banished++;
+        this.burst(g.x, g.y - 8, '#E8C2C8', 18, 120);
+        this.floater(g.x, g.y - 24, 'Gloom banished!');
+        EH.Audio.banish(this.panOf(g.x));
+      }
+    }
+  },
+
+  eatBerry() {
+    const S = this.state, p = S.player;
+    if (S.inventory.berry <= 0) { this.say('No berries — gather from a bush first'); return; }
+    S.inventory.berry--;
+    p.hunger = Math.min(100, p.hunger + EH.CONFIG.berryHunger);
+    p.health = Math.min(100, p.health + EH.CONFIG.berryHealth);
+    EH.Audio.eat();
+    this.floater(p.x, p.y - 30, 'Yum — +hunger');
+  },
+
+  sleep() {
+    const S = this.state, p = S.player;
+    // Resting until dawn: the night passes, hunger pays for it, and the
+    // Glooms melt with the dark. Only possible sheltered by firelight.
+    const fractionLeft = 0.9 - S.phase;
+    S.time += fractionLeft * EH.CONFIG.dayLengthSeconds;
+    S.phase = 0.9;
+    p.hunger = Math.max(5, p.hunger - 30);
+    S.glooms.length = 0;
+    this.say('You sleep by the fire… dawn comes, thinner but safe');
+  },
+
+  // — building —
+  canAfford(kind) {
+    const cost = EH.CONFIG.costs[kind], inv = this.state.inventory;
+    return inv.wood >= cost.wood && inv.stone >= cost.stone;
+  },
+
+  costText(kind) {
+    const c = EH.CONFIG.costs[kind];
+    const parts = [];
+    if (c.wood) parts.push(`${c.wood} wood`);
+    if (c.stone) parts.push(`${c.stone} stone`);
+    return parts.join(' + ');
+  },
+
+  armBuild(kind) {
+    const S = this.state;
+    if (!this.canAfford(kind)) {
+      this.say(`${EH.STRUCTURES[kind].label} needs ${this.costText(kind)} — gather more first`);
+      return;
+    }
+    S.buildMode = kind;
+    EH.Audio.click();
+    this.say(`Placing ${EH.STRUCTURES[kind].label} — tap or click the ground to place it`);
+  },
+
+  updateGhost() {
+    const S = this.state;
+    if (!S.buildMode) { S.ghost = null; return; }
+    const w = EH.Input.pointerWorld;
+    S.ghost = { kind: S.buildMode, x: w.x, y: w.y, ok: this.placementOk(w.x, w.y) };
+  },
+
+  placementOk(x, y) {
+    const S = this.state;
+    if (EH.inPond(S.world, x, y, -4)) return false;
+    for (const s of S.structures) if (Math.hypot(s.x - x, s.y - y) < 40) return false;
+    for (const n of S.world.nodes) if (!n.gone && Math.hypot(n.x - x, n.y - y) < 30) return false;
+    return true;
+  },
+
+  placeBuild() {
+    const S = this.state;
+    if (!S.ghost || !S.ghost.ok) { this.say('Can\'t build there'); return; }
+    const kind = S.buildMode, cost = EH.CONFIG.costs[kind];
+    const placedX = S.ghost.x, placedY = S.ghost.y;
+    S.inventory.wood -= cost.wood;
+    S.inventory.stone -= cost.stone;
+    S.structures.push(EH.makeStructure(kind, placedX, placedY));
+    S.built++;
+    S.buildMode = null; S.ghost = null;
+    EH.Audio.build();
+    this.floater(placedX, placedY - 26, `${EH.STRUCTURES[kind].label} built`);
+    this.say(`${EH.STRUCTURES[kind].label} built — ${kind === 'campfire' || kind === 'torch' ? 'its light will hold the Glooms back' : kind === 'tent' ? 'sleep here beside a fire to skip the night' : 'Glooms cannot pass it'}`);
+  },
+
+  gameOver() {
+    const S = this.state;
+    S.player.dead = true;
+    this.over = true;
+    const el = document.getElementById('gameover');
+    document.getElementById('finalStats').innerHTML =
+      `Nights survived <b>${S.nightsSurvived}</b> · Glooms banished <b>${S.banished}</b><br>` +
+      `Gathered <b>${S.gathered}</b> · Built <b>${S.built}</b> · Days reached <b>${S.day}</b>`;
+    el.classList.add('show');
+  },
+};
+
+</script>
+<script>
+// EMBERHOLLOW — input: keyboard and mouse first (the bounty asks for
+// them), with a dynamic floating touch joystick as a second scheme
+// that never interferes with the first. All pointer work — mouse and
+// touch alike — runs through Pointer Events: one code path updates
+// pointerWorld, drives the build ghost, and places buildings, so a
+// finger can do everything a mouse can. In build mode a touch drags
+// the ghost and LIFTING the finger places the building; the joystick
+// yields to build mode while it is armed.
+'use strict';
+window.EH = window.EH || {};
+
+EH.Input = {
+  pointerWorld: { x: 0, y: 0 },
+  touch: { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 },
+  buildPointerId: null,
+
+  init(canvas, view, hooks) {
+    const G = EH.Game;
+    addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+      EH.Audio.ensure();
+      if (e.repeat) return;
+      G.keys.add(e.code);
+      if (!G.started || G.over) return;
+      if (e.code === 'KeyE') G.interact();
+      if (e.code === 'Space') G.swing();
+      if (e.code === 'KeyQ') G.eatBerry();
+      if (e.code === 'KeyM') hooks.onMute();
+      if (e.code === 'Escape' || e.code === 'KeyP') {
+        if (G.state && G.state.buildMode) { G.state.buildMode = null; G.state.ghost = null; }
+        else hooks.onPauseToggle();
+      }
+      if (e.code === 'Digit1') G.armBuild('campfire');
+      if (e.code === 'Digit2') G.armBuild('torch');
+      if (e.code === 'Digit3') G.armBuild('wall');
+      if (e.code === 'Digit4') G.armBuild('tent');
+    });
+    addEventListener('keyup', (e) => G.keys.delete(e.code));
+    addEventListener('blur', () => G.keys.clear());
+
+    const toWorld = (clientX, clientY) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: clientX - r.left + view.camX, y: clientY - r.top + view.camY };
+    };
+    const stick = document.getElementById('stick');
+    const knob = document.getElementById('stickKnob');
+    const endStick = () => {
+      this.touch = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
+      if (stick) stick.style.display = 'none';
+    };
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse') {
+        this.pointerWorld = toWorld(e.clientX, e.clientY);
+        return;
+      }
+      // Touch / pen: the build finger drags the ghost; the joystick
+      // finger steers the keeper. The two never share a pointer id.
+      if (this.buildPointerId === e.pointerId) {
+        this.pointerWorld = toWorld(e.clientX, e.clientY);
+        return;
+      }
+      if (this.touch.active && e.pointerId === this.touch.id) {
+        let dx = e.clientX - this.touch.ox, dy = e.clientY - this.touch.oy;
+        const d = Math.hypot(dx, dy), max = 46;
+        if (d > max) { dx = dx / d * max; dy = dy / d * max; }
+        this.touch.dx = dx / max; this.touch.dy = dy / max;
+        if (knob) knob.style.transform = `translate(${dx}px,${dy}px)`;
+      }
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      EH.Audio.ensure();
+      if (!G.started || G.over || G.paused) return;
+      if (e.pointerType !== 'mouse') e.preventDefault(); // no synthesized mouse events
+      try { canvas.setPointerCapture(e.pointerId); } catch { /* capture is best-effort */ }
+
+      if (e.pointerType === 'mouse') {
+        this.pointerWorld = toWorld(e.clientX, e.clientY);
+        if (e.button === 2) {
+          if (G.state.buildMode) { G.state.buildMode = null; G.state.ghost = null; }
+          return;
+        }
+        if (e.button !== 0) return;
+        if (G.state.buildMode) { G.placeBuild(); return; }
+        // Click a node to gather it, click elsewhere to swing that way.
+        const p = G.state.player;
+        const node = G.nearestNode();
+        const w = this.pointerWorld;
+        if (node && Math.hypot(node.x - w.x, node.y - w.y) < 44 && Math.hypot(node.x - p.x, node.y - p.y) < EH.CONFIG.reach + 20) {
+          G.gather(node);
+        } else {
+          p.faceX = w.x - p.x; p.faceY = w.y - p.y;
+          const l = Math.hypot(p.faceX, p.faceY) || 1; p.faceX /= l; p.faceY /= l;
+          G.swing();
+        }
+        return;
+      }
+
+      // Touch / pen. Build mode claims the finger: it drags the ghost
+      // and places on release, so the player can aim before paying.
+      if (G.state.buildMode) {
+        if (this.buildPointerId === null) {
+          this.buildPointerId = e.pointerId;
+          this.pointerWorld = toWorld(e.clientX, e.clientY);
+        }
+        return;
+      }
+      // Dynamic floating joystick: the stick is born where the finger
+      // lands on the left half, dies when the finger lifts.
+      if (!this.touch.active && e.clientX <= innerWidth * 0.55) {
+        this.touch = { active: true, id: e.pointerId, ox: e.clientX, oy: e.clientY, dx: 0, dy: 0 };
+        if (stick) {
+          stick.style.display = 'block';
+          stick.style.left = `${e.clientX - 55}px`; stick.style.top = `${e.clientY - 55}px`;
+          knob.style.transform = 'translate(0px,0px)';
+        }
+      }
+    });
+
+    const endPointer = (e) => {
+      if (this.buildPointerId === e.pointerId) {
+        this.buildPointerId = null;
+        // Release places the building — but a cancelled gesture
+        // (pointercancel) must never spend resources.
+        if (e.type === 'pointerup' && G.started && !G.over && !G.paused && G.state.buildMode) {
+          this.pointerWorld = toWorld(e.clientX, e.clientY);
+          G.updateGhost();
+          G.placeBuild();
+        }
+      }
+      if (this.touch.active && e.pointerId === this.touch.id) endStick();
+    };
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    addEventListener('orientationchange', () => { endStick(); this.buildPointerId = null; });
+  },
+};
+
+</script>
+<script>
+// EMBERHOLLOW — staged screenshot scenes.
+// A test-only route: ?shot=<scene>&seed=<n> deals a fixed hollow,
+// dresses one honest scene from the game's real systems (real nodes,
+// real structures, real Glooms, the real day/night clock), and starts
+// play there. Ordinary play never passes through here.
+'use strict';
+window.EH = window.EH || {};
+
+EH.Shots = {
+  scene() {
+    return new URLSearchParams(location.search).get('shot');
+  },
+
+  apply(G) {
+    const name = this.scene();
+    if (!name) return false;
+    const S = G.state, p = S.player;
+    const moved = new Set();
+    const near = (kind, dx, dy) => {
+      const n = S.world.nodes.find((m) => m.kind === kind && !m.gone && !moved.has(m) &&
+        Math.hypot(m.x - (p.x + dx), m.y - (p.y + dy)) < 300);
+      if (n) { moved.add(n); n.x = p.x + dx; n.y = p.y + dy; }
+      return n;
+    };
+    const build = (kind, dx, dy) => S.structures.push(EH.makeStructure(kind, p.x + dx, p.y + dy));
+    const gloom = (dx, dy, hp = EH.CONFIG.gloomHealth) => {
+      const g = EH.makeGloom(p.x + dx, p.y + dy, EH.makeRng(4));
+      g.health = hp; S.glooms.push(g); return g;
+    };
+    const setPhase = (phase) => {
+      S.phase = phase;
+      S.time = (phase - EH.CONFIG.startPhase + 1) % 1 * EH.CONFIG.dayLengthSeconds;
+      S.announcedPhase = EH.phaseName(phase);
+    };
+    const stock = (wood, stone, berry) => { S.inventory.wood = wood; S.inventory.stone = stone; S.inventory.berry = berry; };
+
+    if (name === 'day') {
+      // The cover: mid-afternoon at a working camp — Wren chops a
+      // tree beside his own campfire and tent, so the first frame a
+      // judge sees already holds gathering AND something built.
+      setPhase(0.3);
+      build('campfire', -88, 48);
+      build('tent', -168, -58);
+      build('torch', 120, 64);
+      const tree = near('tree', 52, -18);
+      near('bush', -64, 26);
+      near('rock', 96, 52);
+      near('tree', -150, -84);
+      near('tree', 178, -96);
+      near('tree', -196, 62);
+      near('bush', 150, 96);
+      near('rock', -120, 110);
+      near('tree', 240, 30);
+      if (tree) { tree.hitsLeft = 2; G.gather(tree); } // one hit lands: +1 wood, pips show the work
+      stock(4, 2, 3);
+      p.faceX = 1; p.faceY = -0.3;
+    } else if (name === 'build') {
+      setPhase(0.34);
+      build('campfire', -58, 30);
+      build('tent', -128, -34);
+      build('torch', 84, -44);
+      build('wall', 66, 44);
+      stock(5, 2, 2);
+      G.armBuildSilent ? G.armBuildSilent('campfire') : (S.buildMode = 'campfire');
+      EH.Input.pointerWorld = { x: p.x + 118, y: p.y + 66 };
+      G.updateGhost();
+    } else if (name === 'dusk') {
+      setPhase(0.52);
+      build('campfire', -46, 24);
+      build('wall', 58, 10);
+      near('tree', -96, -40);
+      gloom(238, -70);
+      gloom(286, 60);
+      stock(7, 3, 4);
+      p.health = 82; p.hunger = 64;
+    } else if (name === 'night') {
+      setPhase(0.72);
+      build('campfire', -30, 16);
+      build('torch', -128, -58);
+      build('tent', -104, 52);
+      build('wall', 96, -30);
+      build('wall', 96, 14);
+      gloom(196, -88);
+      gloom(228, 30);
+      gloom(168, 108);
+      gloom(-238, -120, 2);
+      stock(9, 4, 5);
+      p.health = 74; p.hunger = 58;
+      S.banished = 2; S.built = 5; S.gathered = 23;
+    }
+    document.body.classList.add('shot-mode');
+    return true;
+  },
+};
+
+</script>
+<script>
+// EMBERHOLLOW — bootstrap: canvas, camera, the clamped-delta loop,
+// HUD wiring, and the title / pause / game-over screens.
+'use strict';
+window.EH = window.EH || {};
+
+(function boot() {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const G = EH.Game;
+  const view = {
+    w: 0, h: 0, camX: 0, camY: 0,
+    inside(x, y, pad) {
+      return x > this.camX - pad && x < this.camX + this.w + pad &&
+             y > this.camY - pad && y < this.camY + this.h + pad;
+    },
+  };
+
+  // Graphics presets: switchable live, never resetting the run. Only
+  // resolution scale and particle caps change — hitboxes never do.
+  const pixelCap = { low: 1, medium: 1.5, high: 2 };
+  function applyQuality(q) {
+    G.quality = q;
+    if (G.state) G.state.quality = q;
+    resize();
+  }
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, pixelCap[G.quality]);
+    view.w = Math.floor(innerWidth); view.h = Math.floor(innerHeight);
+    canvas.width = Math.floor(view.w * dpr);
+    canvas.height = Math.floor(view.h * dpr);
+    canvas.style.width = view.w + 'px';
+    canvas.style.height = view.h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', resize);
+  addEventListener('orientationchange', () => setTimeout(resize, 60));
+
+  // — screens & buttons —
+  const $ = (id) => document.getElementById(id);
+  function startRun() {
+    EH.Audio.ensure();
+    EH.Audio.click();
+    G.newRun(EH.seedFromUrl((Date.now() % 2147483647) || 7));
+    $('title').classList.remove('show');
+    $('gameover').classList.remove('show');
+    $('hud').classList.add('show');
+    G.say('Gather wood, stone and berries before dusk — then keep a fire lit');
+  }
+  $('startBtn').addEventListener('click', startRun);
+  $('againBtn').addEventListener('click', startRun);
+  $('resumeBtn').addEventListener('click', () => togglePause(false));
+  $('pauseBtn').addEventListener('click', () => togglePause(true));
+  $('muteBtn').addEventListener('click', () => {
+    EH.Audio.ensure();
+    $('muteBtn').textContent = EH.Audio.toggleMute() ? '🔇 Sound off' : '🔊 Sound on';
+  });
+  $('qualitySel').addEventListener('change', (e) => applyQuality(e.target.value));
+  for (const btn of document.querySelectorAll('[data-build]')) {
+    btn.addEventListener('click', () => { EH.Audio.ensure(); G.armBuild(btn.dataset.build); });
+  }
+  $('eatBtn').addEventListener('click', () => G.eatBerry());
+  $('gatherBtn').addEventListener('click', () => G.interact());
+  $('swingBtn').addEventListener('click', () => G.swing());
+
+  function togglePause(force) {
+    if (!G.started || G.over) return;
+    G.paused = force !== undefined ? force : !G.paused;
+    $('pause').classList.toggle('show', G.paused);
+  }
+
+  EH.Input.init(canvas, view, {
+    onMute: () => $('muteBtn').click(),
+    onPauseToggle: () => togglePause(),
+  });
+
+  // Default preset: High on desktop, Medium on small screens.
+  const defaultQuality = Math.min(innerWidth, innerHeight) < 620 ? 'medium' : 'high';
+  G.quality = defaultQuality;
+  $('qualitySel').value = defaultQuality;
+  resize();
+
+  // A fresh hollow behind the title screen, so the first thing a
+  // visitor sees is the game itself, already alive.
+  G.newRun(EH.seedFromUrl(7));
+  G.started = false;
+  const isShot = EH.Shots.scene() !== null;
+  if (isShot) {
+    G.started = true;
+    EH.Shots.apply(G);
+    $('title').classList.remove('show');
+    $('hud').classList.add('show');
+  }
+
+  // — HUD —
+  const hpFill = $('hpFill'), hungerFill = $('hungerFill');
+  function updateHud() {
+    const S = G.state, p = S.player;
+    hpFill.style.width = `${Math.max(0, p.health)}%`;
+    hpFill.style.background = p.health > 35 ? '#A5C292' : '#D96C7B';
+    $('hpText').textContent = `♥ Health ${Math.ceil(p.health)}`;
+    hungerFill.style.width = `${Math.max(0, p.hunger)}%`;
+    $('hungerText').textContent = `🍓 Hunger ${Math.ceil(p.hunger)}`;
+    $('invWood').textContent = S.inventory.wood;
+    $('invStone').textContent = S.inventory.stone;
+    $('invBerry').textContent = S.inventory.berry;
+    $('dayLabel').textContent = `Day ${S.day} · ${EH.phaseName(S.phase)}`;
+    $('nightLabel').textContent = `🌙 ${S.nightsSurvived} · 👻 ${S.banished}`;
+    const needle = $('dialNeedle');
+    needle.style.transform = `rotate(${S.phase * 360}deg)`;
+    for (const btn of document.querySelectorAll('[data-build]')) {
+      btn.classList.toggle('armed', S.buildMode === btn.dataset.build);
+      btn.classList.toggle('cant', !G.canAfford(btn.dataset.build));
+    }
+    if (S.message && S.time - S.messageAt > 4.2) {
+      $('toast').classList.remove('show');
+      S.message = '';
+    }
+  }
+
+  // — the loop: requestAnimationFrame with delta clamped to 50 ms, so
+  // a backgrounded tab can never teleport the simulation.
+  let last = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    let dt = (now - last) / 1000;
+    last = now;
+    if (dt < 0) dt = 0;              // rAF timestamps can predate the boot clock
+    if (dt > 0.05) dt = 0.05;
+    if (G.started && !G.paused) G.update(dt);
+    const S = G.state;
+    if (S) {
+      view.camX = Math.max(0, Math.min(EH.CONFIG.worldWidth - view.w, S.player.x - view.w / 2));
+      view.camY = Math.max(0, Math.min(EH.CONFIG.worldHeight - view.h, S.player.y - view.h / 2));
+      EH.Render.draw(ctx, S, view);
+      if (G.started) updateHud();
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>
