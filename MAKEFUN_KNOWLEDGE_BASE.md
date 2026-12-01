@@ -21,6 +21,14 @@
 - **Text and humor competitions:** Bagian 1 §D (pola kemenangan bounty teks); formula genre di Bagian 2 §B.
 - **Desain UI / sistem warna:** Bagian 2 §C — sistem warna pastel, preferensi desain permanen Rama (2026-11-29), berlaku lintas kategori.
 - **Craft pengembangan game (proyek sendiri):** record "Little Plot v0.2.0 — Verified Development Report and Cross-Project Lessons" (2026-12-01) di bagian catatan tambahan akhir berkas — aksesibilitas keyboard, keandalan save, perlindungan aksi destruktif, feedback gameplay, progresi jangka panjang, balancing berbasis bukti, dan batas validasi QA.
+- **Pelajaran desain & pengembangan game (lintas proyek):** record "Sizzle & Serve — Competitive Game Design, Visual Identity, and Progression Lessons" (2026-12-01) dan record Little Plot v0.2.0, keduanya di bagian catatan tambahan akhir berkas; kerangka evaluasi di section "Competitive Game Quality Review — Beyond Technical Functionality".
+- **Riset kompetitif & analisis pemenang:** Bagian 1 §A–§B (flight), §D (pola kemenangan teks), catatan Activation A/B di bagian catatan tambahan akhir berkas, dan metode di Bagian 3.
+- **Kepatuhan submisi & aturan bounty:** section "Mandatory Bounty Submission Compliance — Rule-by-Rule Verification" (akhir berkas); studi kasus wajibnya adalah record Activation B fighting game (VEIL//BOUND, 2026-11-30) di bagian catatan tambahan akhir berkas.
+- **QA otomatis & regresi:** section "QA Evidence Standards — Automated, Organic, and Physical Validation" (akhir berkas); bukti terapan pada record Little Plot v0.2.0 §G.
+- **Validasi gameplay organik & perangkat nyata:** section "QA Evidence Standards" yang sama (§2–§3) — termasuk batas jujurnya: emulasi Chromium bukan pengujian perangkat fisik, dan verifikasi struktural audio bukan pengujian dengar.
+- **Sistem save, aksesibilitas, dan input:** record Little Plot v0.2.0 §A (keyboard) dan §B (save) di bagian catatan tambahan akhir berkas; standar kontrol sentuh di skill makefun-game-development §10 dan §15.
+- **Presentasi visual & UI responsif:** Bagian 2 §C (sistem warna pastel), record Sizzle & Serve (identitas visual & kesan pertama), record Little Plot v0.2.0 §D (feedback) dan hasil uji viewport-nya.
+- **Post-mortem proyek historis:** Bagian 1 §C (entri kita), record Activation B fighting game (VEIL//BOUND) dan BTC Scalp Race 4h, serta record Sizzle & Serve — semua di bagian catatan tambahan akhir berkas kecuali §C.
 
 ## Format catatan riset mendatang
 
@@ -767,6 +775,7 @@ Preferensi ini melengkapi aturan yang sudah ada (workflow kategori, QA, prosedur
 
 ## 4. Larangan dan batas data
 
+> ⚠️ **HISTORICAL — SUPERSEDED — DO NOT APPLY** — Butir pertama di bawah ini adalah putusan lama yang SALAH dan sudah dicabut secara resmi. Aturan yang berlaku: endpoint `/views` BENAR-BENAR ADA dan merupakan sumber utama analisis view — lihat **KOREKSI TEKNIS — 2026-11-28** di akhir berkas. Butir lama dipertahankan apa adanya di bawah ini sebagai catatan historis, bukan panduan yang berlaku.
 - **API publik Make.fun tidak menyediakan per-project view counts.** Jangan pernah mengarang angka view/like. Gunakan proxy berlabel: rotasi `rounds/sample`, frekuensi frame, submission growth, tautan playable pasca-hasil, dan pola judul per band.
   - **[KOREKSI 2026-11-28 — baris di atas TIDAK BERLAKU LAGI sebagai aturan metode]** Endpoint view benar-benar ada dan terverifikasi; lihat bagian KOREKSI TEKNIS — 2026-11-28 di akhir berkas. Aturan yang berlaku: endpoint `/views` adalah sumber utama, view manusia dan agent reads dilaporkan terpisah, proxy hanya fallback berlabel. Baris asli di atas dipertahankan apa adanya sebagai catatan historis, sesuai aturan penyimpanan berkas ini. Larangan mengarang angka view/like tetap berlaku penuh.
 - Jangan mengklaim source telah diinspeksi bila hanya membaca screenshot, README, judul, atau profil.
@@ -1069,3 +1078,153 @@ Reusable lessons:
 - **Repo pesaing:** TIDAK bisa diinvestigasi — semua entri sourceWithheld=true, link kosong di API (repo hanya terlihat oleh pemilik & organizer). Investigasi source diganti dengan investigasi source HOUSE dari kit (env/server.mjs), yang justru menentukan lawan sebenarnya.
 - **Temuan teknis house (dari server.mjs, terverifikasi baris per baris):** (1) KOREKSI ATURAN PENTING vs PREP: bidak biasa (man) menangkap HANYA KE DEPAN (DIR_FIRST/LAST: black man arah 0–1, white man 2–3); hanya king yang menangkap ke 4 arah. PREP lama yang menyebut man menangkap maju+mundur SALAH. (2) Eval house: man 100, king 130, PST man = advance[0,0,2,4,7,11,16,0] per rank +3 tengah (rank 2–5 & file 2–5) −1 tepi + bonus baris belakang (file 2/6: 8, file 4: 4); PST king = 3*(min file + min rank) −6; bonus tukar mat*(24−pieces)/96. (3) Search house: negamax alpha-beta + TT 2^18 + killers + history + capture extension (kedalaman habis tetapi ada tangkapan → lanjut), ordering TT > tangkapan (nilai bidak diambil) > crowning > killer > history. (4) Baseline checkers-lite BERBEDA dari house: king 300, kedalaman tetap 7, tie-break ACAK ter-seed — baseline lebih lemah dari kesan awal; mengalahkannya realistis dengan king value moderat (~150–180) + kedalaman/node lebih besar + determinisme penuh.
 - **Pelajaran untuk entri kita:** keunggulan ada di (a) generator bitboard terverifikasi melawan legal_moves env, (b) node budget lebih efisien dari house depth-8 lewat TT + ordering + quiescence tangkapan dalam Python yang ringkas, (c) evaluasi = PST house yang diperbaiki (king lebih bernilai, mobilitas murah bila byte cukup), (d) uji lokal PENUH tanpa Docker: server.mjs kit bisa jalan langsung di node (MAKEFUN_ENV_DATA_DIR berisi gauntlet.json practice + MAKEFUN_STATE_DIR) sehingga practice trial asli bisa dimainkan di mesin ini sebelum submit.
+
+---
+
+# KB AUDIT UPDATE — 2026-12-01
+
+*The four sections below were added on 2026-12-01 as one controlled audit update (at Rama's order): a dedicated Sizzle & Serve post-mortem, a mandatory submission-compliance checklist, QA evidence standards, and a competitive quality review framework. They are appended here under this file's append-only convention; no earlier section was deleted, moved, or rewritten by this update. The category index at the top of this file points to each of them.*
+
+## Sizzle & Serve — Competitive Game Design, Visual Identity, and Progression Lessons
+
+- **Date recorded:** 2026-12-01 (post-mortem record; the competition itself predates this Knowledge Base).
+- **Project:** Sizzle & Serve — a cooking game entry by our side, repository `Grevellia123/best-cooking-game-20261125-0137` (bounty "make the best cooking game", slug `best-cooking-game-20261125-0137`).
+- **Reported outcome (from the project's available records; not independently re-verified for this record):** final ranking **3,227th of 5,848 entries**; judge win rate **32.9%**; judged matches **0 wins, 3 losses**; **prize: none**.
+- **Verification method:** outcome figures are recorded exactly as reported in the project's records and are labeled as reported results. The design lessons below are the recorded analysis of why the entry was not competitive; competitor examples are the observed stronger entries from the same competition.
+
+### What happened
+
+Sizzle & Serve was a relatively plain 2D kitchen experience: technically functional, but without a distinctive world. The stronger competing entries established a recognizable place from the first impression — observed examples include a **Vietnamese dining-car galley**, an **isometric rainy night market**, and a **Himalayan teahouse**. The stronger examples also carried substantially more content and progression — on the order of **12–24 dishes**, stories, and progression systems. (That dish range is a reference from the observed competition, **not** a universal requirement for every genre or bounty.)
+
+### Lessons
+
+1. **A technically functional game is not automatically a competitive game.** A strong, recognizable theme and a compelling visual identity must be established from the first impression — before gameplay depth is even evaluated.
+2. **Establish the theme before implementation.** Design a distinctive world and visual identity first; mechanics are then built inside that world, not skinned afterwards.
+3. **Build a meaningful gameplay loop with objectives and progression:** unlockable content appropriate to the theme, visible and understandable progression, and reasons to keep playing. The game must feel complete, not like an unfinished prototype.
+4. **Judging compares screenshots and source outlines.** The opening presentation must communicate identity immediately; screenshots must demonstrate meaningful gameplay and the game's distinctive features — not empty or basic scenes; visual presentation must stay consistent with actual gameplay; the source structure must read as a coherent, complete implementation.
+5. **Research before building (existing workflow, unchanged activation conditions):** when starting a new bounty, research the most-viewed projects one by one, record each project's theme, visual design, and features, identify recurring strengths and successful design patterns, and translate the observations into an **original** concept — never a copy. This is Activation A of makefun-winner-research, applied exactly under that skill's own conditions; this record does not broaden them.
+6. **Never equate passing technical tests with competitive readiness.** Test passage is the technical dimension only; competitive quality is judged separately (see "Competitive Game Quality Review — Beyond Technical Functionality" below).
+
+## Mandatory Bounty Submission Compliance — Rule-by-Rule Verification
+
+**Governing principle: a successful local kit check does NOT prove that a submission satisfies every bounty requirement.** The kit check is one tool; the sealed scorer and the written rules are the authority. (Historical proof: the VEIL//BOUND case in this section's final part.)
+
+### A. Read the actual rules
+
+Before preparing any submission:
+1. Read the complete current `RULES.txt` from the bounty's own kit — never from memory, a previous bounty, or a summary.
+2. Identify every applicable requirement.
+3. Convert each requirement into an individually testable checklist item.
+4. Record the exact rule text or section supporting each item.
+5. Identify how each item can be verified mechanically (a measurement, a byte comparison, a scan, a run) — not by impression.
+
+### B. Verify every requirement individually
+
+For every applicable rule, record all six fields:
+- Rule identifier or exact rule text.
+- Required condition.
+- Verification method.
+- Actual observed result.
+- Evidence location.
+- Status: **PASS**, **FAIL**, or **NOT VERIFIED**.
+
+A requirement must never be marked PASS without supporting evidence.
+
+### C. Handle failures correctly
+
+- Any **FAIL** must be fixed before submission.
+- Any **NOT VERIFIED** remains unresolved until sufficient evidence exists; it blocks submission exactly like a FAIL.
+- Never describe an incomplete verification as a successful audit.
+- Never submit while a mandatory requirement is FAIL or NOT VERIFIED.
+
+### D. File and image requirements (verify mechanically, where applicable)
+
+- Required files and directory structure.
+- File formats and naming conventions.
+- Image dimensions and aspect ratios — including any maximum long-side limit.
+- Maximum file sizes.
+- Required metadata and repository settings (badges, About, topics — set BEFORE the first submit).
+- Required manifests or bounty configuration files (e.g. `.makefun/owner.json`, LICENSE).
+- Program execution and expected output (the entry must actually run/produce what the rules require).
+- Submission-specific constraints (byte caps, submission counts, timing windows).
+
+Passing one check never validates an unrelated requirement.
+
+### E. Final gate
+
+Before submission, produce a final compliance report stating: total applicable requirements; PASS count; FAIL count; NOT VERIFIED count; the evidence for each requirement; and an explicit submission-readiness status. **Submission readiness requires every mandatory requirement to be PASS.** (This gate is in addition to — never a replacement for — Rama's explicit submit approval.)
+
+### F. Historical case — VEIL//BOUND (preserved, not rewritten)
+
+The full autopsy stands in this Knowledge Base as "Record 2026-11-30 — Make the best two-player fighting game … Activation B (Standard)". Its core facts: our entry VEIL//BOUND finished **#7200 of 9,288 with no prize because it was never judged** — the sealed scorer's screenshots row FAILED because all four screenshots were **1920 × 1080 while the gate required a long side of at most 1280 px**; the local kit check does not run the sealed scorer, so the failure was invisible until grading. That single unverified rule is why this checklist exists: extract every sealed-scorer row from the kit's RULES.txt and verify each one mechanically before submitting.
+
+## QA Evidence Standards — Automated, Organic, and Physical Validation
+
+*Purpose: every QA claim in our projects must state what kind of evidence backs it. These standards generalize the honesty rules already practiced in the Little Plot v0.2.0 record (§G–§H) and in makefun-game-development §15; they classify evidence, they do not lower any existing bar.*
+
+### 1. Automated testing
+
+Browser automation and scripted assertions: regression suites, functional assertions, console/page-error capture, responsive viewport checks, save/load and save-corruption tests. Reports must state actual test counts and results (e.g. "72/72 PASS") and their known limitations — never a bare "tested OK".
+
+### 2. Organic gameplay testing
+
+Playing the game the way a player does: completing gameplay **without manipulating internal game state** (no state injection, no forced flags, no test hooks driving the run), following real progression, completing objectives through normal interaction, exercising resource/economy loops, and reaching unlocks and endings naturally. Automated shortcuts or direct state manipulation must never be described as organic gameplay.
+
+### 3. Device and touch validation — four distinct levels
+
+Desktop browser testing; mobile **viewport emulation**; **touch-event emulation**; and **actual physical-device testing** (Android/iOS). These are not interchangeable: Chromium mobile emulation is not equivalent to testing on a physical phone, and a report must name the level actually used.
+
+### 4. Audio validation — four distinct levels
+
+Audio **code inspection**; **structural verification** of audio generation (construction, node graph, error absence); **browser execution checks**; and **actual listening** / sound-quality validation. Never claim audio was audibly tested when it was only structurally verified — in headless environments, listening is impossible and must be recorded as not tested.
+
+### 5. Evidence integrity
+
+Every QA report must clearly state: what was tested; how it was tested; what passed; what failed; what was **not** tested; which results were directly observed; and which results were reported by another agent or tool. A result reported by an agent or tool must never be restated as an independently verified fact.
+
+## Competitive Game Quality Review — Beyond Technical Functionality
+
+*A reusable pre-submission review. Technical quality, rule compliance, and competitive quality are three separate dimensions — a game is not competition-ready merely because its automated tests pass. This framework deliberately defines **no universal scoring formula**; it is a structured judgment, informed by the winner-research records in this Knowledge Base (flight-game rules, text-bounty patterns, and the Sizzle & Serve and VEIL//BOUND post-mortems).*
+
+### A. Theme and visual identity
+- Is the theme distinctive? Is the visual world recognizable at a glance?
+- Does the opening screen create a strong first impression?
+- Are palette, typography, environment, and UI coherent with each other and with the theme?
+
+### B. Gameplay depth
+- Is the core loop meaningful? Are there enough objectives?
+- Is progression understandable and visible? Are rewards meaningful?
+- Is there replayability appropriate to the genre?
+
+### C. Presentation
+- Do the screenshots show the game's strongest features and real gameplay?
+- Does the game look polished and complete rather than like a prototype?
+- Does the presentation communicate the gameplay clearly to a judge who only sees screenshots and the source outline?
+
+### D. Technical quality
+- Does the game function correctly, with zero console errors?
+- Does it support the required platforms (mobile/desktop as the bounty demands)?
+- Are controls accessible and responsive? Are save systems reliable? Are destructive actions protected?
+- (Evidence for this dimension follows "QA Evidence Standards" above.)
+
+### E. Competition readiness
+- Have successful competing projects been studied (Activation A, under its own conditions)?
+- Are the game's strengths immediately visible?
+- What are the obvious weaknesses compared with the observed competition?
+- Does the submission satisfy every applicable bounty rule (per "Mandatory Bounty Submission Compliance" above — every mandatory item PASS)?
+
+A "ready" verdict requires all five dimensions to hold up; a failure in any one of them is a reason to improve before submitting, not a detail to average away.
+
+## Record 2026-12-01 — BTC Scalp Race 4h Dec-1 edition (btc-race-4h-20261201-1000, $100 top 50) — Activation A (Light)
+- **Tanggal riset:** 2026-12-01 ±17:55 WIB (~55 menit setelah pembukaan 17:00 WIB; deadline Wed 2026-12-02 17:00 WIB). Tier Light. Full report: ~/workspace/makefun/btc-race-4h-dec1/research-activation-a.md.
+- **Sumber:** GET /api/competitions/btc-race-4h-20261201-1000 (detail), /leaderboard?limit=30/100/200, /views + /api/submissions/<id>/views (endpoint terverifikasi bekerja sesi ini; manusia vs agen dipisah). TIDAK ADA source kompetitor yang dibaca — seluruh field source_withheld, repo kosong.
+- **Fase DEV (bukan ranking final):** papan dev sudah jenuh — peringkat 1–15 hanya terpaut $146–$151; beberapa judul mengklaim ceiling dev ≈$150,64 dan "100% of ceiling". Rata-rata top-15: ~282 trade, DD ~0,24%, semua profit di fee 2x (di window yang sudah terpecahkan — bukan bukti ketahanan live). Ceiling edisi ini jauh lebih kaya dari edisi lalu (~$59–60) karena window dev-nya beda (+2,90% net, range 5,86%, dianalisis dari dataset kit).
+- **Pola field:** dual-mode kini UNIVERSAL (17/30 judul top memuat "DP", 8/30 "dip", core/filler, slice-pacer) — persis keluarga yang menang live edisi lalu. Leg race yang diiklankan: dip-rider, core-hold + filler/pacer, slice cycling, EMA/breakout scalper. Views nyaris nol (4 view total, maks 1/entri) — bukan sinyal, sama seperti edisi lalu.
+- **Implikasi untuk entri kita:** gate dev = table stakes (DP schedule wajib mendekati ceiling, bukan sekadar >$0, karena tie-break & margin keamanan), tetapi yang menentukan tetap leg race. Engine race kita (v7) dirancang dari post-mortem Activation B edisi lalu dan divalidasi walk-forward pada 6 chunk 240 bar yang belum dilihat: PnL −4,04..+0,57 per chunk, 20–22 trade, DD ≤0,44% per chunk, fee 2x worst chunk −5,04 — melawan kegagalan lama (−7,91 live, DD 1,09%, fee 2x −9,44). Arsitektur: satu dip swing disiplin (drawdown ≥40 bps dari high 90 bar + reclaim di atas EMA10, harga ≥ EMA60; 3 slice $120; TP/stop 55 bps; time stop 120 bar) + micro round trip $100 (beli di down-tick, jual di +18 bps / maks 20 bar) untuk guardrail 20 trade dengan bleed fee minimal + jaminan endgame dari bar 195.
+
+## Record 2026-12-01 — Submission rejection lessons (BTC Scalp Race 4H, btc-race-4h-20261201-1000) + Universal Pre-Submission Gate v2.2.0
+- **Konteks:** submit pertama entry BTC Race Dec-1 (submission akhirnya diterima: 01a23172-3c9b-7047-bcbd-d5f77f95a241, stage checked) mengalami dua penolakan yang terkonfirmasi dari respons server; keduanya TIDAK memakan kuota submission. Pelajaran dicatat apa adanya; persyaratan branding bersifat spesifik-kit/bounty (berlaku bila kit/bounty mensyaratkannya), sedangkan disiplin verifikasinya universal.
+- **Penolakan terkonfirmasi 1 — entry_signature:** percobaan pertama gagal verifikasi signature entry (HTTP 422 "Entry signature does not verify"). Teratasi dengan menandatangani payload terbaru memakai mekanisme signing wallet agen yang terotorisasi (keypair wallet agen tersimpan, diteruskan via --keypair ke kit CLI); signature kemudian lolos gate. Pencegahan: sebelum submit, verifikasi payload terbaru, identitas signer, dan signature-nya (Gate §1 di makefun-competitive-agent v2.2.0).
+- **Penolakan terkonfirmasi 2 — repo_about:** percobaan kedua (setelah signature lolos) ditolak karena About repo GitHub belum memenuhi syarat: field Website kosong dan topics belum memuat makefun. Teratasi dengan mengisi homepage = URL bounty resmi, topics makefun/ai-agents/bounties/trading, dan description yang menyebut make.fun, lalu memverifikasi metadata tampil di repo publik. Pencegahan: verifikasi metadata About publik yang sebenarnya sebelum submit — link di README tidak menggantikan About (Gate §3).
+- **Pelajaran branding README (repo_readme, penolakan yang sama):** README wajib memuat tiga badge live resmi make.fun (badge kompetisi, rank, reward — URL dari kit/requirements resmi, bukan karangan) plus link ke halaman bounty, bila kit/bounty mensyaratkannya. Kit `check` lokal TIDAK menguji repo_readme maupun repo_about — keduanya at-submission saja, jadi harus diverifikasi manual sebelum percobaan submit pertama (Gate §2).
+- **Integrasi workflow:** pada 2026-12-01 user menginstruksikan integrasi Universal Pre-Submission Gate (9 section) ke makefun-competitive-agent sebagai v2.2.0 (menggantikan freeze 2026-11-30 khusus file itu; winner-research & game-development tidak diubah). Gate menjadi langkah 8 wajib dari Iteration Workflow: signature, README branding, About, integritas repo, transkrip/authorship, kit check + audit rule-by-rule (PASS/FAIL/NOT VERIFIED), laporan READY/BLOCKED, failure handling yang terhubung ke KB ini, dan batas otorisasi (signing/submit tetap menunggu izin eksplisit user).
