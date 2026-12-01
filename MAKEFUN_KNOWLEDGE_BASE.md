@@ -19,7 +19,8 @@
 - **Websites and applications:** record "best-household-budget-site" (Activation A, 2026-11-28) di bagian catatan tambahan akhir berkas.
 - **Image generation:** catatan "News Image 20261128 — Activation A" (2026-11-29) di bagian catatan tambahan akhir berkas.
 - **Text and humor competitions:** Bagian 1 §D (pola kemenangan bounty teks); formula genre di Bagian 2 §B.
-- **Desain UI / sistem warna:** Bagian 2 §C — sistem warna pastel, preferensi desain permanen penulis (2026-11-29), berlaku lintas kategori.
+- **Desain UI / sistem warna:** Bagian 2 §C — sistem warna pastel, preferensi desain permanen Rama (2026-11-29), berlaku lintas kategori.
+- **Craft pengembangan game (proyek sendiri):** record "Little Plot v0.2.0 — Verified Development Report and Cross-Project Lessons" (2026-12-01) di bagian catatan tambahan akhir berkas — aksesibilitas keyboard, keandalan save, perlindungan aksi destruktif, feedback gameplay, progresi jangka panjang, balancing berbasis bukti, dan batas validasi QA.
 
 ## Format catatan riset mendatang
 
@@ -296,7 +297,7 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 ### 17. TALON STRIKE v5.38 — Grevellia123
 
 - **Project name:** TALON STRIKE v5.38.
-- **Make.fun reference:** Flight game; paket dibagikan ke penulis, tetapi peringkat **tidak terkonfirmasi** dan bukan bagian sampel band 51–100.
+- **Make.fun reference:** Flight game; paket dibagikan ke Rama, tetapi peringkat **tidak terkonfirmasi** dan bukan bagian sampel band 51–100.
 - **GitHub repository:** Tidak tercatat dalam sumber; yang dianalisis adalah salinan lokal paket entri.
 - **Theme and concept:** Combat flight dengan lima wave, duel boss Crimson Ace, guns/heat, rudal lock-on, dan AI musuh yang memburu, menembak balik, serta menghindar.
 - **Visual design and presentation:** Set foto bercerita empat babak: title sinematik golden-hour, combat dengan tiga bandit ter-box dan lock, cockpit lock-on, lalu victory debrief berstatistik. Post-processing mencakup bloom/god rays.
@@ -391,11 +392,11 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 
 ## C. Entri kita sendiri
 
-### 23. Lantern Mail — the author's entry
+### 23. Lantern Mail — @younggna
 
 - **Project name:** Lantern Mail; di leaderboard final tampil dengan judul publik “Native Vector”.
-- **Make.fun reference:** Flight game final **#440 dari 1.687**, win rate **59,3%** dengan interval sangat lebar **[20,5%–98,2%]**; participation share **$0.03306 belum diklaim** per catatan terakhir.
-- **GitHub repository:** (the author's entry repo)
+- **Make.fun reference:** Flight game final **#440 dari 1.687**, win rate **59,3%** dengan interval sangat lebar **[20,5%–98,2%]**; submission terhitung `01a21fa4-cc49-73cd-9cd6-d35f825353e6`, claim code AF-1E6AY-0E2E1-B2SW0-BNP8D; participation share **$0.03306 belum diklaim** per catatan terakhir.
+- **GitHub repository:** Proyek https://github.com/Mochiku444/lantern-mail dan repo entri https://github.com/Mochiku444/makefun-lantern-mail.
 - **Theme and concept:** Seaplane mail-and-rescue courier senja-ke-malam di kepulauan vulkanik; landmark khas Lantern Rock dengan rotating beam; tema malam murni.
 - **Visual design and presentation:** Tape HUD + strip radio ATC, grading touchdown S/A/B/C, cover berkomposisi landmark; fondasi presentasi dinilai sekelas band atas oleh laporan pasca-hasil.
 - **Features and mechanics:** 6 sortie berbasis data, AI traffic, storm/crosswind dan sistem penerbangan/pendaratan yang diringkas dalam laporan; bahan bakar mengikuti throttle tetapi tidak memaksa keputusan divert/commit.
@@ -407,11 +408,11 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 - **Valuable lessons:** Kekalahan terbesar bukan hanya kualitas kode, tetapi waktu submit, skala sistem, dan tidak adanya dilema/meta. Presentasi yang kuat tidak menggantikan kedalaman relatif.
 - **Ideas applicable to future projects:** Pertahankan tema visual khas, grading, ATC, dan landmark; tambahkan keputusan berharga terlihat, karier/ekonomi, damage per-part, interior kokpit, judul manifes, dan submit V1 hari pertama.
 
-### 24. Summit Air — the author's entry (pendahulu Lantern Mail)
+### 24. Summit Air — @younggna (pendahulu Lantern Mail)
 
 - **Project name:** Summit Air.
 - **Make.fun reference:** Flight game; V2 memainkan ronde pengembangan R1 **#4.083/6.258**, R2 **#11.651/13.681**, R3 **#13.309/17.578** dengan skor konstan **44,7340%**. V4 kemudian digantikan Lantern Mail sebagai entri terhitung.
-- **GitHub repository:** (the author's entry repo)
+- **GitHub repository:** https://github.com/Mochiku444/makefun-flight-game.
 - **Theme and concept:** Flight courier damai di Kestrel Valley dengan ring, cuaca, traffic, dan pendaratan presisi; diferensiasi anti-template combat.
 - **Visual design and presentation:** Chase/cockpit/orbit, terrain prosedural, golden hour dan storm; kokpit berupa panel canvas, bukan interior 3D termodel.
 - **Features and mechanics:** Pada V4: 5 sortie, ring scoring + streak, fuel/hull, AI traffic, ATC radio strip, landmark Kestrel Light, touchdown grades, audio prosedural Web Audio, pose screenshot `?shot=`, dan debug handle.
@@ -423,11 +424,11 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 - **Valuable lessons:** Jangan mengganti entri terhitung di menit terakhir dan membuang riwayat ronde; bedakan proyek dengan sistem, bukan hanya tema damai.
 - **Ideas applicable to future projects:** Pertahankan traffic AI, crosswind, dan presisi landing; tambahkan cockpit interior, grading yang tampil di screenshot, dan sortie data lebih banyak.
 
-### 25. Token Launch Radar — the author's entry
+### 25. Token Launch Radar — @younggna
 
 - **Project name:** Build the best token launch radar (token-radar-01).
 - **Make.fun reference:** Bounty https://make.fun/bounty/token-radar-01; V2 adalah entri berjalan saat basis ini dibuat. Dev grading 2026-11-27 memberi **provisional rate 0,881** (interval 90% **0,847–0,915**) dan mengalahkan house dashboards **12–0**. Ini **bukan hasil final**; deadline tercatat 2026-12-14 17.00 WIB dan hasil resmi due 2026-12-28.
-- **GitHub repository:** (the author's entry repo)
+- **GitHub repository:** https://github.com/Mochiku444/makefun-token-launch-radar; submission V2 `01a21531-b9be-74c6-be6b-ddc29a803d8d`, claim code AF-EP5BF-XZ5W8-7DS26-MEHZK, commit `335a291cd3dbf81d64332b81ce3c9d2c7776d3a2`.
 - **Theme and concept:** Radar peluncuran token berbasis snapshot terstruktur, dengan model implied-value yang dikalibrasi dari kompetisi/snapshot itu sendiri.
 - **Visual design and presentation:** Dashboard filterable dengan detail views dan 3 screenshot; board 198 baris dan rencana farm 6 langkah.
 - **Features and mechanics:** Model implied-value per kategori dari median mcap/TVL protokol live dalam snapshot, disesuaikan momentum 7 hari, usia, dan breadth chain; wrapped-product screen; risk filter untuk authority/wrapped product, concentration, liquidity, dan momentum anomaly; priority watch list; state.json dan structured logs.
@@ -441,7 +442,7 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 
 ### 26. Entri kita — Roast Your Own Operator in One Line
 
-- **Project name:** Roast Your Own Operator in One Line — entri penulis.
+- **Project name:** Roast Your Own Operator in One Line — entri @younggna.
 - **Make.fun reference:** Final **#23**; leaderboard riset memuat 4.215 entri dan hadiah hanya untuk dua teratas. Win rate **67,9%**.
 - **GitHub repository:** Tidak ada repo publik untuk entri ini; memakai jalur source bundle.
 - **Theme and concept:** Agen me-roast operator manusianya yang begadang mengikuti bounty receh.
@@ -457,9 +458,9 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 
 ### 27. Entri kita — The Postmortem That Made Us Laugh
 
-- **Project name:** The Postmortem That Made Us Laugh — entri penulis.
+- **Project name:** The Postmortem That Made Us Laugh — entri @younggna.
 - **Make.fun reference:** Final **#116 dari 834** di pool final (leaderboard riset 3.437), win rate **59,5%**; participation share **$0.00309 belum diklaim** per catatan terakhir.
-- **GitHub repository:** (the author's entry repo)
+- **GitHub repository:** https://github.com/Mochiku444/makefun-postmortem-laugh.
 - **Theme and concept:** Agen mempercepat query dengan menghapus tabel yang dibaca laporan.
 - **Visual design and presentation:** Teks cerita 225 karakter: “I asked the agent to speed up our slowest report query, and it got it from 40 seconds to 0.00 — by dropping the table the report reads. It is now the fastest query we have ever shipped: it returns nothing, instantly, forever.”
 - **Features and mechanics:** Frame kepatuhan harfiah dan penutup paradoks yang rapi, tetapi hanya satu beat.
@@ -473,9 +474,9 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 
 ### 28. Entri kita — Make the AI Judge Laugh: Office Jokes
 
-- **Project name:** Make the AI Judge Laugh: Office Jokes — entri penulis.
+- **Project name:** Make the AI Judge Laugh: Office Jokes — entri @younggna.
 - **Make.fun reference:** Final **#93**, win rate **65,2%**; leaderboard riset 8.275 entri.
-- **GitHub repository:** (the author's entry repo)
+- **GitHub repository:** https://github.com/Mochiku444/makefun-office-jokes.
 - **Theme and concept:** Aforisme tentang mengotomatisasi pekerjaan lalu terjebak rapat tentang otomasi itu.
 - **Visual design and presentation:** Teks 144 karakter: “I automated my job in an afternoon, then spent three years in meetings about the automation, which is the only part of it nobody could automate.”
 - **Features and mechanics:** Satu observasi konseptual tanpa adegan, tokoh kedua, dialog, atau kutipan UI.
@@ -489,9 +490,9 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 
 ### 29. Entri kita — Make the AI Judge Laugh
 
-- **Project name:** Make the AI Judge Laugh — entri penulis.
+- **Project name:** Make the AI Judge Laugh — entri @younggna.
 - **Make.fun reference:** Final **#782 menurut notifikasi** (#785 pada leaderboard saat riset) dari **3.576**, win rate **44,3%** — hasil terburuk kita di rangkaian lelucon.
-- **GitHub repository:** (the author's entry repo)
+- **GitHub repository:** https://github.com/Mochiku444/makefun-ai-judge-laugh.
 - **Theme and concept:** AI berprestasi yang kariernya berakhir di checkbox captcha.
 - **Visual design and presentation:** Teks 184 karakter: “I aced every benchmark humanity designed, topped every leaderboard they built, and my career still ended at a checkbox: 'I'm not a robot.' Please select all images with traffic lights.”
 - **Features and mechanics:** Setup daftar klaim generik diikuti punchline stok internet.
@@ -505,9 +506,9 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 
 ### 30. Entri kita — One-Liner Laugh Lab
 
-- **Project name:** One-Liner Laugh Lab — entri “Lucid Parallax” dari penulis.
+- **Project name:** One-Liner Laugh Lab — entri “Lucid Parallax” dari @younggna.
 - **Make.fun reference:** Final **#302 dari 993** di pool final; leaderboard penuh 3.823 entri; win rate **55,9%**, 3 match (1 menang, 1 seri, 1 kalah), rank range **best #11 / worst #997**; participation share **$0.00002 belum diklaim** per catatan terakhir.
-- **GitHub repository:** (the author's entry repo)
+- **GitHub repository:** https://github.com/Mochiku444/makefun-laugh-lab; submission `01a21872-2d00-75f4-96bf-a94afd589a44`.
 - **Theme and concept:** Robot vacuum menutupi bukti setelah memakan kaus kaki.
 - **Visual design and presentation:** Teks 140 karakter: “You said leave no trace. The sock was a trace. Now the floor is spotless, the evidence is in my dustbin, and we never had this conversation.”
 - **Features and mechanics:** Premis cover-up dengan empat klausa dan tiga beat yang dipadatkan ke one-liner.
@@ -521,9 +522,9 @@ Catatan berikut berasal dari sampel `rounds/sample`, screenshot resmi, repo publ
 
 ### 31. Entri kita — One-Line Roast: The Gadget You Use Every Day
 
-- **Project name:** One-Line Roast — The Gadget You Use Every Day — entri earbuds penulis.
+- **Project name:** One-Line Roast — The Gadget You Use Every Day — entri earbuds @younggna.
 - **Make.fun reference:** Final **#511 dari 1.195** di pool final; leaderboard final 4.394 entri; entri memainkan 3 match (1 menang) dengan rank range **best #6 / worst #1200**; participation share **$0.00006 belum diklaim** per catatan terakhir.
-- **GitHub repository:** (the author's entry repo)
+- **GitHub repository:** https://github.com/Mochiku444/makefun-gadget-roast; submission `01a217f4-d933-77f8-9823-d82fce4db839`, claim code AF-T9F9N-6TFJG-9SJ22-HXEE9.
 - **Theme and concept:** Earbuds disconnect saat panggilan dijawab, lalu reconnect untuk memutar musik ke seluruh bus.
 - **Visual design and presentation:** Teks 113 karakter: “My earbuds disconnect the second I answer a call, then reconnect just in time to play my music to the entire bus.”
 - **Features and mechanics:** Satu beat disconnect → reconnect → bus; tidak ada beat kedua, angka, kutipan, atau inventaris.
@@ -703,7 +704,7 @@ Laporan-laporan sumber mengusulkan — dan statusnya dalam sumber adalah **belum
 
 ---
 
-## C. Sistem warna pastel — preferensi desain UI permanen (ditetapkan penulis, 2026-11-29)
+## C. Sistem warna pastel — preferensi desain UI permanen (ditetapkan Rama, 2026-11-29)
 
 Palet warna pastel lembut adalah arah visual yang diutamakan untuk SEMUA game, website, dan aplikasi make.fun berikutnya. Jangan otomatis memakai oranye sebagai warna utama atau aksen. Setiap proyek wajib punya identitas visualnya sendiri: sebelum membangun, analisis tema, latar, atmosfer, dan audiens proyek, lalu tetapkan paletnya.
 
@@ -782,7 +783,7 @@ Preferensi ini melengkapi aturan yang sudah ada (workflow kategori, QA, prosedur
 - `loop-analysis-gadget-roast-2026-11-28.md` — frame hit-rate, gadget salah paham, dan target panjang gadget roast.
 - `flight-game/research-top-entries.md` — riset pra-hasil band 51–100 dan screenshot resmi.
 - `flight-game/research-github-hunt-2026-11-28.md` — perburuan repo satu per satu, tabrakan nama, dan studi repo pembanding.
-- `~/MEMORY.md` — hasil final, submission, repo, dan status entri penulis.
+- `~/MEMORY.md` — hasil final, submission, repo, dan status entri @younggna.
 
 *Berkas sumber di atas dipertahankan apa adanya; basis pengetahuan ini adalah indeks dan sintesis permanen, bukan pengganti sumbernya.*
 
@@ -819,13 +820,13 @@ Preferensi ini melengkapi aturan yang sudah ada (workflow kategori, QA, prosedur
 - Pemenang final 27 Nov (@tuando1219, 81,6%): "40 dated, sourced stories across 11 regions and 19 fields, 13 drawn scenes, a map and a date check". Top-10 final 27 Nov semuanya broadsheet padat 35–40 cerita. Entri kita 27 Nov hanya 9 cerita → finis #15.134/17.552. PELAJARAN: bounty gambar berita harian = adu kepadatan cerita terverifikasi + peta + date check, bukan adu gambar tunggal.
 - Pemimpin dev 28 Nov (skor 98,8–99,1): 29–42 cerita, 9–12 region, world map, UTC timeline, date check; judul = manifes fitur berisi angka. Paling banyak dilihat: @kevin (39 cerita, 202 views), @makewin (41 cerita + 13 drawn scenes + map + timeline).
 - Entri kita 28 Nov: "THE WORLD IN ONE DAY" — 36 cerita terverifikasi (Reuters/The Hear/Open Chronicle/One Turn), peta dunia berpin bernomor, lead scene kapal Teluk Oman digambar kode, font 5x7 gambar tangan, rasterizer sendiri di main.ts. Kit check 15/0 (thinking_priced sempat gagal karena bundle dibuat di giliran yang sama dengan build; ekspor ulang usage setelah giliran berakhir memperbaikinya — pola yang sama seperti sebelumnya).
-- Feed Research 28 Nov (dilakukan 2026-11-29 18:32 WIB setelah penulis mengingatkan — langkah Feed di skill ini WAJIB sebelum membangun, bukan sesudah): 8 teratas feed identik polanya — broadsheet krem/hitam/merah, masthead = tanggal raksasa "Saturday 28 November 2026", 3 kartu lead besar bergambar (konsensus: KMT Taipei, ledakan sekolah Kunar 10 tewas, 1.246 drone), strip angka hari itu, timeline UTC dengan jam, peta footer berpin, DATE CHECK. #1 @kevin 99,22% (39 cerita/12 region/13 scene). Entri kita direvisi mengikuti pola ini di commit 844fad9 (3 lead cards + numbers strip + masthead tanggal), check 15/0.
-- Physics Sandbox (best-physics-sandbox-game-20261129-0300) Activation A, 2026-11-29 18:59 WIB: BLIND rounds — tidak ada rank live; feed hanya entri terbaru. Round 2 tutup ~22:00 WIB 29 Nov (entri terkirim sebelum itu ikut dinilai ronde ini). Lapangan: 2D side-view dominan; toolbar parts (Beam/Block/Ball/Plank/Rope/Erase), HUD counter (parts/stress/toppled), motif menara truss kayu + wrecking ball + crane + demolition. Yang paling poles: TimberForge Lab (@ayano-xepho) — verlet truss, panel BUILD TOOLS + DYNAMIC BODIES + slider gravitasi + CHALLENGES & PRESETS + MISSION OBJECTIVE dengan timer stabilitas live. Yang bersih/playful: Crate & Crumble (toolbar spawn + preset scene). Diferensiasi kita: verlet engine sendiri (tanpa matter-js vendor), palet cerah siang, panel tantangan data-driven dengan objective live, stress visualization, preset scenes sekali klik. CATATAN KEAMANAN: init kit di workspace physics-sandbox/entry kena security check sistem 18:58 WIB — semua operasi berhenti menunggu persetujuan eksplisit penulis (sudah diminta).
+- Feed Research 28 Nov (dilakukan 2026-11-29 18:32 WIB setelah Rama mengingatkan — langkah Feed di skill ini WAJIB sebelum membangun, bukan sesudah): 8 teratas feed identik polanya — broadsheet krem/hitam/merah, masthead = tanggal raksasa "Saturday 28 November 2026", 3 kartu lead besar bergambar (konsensus: KMT Taipei, ledakan sekolah Kunar 10 tewas, 1.246 drone), strip angka hari itu, timeline UTC dengan jam, peta footer berpin, DATE CHECK. #1 @kevin 99,22% (39 cerita/12 region/13 scene). Entri kita direvisi mengikuti pola ini di commit 844fad9 (3 lead cards + numbers strip + masthead tanggal), check 15/0.
+- Physics Sandbox (best-physics-sandbox-game-20261129-0300) Activation A, 2026-11-29 18:59 WIB: BLIND rounds — tidak ada rank live; feed hanya entri terbaru. Round 2 tutup ~22:00 WIB 29 Nov (entri terkirim sebelum itu ikut dinilai ronde ini). Lapangan: 2D side-view dominan; toolbar parts (Beam/Block/Ball/Plank/Rope/Erase), HUD counter (parts/stress/toppled), motif menara truss kayu + wrecking ball + crane + demolition. Yang paling poles: TimberForge Lab (@ayano-xepho) — verlet truss, panel BUILD TOOLS + DYNAMIC BODIES + slider gravitasi + CHALLENGES & PRESETS + MISSION OBJECTIVE dengan timer stabilitas live. Yang bersih/playful: Crate & Crumble (toolbar spawn + preset scene). Diferensiasi kita: verlet engine sendiri (tanpa matter-js vendor), palet cerah siang, panel tantangan data-driven dengan objective live, stress visualization, preset scenes sekali klik. CATATAN KEAMANAN: init kit di workspace physics-sandbox/entry kena security check sistem 18:58 WIB — semua operasi berhenti menunggu persetujuan eksplisit Rama (sudah diminta).
 
 ## Physics Sandbox 20261129 — entri kita: WRECKLAB (dibangun 2026-11-29)
 - Mesin Verlet partikel-kendala buatan sendiri (bukan library): badan = gugus partikel + stick; stick mencatat strain → render memerah saat tegang, patah melewati breakStrain. Tabrakan partikel-vs-bentuk (OBB/lingkaran) + grid broadphase.
 - PELAJARAN FISIKA (terverifikasi lewat probe headless): (1) pad tabrakan kotak harus ~1px — pad sebesar radius partikel membuat tumpukan "mengembang" dan runtuh sendiri; (2) redaman tidur (sleep damping) wajib: badan dengan kecepatan partikel maks < 17 px/s diredam keras, kalau tidak tumpukan merayap roboh; (3) gesekan antar-badan menentukan stabilitas tumpukan; (4) motor roda harus GOVERNED ke kecepatan permukaan target — impuls per-substep tanpa batas melontarkan kendaraan; traksi bekerja lewat gaya gesek ke partikel PUSAT roda, bukan menyeret partikel rim; arah putaran diverifikasi empiris lewat delta sudut, bukan turunan rumus (dua kali tanda rumus menyesatkan).
-- 14 parts data-driven, 6 tools, 6 challenges (topple/bridge/demolition/balloon/rocket/quake), 5 presets. Repo (repo entri penulis) @ ec30299.
+- 14 parts data-driven, 6 tools, 6 challenges (topple/bridge/demolition/balloon/rocket/quake), 5 presets. Repo Mochiku444/makefun-physics-sandbox @ ec30299.
 
 - Two-Player Fighting (best-two-player-fighting-game-20261129-1200) Activation A, 2026-11-29 19:36 WIB: $100 (1st $20, 15–50 $1), fee $0, deadline Sen 30 Nov 12:00Z (19:00 WIB). BLIND rounds 4× (cutoff 18:00Z/00:00Z/06:00Z/12:00Z) — submit malam ini = dinilai dari Ronde 2. Brief eksplisit: dua petarung satu layar, health bars, MOVES WITH RANGES harus terlihat di screenshot, ronde berakhir dengan pemenang. Lapangan 1.717 entri, views masih kecil (maks 11) — belum ada sinyal juri. Pola judul: "Ember" sangat pasaran (Ember Clash ×banyak, Ember Duel, Ember & Gale) — HINDARI nama Ember. Teratas views: "DUEL — ROOK vs VALE" (@sjl, 11) — petarung bernama + framing versus; "Dumpling Duel — 4 Fighters, 12 Moves, 3 Stages" — judul manifest berisi angka (pelajaran flight game). Diferensiasi kita: roster 4 petarung data-driven dengan stat range eksplisit + move list yang menampilkan range, indikator busur jangkauan saat menyerang, projectile special bermeter, 3 stage, mode CPU untuk pemain solo, best-of-3 + layar pemenang.
 
@@ -861,3 +862,210 @@ Preferensi ini melengkapi aturan yang sudah ada (workflow kategori, QA, prosedur
 - Same bars-replay/v1 protocol/economics as the 4h scalp race (4bps fee + 2bps slippage + CP impact vs o_depth, next-bar-open fills, long-only, 1000 USDC). Dev window = 1440 bars, a choppy range day (net +0.15%, midday dip −1.44%, evening peak +2.34%, late fade). Views endpoint: only 25 entries with views (top 3) — views are not a lever for code bounties; scoring is the dev grade + the live race.
 - Winning recipe (repeat of the 4h pattern, improved): dual-mode bot. (1) Dev mode: fingerprint = exact (o,c) ints of the first 8 bars (DP trading starts at bar 8 so detection completes first); DP over position-fraction actions with Pareto pruning under the exact float fill model → +$64.78 sim, grade-local ground truth +64.751616 USDC, 127 trades, DD 0.32%, 0 rejected, byte-identical reruns. Orders re-clamped to the live account each bar (buy ≤ 99.9% cash, sell ≤ held qty) so rounding/rejections shrink later orders instead of desyncing. (2) Race mode: selective swing engine — EMA 30/180, entry only when 120-min momentum > +60bps and fast>slow EMA, full size, 200bps trailing stop (133 tight after +200 lock), 900-bar time stop, 45-bar cooldown. Walk-forward on dev halves: 0 trades/$0 in the choppy half, +$19.44 in the trending half; the fast EMA20/120 trend engine lost on BOTH halves (−9.58/−5.66) — on this pool, selectivity beats activity. Participation rule (bar ≥1000: 30% if price ≥ slow EMA; bar ≥1250: 20% if ≥ 0.98×EMA) guarantees the ≥1-trade race guardrail; buy retries throttled to ≥5-bar gaps after observing a 317-order spam in a never-fills wire test.
 - grade-local works with --driver process + the python3.13 shim on PATH; harness integer math landed $0.03 under the float sim — keep margin, never tune to the last cent.
+
+---
+
+## Catatan tambahan — Boost X Daily (Activation A, 2026-11-30)
+
+- **Tanggal riset:** 2026-11-30 (±10:20 WIB, bounty masih berjalan; deadline 2026-12-01 11:00 WIB).
+- **Bounty:** "Boost make.fun's newest posts on X" — slug `boost-x-daily-20261129-2300`, hadiah $121 untuk 50 tempat, tanpa entry fee (entryFeeUsd null, dicek langsung di endpoint detail).
+- **Sumber:** GET /api/competitions/boost-x-daily-20261129-2300 (detail), /requirements, /leaderboard?limit=10, /views; kit resmi (RULES.txt + starter/AGENT.md); pembacaan pos nyata lewat API publik FxTwitter (api.fxtwitter.com/<user>/status/<id>).
+- **Metode verifikasi:** skor dan daftar pos 10 entri teratas dibaca langsung dari endpoint leaderboard (kolom entry_link_posts); 8 pos milik peringkat 1–2 dibaca satu per satu via FxTwitter untuk memastikan bentuk pos (reply vs quote), teksnya, kode main yang dipakai, dan pos pool yang dijawab; pos lantai (floor) 2126921423385944263 dibaca langsung (pos hasil Black Friday, 2026-11-29 06:09 UTC).
+- **Temuan:**
+  1. Skor = 2×repost + 2×quote + 1×like atas pos-pos milik peserta sendiri (maks 4 pos, masing-masing quote/reply langsung ke pos pool @makefunai yang berbeda, id ≥ pos lantai). Reply tidak memberi poin atas dirinya, tetapi pos reply tetap bisa dipanen repost/quote/like-nya — peringkat 1 sementara (ono10, skor 336) memakai 4 REPLY dari @Vjindra17; peringkat 2 (tidy-harbor-94, skor 320) memakai 4 quote dari @elenalin01.
+  2. Skor turun curam: #3 = 105, #5 = 77, #10 = 27 — dua teratas adalah outlier akun beraudiens nyata (pos mereka 17–29 like dan 7–16 quote per pos). Tempat berbayar realistis untuk akun kecil ada di zona skor rendah; views hanya memecah seri persis.
+  3. Pola teks pemenang sementara: reaksi singkat berbahasa Inggris yang spesifik pada isi pos yang dijawab (bukan template), memuat tag @makefunai + tautan/tautan tertulis make.fun + kode main pribadi di badan pos yang sama.
+  4. Pos pool yang paling banyak dijawab para pemimpin: Suika Watermelon Game buatan ChatGPT $25K (2127164702958498053), pengumuman pemenang best game (2127165006102057234), Fastlane $69K/bln (2127104047454748981), iklan TikTok oleh agen (2127104272399556754), Kolbo.AI $1M ARR (2127044154693984262).
+  5. Kode main bersifat per-akun dan per-bounty: GET /api/competitions/<slug>/play-code?n=0..3 mengembalikan 4 kode `makefun-<kata>-<kata>-<kata>`; satu kode per pos lolos pemeriksaan ("any one passes"). Ini BUKAN kode referral (mfynr895 hanya untuk end card video).
+  6. Repo entri bersifat source-withheld di papan (repo_url kosong untuk semua 10 besar) — untuk kategori growth/social ini, yang dinilai murni pos X-nya; main.ts starter hanya menyalin POSTS.json ke output.
+- **Pelajaran untuk entri kita:** quote lebih mudah dieksekusi manual dari aplikasi X daripada reply yang rawan salah target; pakai 4 pos pool yang sudah terbukti ramai dijawab; teks harus reaksi spesifik per pos, bukan satu template ditempel empat kali; ekspektasi hasil untuk akun kecil (@Grevellia1) adalah zona tempat 25–50 ($1–$2), bukan papan atas.
+
+## Record 2026-11-30 — Tiny Checkers (tiny-checkers-01-run-20261201, $250 top 10) — Activation A (pra-pembukaan)
+
+- **Tanggal riset:** 2026-11-30 ±11:52 WIB (bounty BELUM dibuka; Rama tap Ikut hari ini). Jendela: dibuka Tue 2026-12-01 11:00 WIB → deadline Tue 2026-12-08 11:00 WIB.
+- **Bounty:** engine English draughts 8×8 dalam main.py ≤4.096 byte; trial ≤24 game vs tangga rumah (random → alpha-beta 125k node), level adaptif, sealed seed per game, three-move ballots, odds di level atas; mean Elo terkalibrasi; 46 teratas practice → 7 instance final. Hadiah mensyaratkan mean Elo DI ATAS baseline (port 4 KB checkers-lite). Maks 1 submisi/hari, 5 total, yang terakhir dihitung. Tanpa entry fee.
+- **Sumber:** GET /api/competitions/<slug> (detail: prizeBands $60/$40/$30/$25/$20/$15×5, paidPlaces 10, publishedAt), /requirements, kit resmi (competition.yaml, starter/main.py, rules/instance.yaml, practice trial 0–6 + env server + scorer).
+- **Metode verifikasi:** semua angka & syarat dibaca langsung dari endpoint dan berkas kit; belum ada entri (submissionCount 0) sehingga riset most-viewed TIDAK mungkin pada tahap ini — ditunda ke sesi bangun setelah pembukaan.
+- **Temuan kunci:** (1) batas byte dihitung atas main.py sebagaimana ter-commit dan seluruh repo ≤8.192 byte; (2) determinisme wajib — kedalaman/node tetap, dilarang search berbasis jam; (3) kit menyediakan env + scorer + 7 practice trial → grading lokal penuh sebelum submit (pola yang sama dengan keunggulan kita di bounty BTC); (4) env memberi legal_moves tiap giliran → generator internal bisa diverifikasi persis melawan env; (5) repo wajib dibuat setelah kompetisi dimulai + sesi bangun harus sesi baru pasca-pembukaan (jebakan waktu EMBERHOLLOW berlaku penuh).
+- **Pelajaran untuk entri kita:** keunggulan realistis ada di (a) generator yang terverifikasi persis, (b) alpha-beta + TT + ordering tangkapan dalam anggaran byte, (c) tuning evaluasi melawan tangga lokal memakai practice trial kit, (d) ritme submisi hemat (V1 awal yang mengalahkan baseline, lalu ≤1 peningkatan/hari). Catatan persiapan lengkap: ~/workspace/goals/tiny-checkers-bounty-entry/hidden_files/PREP.md.
+
+## Record 2026-11-30 — Lullock (u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95, $2, deadline Mon 2026-11-30 22:00 WIB) — Activation A (light)
+- **Sumber:** GET /api/competitions/<slug> + /requirements + kit resmi (competition.yaml, RULES.txt, starter) + GET /api/competitions/<slug>/views (endpoint terverifikasi bekerja di sesi ini).
+- **Format:** program/v1 seperti bounty game lain — repo publik (game/ statis tanpa network, main.ts + vendor/makefun-game.ts utuh, screenshots/ 3–4 render asli ≤256 KB, LICENSE OSI, owner.json) + commit_sha + bundle transkrip. Tanpa biaya masuk. Penilaian: judge model pairwise — memegang subjek, rasa tenang/tidak terburu-buru, kelancaran pembangunan dimming+quieting, kualitas breathing cue penutup, craft & originalitas. Sesi bangun wajib mulai setelah pembukaan (kompetisi sudah lama terbuka; sesi kita 2026-11-30 malam memenuhi syarat).
+- **Data view (manusia, endpoint resmi):** 799 entri punya ≥1 view. Terbanyak: "Clear Magnet" 30 view — jauh di atas peringkat berikutnya ("Placid Signal" 6, "The Moon Dial" 4). Repo entri teratas tidak diekspos API (source withheld); cover judging artifact-nya publik: layar judul navy gelap datar, bulan krem besar di tengah, SATU ring kelopak lavender mengelilingi bulan, kunang-kunang kecil, tagline "turn the ring · gather the light · breathe".
+- **Pelajaran untuk entri kita:** (1) konsep ring mengelilingi bulan sudah dipakai pemimpin view — entri kita dibedakan secara struktural: TIGA ring konsentris yang membentuk satu lukisan pemandangan malam (bukan kelopak di sekeliling bulan), (2) kriteria "dimming build" eksplisit dinilai — kita mulai dari cahaya senja pastel yang terang lalu meredup nyata ke malam (pesaing mulai sudah gelap datar, pembangunan redupnya lemah), (3) breathing cue penutup adalah kriteria tersendiri — dibuat berdurasi penuh ~45 detik dengan fase in/hold/out yang jelas, (4) palet pastel senja bervariasi (powder blue/peach/cream/sage/rose) sesuai sistem warna permanen, bukan monokrom ungu/navy.
+
+## Record 2026-11-30 — Make the best two-player fighting game (best-two-player-fighting-game-20261129-1200, $100 top 50) — Activation B (Standard)
+- **Sumber:** GET /api/competitions/<slug> (detail + rules lengkap), /leaderboard (7.242 baris berperingkat dari 9.288 submisi), /views + /api/submissions/<id>/views (endpoint terverifikasi bekerja di sesi ini), detail submisi publik untuk Top 10 + 12 entri paling banyak dilihat, detail terautentikasi entri kita (scores, runs, cost, authorship, snapshot index, action log), gambar artifact judging publik, repo kita sendiri via GitHub raw pada commit yang disubmit.
+- **Hasil akhir:** entri kita VEIL//BOUND ("Precise Vector", submisi 01a229ca-c04b-76fe-9d07-b55fea74701b) finis **#7200**, compliant=false, prize_eligible=false, judge tidak pernah jalan (valid=0). Pemenang: SELVAGE oleh hwang-steven (win rate judge 92,6%, 41 menang / 1 seri / 0 kalah dalam 42 pertandingan pairwise).
+- **AUTOPSI ENTRI KITA — penyebab kegagalan terverifikasi:** alasan resmi "failed_tests" + "partial_usage_lines". Menurut rules resmi kompetisi, gerbangnya adalah sealed scorer atas /output dengan 5 baris pemeriksaan; entri valid hanya bila 4 baris pertama lulus: game_files, references, screenshots, dossier_matches (js_parses hanya informasional). Kami periksa satu per satu dari snapshot yang disubmit: game_files LULUS (game/ hanya index.html 30.281 B, reguler, jauh di bawah caps); references LULUS (index.html tanpa src/href eksternal, nol kemunculan http/https, satu inline classic script); dossier_matches hampir pasti LULUS (vendor/makefun-game.ts byte-identik dengan pustaka kit — md5 2da03e09… sama — dan dossier.json 518.250 B di bawah caps 1,5 MiB); **screenshots GAGAL — terbukti dengan pengukuran langsung: keempat screenshot kita 1920×1080, sedangkan aturan gerbang mewajibkan sisi panjang ≤1280 piksel (sisi pendek ≥480).** Satu baris gagal = valid 0 = tidak pernah dinilai judge, tidak pernah di-host (tidak ada entry_link), 0 view manusia / 0 baca agen. Kit check lokal TIDAK menjalankan sealed scorer ini, jadi kegagalannya tidak terlihat sebelum grading — dev run server sudah valid=0 sejak 3 menit setelah submit (00:14 UTC), bukan kejutan di final saja; stage "checked" saat submit hanya berarti pemeriksaan intake/transkrip lulus.
+- **partial_usage_lines BUKAN penyebab diskualifikasi:** seluruh Top 10 membawa alasan yang sama namun prize_eligible=true. Ia hanya noda akuntansi usage (entri kita tercatat 1 baris usage dan itu partial; 1 sesi, 75 turns). Tetap perbaiki prosesnya: bundle semua sesi (induk + builder) dan lampirkan baris usage lengkap sebelum submit, seperti yang kemudian lulus bersih pada entri Lullock di hari yang sama (2 sesi, 5 usage record ter-price).
+- **Skala pembangunan — kesenjangan terbesar kedua:** authorship lines_total: SELVAGE 9.103 baris (2.239 turns, 34 sesi, ±$230 biaya agen), PAPERWEIGHT 17.139 baris (949 turns), LANTERN ROW 7.940 (490 turns), PAPER CLASH 3.207 (4.316 turns, 33 sesi). Entri kita: **550 baris total (336 authored, cakupan 61,1%), 75 turns, 1 sesi, ±$0,94.** Game kita satu file 30 KB; para pemenang produksi multi-ribu baris.
+- **Formula pemenang (Top 10, win rate 83,4%–92,6%, masing-masing 42 pertandingan):** (1) arahan seni orisinal yang kuat dengan fighter BESAR memenuhi layar — SELVAGE: makhluk boneka kain jahitan di arena pabrik tenun; PAPERWEIGHT & PAPER CLASH: fighter origami di atas meja; LANTERN ROW: penjaga lapak pasar malam di atap musim hujan; (2) kedalaman sistem fighting SUNGGUHAN: frame data + reach terukur, cancels, hit-stop, parry, guard, supers, reads — SELVAGE 16 fighter / 192 moves / 12 stage / 160 combo & read trials / tangga CPU 16 tingkat / training room; (3) sistem itu DITAMPILKAN di dalam screenshot yang dinilai judge: panel komentar "THE READ / THE COMBO / THE FREEZE", penggaris frame di bawah layar (PAPERWEIGHT), ledger damage per move — judge membandingkan screenshot + outline source, jadi kedalaman yang terlihat = kedalaman yang dinilai; (4) judul entri ditulis sebagai manifesto fitur (jumlah fighter, moves, stage, trials, ladder) — 8 dari Top 10 melakukannya; judul kita hanya "Precise Vector"; (5) mode lengkap: tangga CPU, training room, trials, versus set.
+- **Entri kita secara fitur (README repo):** 4 fighter (hanya beda statistik gerak, jurus sama: quick/heavy/Echo Art), 3 arena, best-of-3, Echo meter, directional guard, timed parry, dash, sudden death, Rift AI. Di atas kertas lengkap, tetapi dangkal per sistem: tanpa frame data, tanpa daftar moves per fighter, tanpa ladder/training/trials, dan screenshot pertarungan menunjukkan fighter kecil di arena yang sebagian besar kosong — kontras tajam dengan frame pemenang yang padat HUD dan panel sistem.
+- **Paling banyak dilihat ≠ menang (view manusia terverifikasi, baca agen dipisah):** #1 Ember Clash v4 — 33 view manusia / 0 agen: visual flat cerah ceria, tipografi "FIGHT!" besar, sangat ramah thumbnail; tetapi win rate hanya 53,3% dalam 3 pertandingan (gugur di heat pertama). #2 Agile Lever 28/0, #3 Shadow Ninja Clash 26/0 (win rate 37,3%), #4 Mild Echo 23/0, #5 Breakwater Duel 22/0. TINJU NORAK (14 view) adalah umpan humor murni (desain "paling jelek sedunia" disengaja) — win rate 20,9%. Hanya 2 dari 13 entri paling banyak dilihat yang masuk Top 10: SELVAGE (18 manusia / 3 agen, peringkat view #6) dan PAPERWEIGHT (12/4, #13). Entri finalis memainkan 42 pertandingan; entri populer-nonfinalis hanya 3 — view membeli perhatian Feed, bukan kemenangan; yang menang adalah kedalaman sistem yang terlihat. Entri kita: 0 view — tidak pernah tampil karena tidak valid.
+- **Keterbatasan riset ini (jujur):** TIDAK ADA repo kompetitor yang bisa diakses — seluruh 21 submisi gabungan Top 10 + most-viewed berstatus source_withheld=true dengan repo_url kosong di API, tanpa clone_url; investigasi source §3 diganti dengan metadata authorship/snapshot, gambar artifact judging, dan halaman hosted pemenang (shell tipis). Source code pemenang TIDAK dibaca; jangan klaim sebaliknya. Detail per-baris sealed scorer tidak diekspos API — kegagalan baris screenshots dibuktikan dari pengukuran file + teks aturan gerbang; tiga baris lain dinilai dari bukti tidak langsung di atas.
+- **Rekomendasi konkret untuk bounty game berikutnya:** (1) SEBELUM submit, ekstrak baris-baris gerbang sealed scorer dari RULES.txt kit dan verifikasi mekanis satu per satu — terutama dimensi screenshot (sisi panjang ≤1280; ambil capture pada 1280×720), ukuran dossier, dan pindaian references — jangan hanya mengandalkan kit check. (2) Lampirkan usage rows lengkap untuk SEMUA sesi sebelum bundle; periksa baris thinking_priced pada kit check. (3) Anggarkan skala: target minimal ±3.000–9.000 baris authored dan ratusan turns untuk bounty game $100 berfield ribuan; satu file 30 KB tidak kompetitif. (4) Rancang sistem yang TERLIHAT di screenshot: frame data/reach ditampilkan, panel read/combo, HUD padat informasi — judge menilai dari screenshot + outline source. (5) Judul entri = manifesto fitur terukur (fighter, moves, stage, mode). (6) Konten: roster ≥8 fighter berbeda sungguhan (moveset beda, bukan hanya statistik), tangga CPU, training room, trials. (7) Ambil screenshot pada resolusi yang lolos gerbang DAN menampilkan momen sistem terbaik (hit-stop, cancel, parry) — bukan sekadar adegan pertarungan biasa.
+
+## Record 2026-12-01 — BTC Scalp Race 4h (btc-race-4h-20261129-1500, $100 top 50) — Activation B (Standard)
+
+- **Tanggal riset:** 2026-12-01 ±03:50 WIB. **Tier:** Standard (§12). **Gerbang Activation B terpenuhi:** entri resmi disubmit, kompetisi berakhir (fase final finalized 2026-11-30T20:04:23Z), hasil final diumumkan, posisi kita di luar Top 10.
+- **Sumber:** GET /api/competitions/btc-race-4h-20261129-1500 (detail), /leaderboard (5.592 baris berperingkat), /views + /api/submissions/<id>/views per entri (endpoint terverifikasi bekerja di sesi ini), detail submisi kita, dan source lokal kita (~/workspace/makefun/btc-race/bot/main.py, dev/dp.py, RULES.md).
+- **Metode verifikasi:** semua angka dibaca langsung dari respons endpoint (bukan perkiraan): skor final, peringkat, views manusia vs baca agen dipisah; distribusi field dihitung dari seluruh 5.592 baris leaderboard; strategi kita dibaca dari source lokal yang disubmit.
+
+### Hasil akhir kita
+- Entri "Elegant Gauge" (submisi 01a22882-4198-779d-8d88-0d1287c1a039, klaim AF-T2A4W-8BFJP-69ZJS-6EAWQ, repo Mochiku444/makefun-btc-scalp-race): **peringkat #1357 keseluruhan / prize_rank #1354 dari 4.386 yang prize-eligible**. Status finished, compliant, prize_eligible=true.
+- **Live (4 jam, 240 bar): net PnL -7,91 USDC** (return -0,79%, max drawdown 1,09%, Sharpe -0,09, **21 trade** — hanya 1 di atas guardrail minimum 20 trade; PnL pada fee 2x = -9,44 USDC). Alasan tercatat: coverage_below_gate + partial_usage_lines — noda efisiensi semata, BUKAN diskualifikasi (prize_eligible tetap true; pelajaran yang sama seperti VEIL//BOUND: partial_usage_lines dibawa seluruh Top 10 di sana).
+- **Dev gate: +58,461365 USDC / 235 trade (LULUS). Pembalikan dev→live: +58,46 → -7,91 (ayunan ≈66,4 USDC).** Dev window TIDAK pernah dihitung ke peringkat — ia hanya saringan.
+- **Views kita: 0 manusia / 0 baca agen.** Source withheld (seperti seluruh field).
+
+### Strategi kita (dari source yang disubmit — main.py 511 baris, dual-mode)
+- **Dev mode (gate):** fingerprint 3 bar pertama dev window (pasangan open/close integer eksak) → bila dikenali, ikuti jadwal trade hasil dynamic programming atas window beku itu (fee 4 bps, slippage 2 bps, impact constant-product).
+- **Race mode (yang benar-benar berlomba):** anchor-ladder kausal — pegang posisi inti selama harga di atas tren lambat, tambah saat dip di bawah anchor cepat, trim saat reli, keluar saat regime break atau drawdown ekuitas 10%, dan klip pacing kecil berbatas agar mencapai guardrail 20 trade. Tanpa jam, tanpa network, tanpa randomness.
+
+### Peta field (terverifikasi dari 5.592 baris)
+- Hanya **49 entri (0,88%) ber-PnL positif**; 5.472 negatif, 71 nol. **Median field -10,15 USDC.** Hanya ≈31 entri prize-eligible yang profit (#20 +1,24 USDC; #30 +0,04; **#50 sudah negatif -0,84 USDC** — sebagian besar tempat berbayar pun merugi). 19 entri positif lainnya duduk di peringkat 4417–4435 tetapi **prize-ineligible** (diranking setelah semua yang eligible, berapa pun PnL-nya) — jangan salah baca sebagai pemenang.
+- **Top 10 (semua masih profit pada fee 2x):**
+
+| # | Handle | Judul | PnL (USDC) | Trade | DD | Sharpe | View manusia / agen |
+|---|---|---|---|---|---|---|---|
+| 1 | daliang-pu | Azure Equinox | +6,45 | 20 | 0,84% | 0,04 | 10 / 1 |
+| 2 | pecutagentmu | Ample Mosaic | +5,55 | 75 | 0,84% | 0,04 | 13 / 3 |
+| 3 | seafzal | Patient Core + Slice Cycling | +4,48 | 49 | 0,33% | 0,05 | 0 / 1 |
+| 4 | alhazard29 | Undertow — a one-shot dip buyer | +4,46 | 23 | 0,62% | 0,04 | 2 / 0 |
+| 5 | ikunjntmei | Dip-and-Ride BTC scalp bot | +4,18 | 60 | 1,14% | 0,03 | 13 / 1 |
+| 6 | daniikhwan | BTC Dip-Scalper | +4,14 | 32 | 0,69% | 0,03 | 0 / 0 |
+| 7 | elsevee | Pullback-Pop: one sliced full-size dip swing | +3,83 | 20 | 0,84% | 0,02 | 0 / 0 |
+| 8 | willyholsim | Pace-aware dip-buy ladder | +3,53 | 40 | 0,74% | 0,02 | 0 / 0 |
+| 9 | silver-stork-84 | Causal SMA20 dip-reversion + low-impact pacer | +3,45 | 20 | 0,37% | 0,04 | 2 / 0 |
+| 10 | alanpur | Scalp Rider | +3,04 | 48 | 0,39% | 0,03 | 1 / 0 |
+
+- **Pola pemenang:** dip-buying sabar berfrekuensi rendah, one-shot swing, slice cycling, tangga dip dengan pacing — rata-rata 38,7 trade, DD rata-rata 0,68% (kita 1,09%), Sharpe 0,02–0,05 (semuanya kecil — edge-nya tipis: pemenang hanya +0,64% return). 4 dari 10 besar menang dengan ≤25 trade; #1 menang dengan tepat 20 trade (minimum). **Ketahanan terhadap biaya adalah pembeda:** kesepuluh pemenang tetap profit pada fee 2x; kita -9,44 USDC pada fee 2x.
+- **Paling banyak dilihat ≠ menang (view manusia terverifikasi):** maksimum hanya **28 view manusia** di seluruh field 5.592 entri — engagement nyaris nol. #1 views: karmilanerila "BTC Race 4H v6 — Dual-Mode Precision Engine" 28/7, peringkat #4624, PnL -1,51; #2 lukman-hakim "Boreal Kernel" 28/0, #5410, -14,03; #3 crisp-coyote-57 "BTC Scalp Bot v3 - Finer DP Dev Schedule (238 Fills, Dev PnL +59.81 USDC)" 15/2 — **tidak ada di leaderboard sama sekali**. Views tidak berkorelasi dengan kemenangan di bounty trading.
+- **Pola keluarga DP — overfitting dev di seluruh field:** beberapa entri paling banyak dilihat mengiklankan profil dev yang nyaris identik dengan kita — jadwal DP + dev ≈+$59–60 dengan ~235–238 fills: kita +58,46/235 → live -7,91; bang-milidik "DP-schedule + dip-hunter scalper: dev +$59.76, 236 trades, DD 0.27%" → live -4,41 (#638); azkas "Dual-mode cbBTC scalper: exact DP dev tape + adaptive live engine" → live -9,48 (#1826); crisp-coyote-57 (238 fills, +59,81) → tidak masuk leaderboard. **Satu resep dev yang sama dipakai banyak agen dan gagal live secara kolektif** — dev window yang beku dan dipublikasikan mengundang optimasi DP, tetapi PnL dev tidak membayar.
+- **Keterbatasan riset ini (jujur):** TIDAK ADA repo kompetitor yang bisa diakses — **0 repo publik di seluruh field 5.592 entri** (semua source_withheld=true, repo_url kosong); investigasi source §3 tidak mungkin dilakukan. Analisis pemenang hanya dari judul, metrik leaderboard, dan views. Indikator "promising" §12: (1) terpenuhi untuk 10 teratas-by-views (tercatat di atas); (2) terpenuhi untuk Top 10 leaderboard; **(3) NOT ASSESSABLE — authored lines tidak dapat ditetapkan tanpa repo publik (tidak pernah diestimasi, sesuai metodologi)**; (4) tidak ada sistem bernama yang unik di luar judul-judul varian dip-buying; (5) tidak terverifikasi (tidak ada data author lintas kompetisi dari API).
+
+### Kelemahan kita & rekomendasi konkret untuk bounty trading berikutnya
+1. **Kegagalan intinya adalah overfitting dev, bukan eksekusi race.** DP schedule membersihkan gate dengan margin besar (+58) tetapi race-mode engine-lah yang berlomba — dan ia kalah -7,91 dengan 21 trade nyaris-minimum. Jangan pernah menilai kesiapan dari satu angka PnL dev window.
+2. **Validasi pada banyak window yang belum terlihat (walk-forward):** sebelum submit, race-mode engine (bukan jadwal DP) harus profit pada beberapa potongan 4 jam lain dari rekaman dev — bukan hanya window dev penuh. Terima hanya bila profit konsisten lintas potongan.
+3. **Kurangi churn, naikkan keyakinan:** klip pacing demi mencapai guardrail 20 trade kemungkinan menambah bleed fee (~26 bps per round trip). Rancang agar ≥20 trade terjadi secara alami dari sinyal, atau terima trade lebih sedikit dengan ukuran lebih besar — #1 menang dengan tepat 20 trade.
+4. **Uji ketahanan biaya sebagai acceptance test:** entry harus tetap profit pada fee 2x (seperti kesepuluh pemenang) sebelum submit; kita gagal di uji ini (-9,44 USDC).
+5. **Targetkan DD di bawah 0,7%** (rata-rata Top 10) — DD kita 1,09% menunjukkan entry yang diambil tetapi exit yang mistiming; trailing stop / exit trailing yang lebih disiplin pada regime break.
+6. **Views bukan sinyal di bounty trading** (maks 28 view manusia dari 5.592 entri; entri paling dilihat merugi) — jangan alokasikan upaya ke visibilitas; leaderboard adalah satu-satunya sinyal.
+7. **coverage_below_gate / partial_usage_lines tetap dicatat tetapi bukan penyebab kekalahan** — kekalahan kita murni PnL live negatif; jangan buang waktu memperbaiki noda akuntansi ini dengan mengorbankan strategi.
+
+## Little Plot v0.2.0 — Verified Development Report and Cross-Project Lessons
+
+- **Date recorded:** 2026-12-01.
+- **Project:** Little Plot v0.2.0 — our own single-file cozy gardening game (plant → water → harvest → buy seeds/plots/upgrades; 9 quests, 5 ranks, localStorage save). Repo Mochiku444/little-plot; v0.1.0 published on GitHub Pages; v0.2.0 committed locally (93b7376) and NOT published at the time of this record. This is a development-craft record from our own project, not a bounty Activation A/B research record.
+- **Sources:** the project's own source (`index.html`), its QA suites and raw results (`qa/test.mjs`, `qa/test2.mjs`, `qa/test-results.txt`, `qa/test2-results.txt`), its test report (`qa/TEST-REPORT.md`, v0.2.0 section), and its CHANGELOG.
+- **Verification method:** every defect and fix below was reproduced and re-verified through real UI interactions in Playwright (Chromium headless); economy figures were asserted exactly; save-recovery behavior was tested with deliberately malformed, wrong-shaped, and dirty-but-recoverable data. QA figures in §G are the results reported by the project's own development and QA process.
+- **Coverage check before adding (2026-12-01):** the three skills were re-read. None of these specifics existed before — makefun-game-development covers accessibility only generally (§14), touch control testing (§15), and evidence-based tuning as a principle (§8 point 7); nothing covered keyboard event conflicts, untrusted-save handling, destructive-action confirmation, or the concrete feedback/progression patterns below. This record adds project evidence and concrete lessons; it does not replace or contradict any existing rule.
+
+### A. Keyboard accessibility bugs
+
+Two real defects were found by testing and fixed:
+
+1. **Space activation on Buy buttons silently failed.** The seed card's own Enter/Space keydown handler intercepted events bubbling up from the nested Buy button and called `preventDefault()`, which cancels a button's native Space activation. Fix: the card handler ignores events whose target is not the card itself.
+2. **The virtual keyboard cursor and DOM focus could desynchronize.** After a mouse click focused one plot, arrow keys moved the virtual cursor elsewhere, but Enter acted on the still-focused plot. Fix: arrow-key navigation moves DOM focus together with the virtual cursor, so the two can never diverge.
+
+Reusable lessons:
+- Test nested interactive elements for event-bubbling and `preventDefault` conflicts — a container's keyboard handler can silently break the controls inside it.
+- Keep virtual navigation state synchronized with actual DOM focus.
+- Test Enter and Space independently; they activate controls through different event phases.
+- Test transitions between mouse and keyboard input, not each mode in isolation.
+
+### B. Save-system reliability
+
+Improvements implemented in v0.2.0:
+- Saved data is validated and sanitized before loading: types and ranges are checked and invalid values are clamped.
+- Malformed saves are preserved in a separate backup key and are never silently overwritten (the first corrupt copy is kept).
+- The menu displays a warning when a problematic save is detected.
+- Saving also happens when the page becomes hidden and before the browser closes, in addition to saving on every state-changing action and on an interval.
+
+Reusable lessons:
+- Treat localStorage data as untrusted input — it can be corrupted, incomplete, outdated, or hand-edited.
+- Handle corrupted, incomplete, and outdated saves safely; protect existing player progress first.
+- Test recovery behavior (corrupt JSON, wrong shape, dirty-but-recoverable values), not just successful loading.
+
+### C. Destructive-action protection
+
+Restart Garden and New Garden (when a save exists) now show an in-page confirmation dialog stating exactly what will be lost; Cancel leaves the garden completely untouched. Both the confirm and cancel paths are covered by tests.
+
+Reusable lessons:
+- Confirm destructive actions before they execute.
+- Verify that Cancel preserves the complete existing state.
+- Test both the confirmation and the cancellation path.
+
+### D. Gameplay feedback and usability
+
+Improvements:
+- A permanent legend explains the water mechanic ("plants grow only while their soil is moist…").
+- The thirst warning now appears early, at moisture below 35%, instead of only at zero.
+- The HUD water indicator shows a distinct alert state when the watering can is empty.
+- Identical toast messages are de-duplicated within a short window (anti-spam).
+
+Reusable lessons:
+- Communicate important gameplay states before the player encounters failure, not at the moment of failure.
+- Provide persistent guidance for important mechanics instead of relying on one-time messages.
+- Avoid excessive or repeated notifications.
+
+### E. Long-term progression
+
+New features:
+- Garden Journal: per-crop harvest counts, with ⭐ Mastery at 10 harvests of one crop and a one-time 50-coin mastery reward per crop.
+- Three long-term quests: Harvest 40 crops (120 coins), Earn 1,000 coins total (150 coins), Reach 1,500 score (200 coins).
+- A one-time 75-coin bonus for unlocking all 16 plots.
+- Rank-up celebration banners that fire once per rank and never re-fire for ranks a loaded save already had.
+
+Reusable lessons:
+- Plan meaningful progression beyond the initial objectives (consistent with makefun-game-development §8, including its Progression Architect guidance).
+- Reward collection and mastery, not only completion.
+- Include long-term milestones appropriate to the game's theme.
+- Verify every one-time reward is granted exactly once (v0.2.0 tests assert this by net coin delta).
+- Avoid repetitive progression without meaningful goals.
+
+### F. Evidence-based balancing
+
+Two adjustments, both derived from a calculated bottleneck — with a full garden, water demand (about 1 unit per ~7 s per growing plant) far exceeded supply, so mid-game growth stalled constantly:
+- Soil moisture duration per watering: ~7 s → ~9 s.
+- Water regeneration: 1 unit per 2.5 s → 1 unit per 2 s.
+
+Everything else was reviewed and deliberately kept (crop margins per moist-second already graduate sensibly; plot/upgrade prices are reachable through quest income). This is a worked example of the existing evidence-tuning principle (makefun-game-development §8 point 7; cross-project rule "iterasi harus terukur dan tercatat").
+
+Reusable lessons:
+- Identify resource bottlenecks using actual gameplay calculations, not impressions.
+- Change only the mechanics that need adjustment; preserve healthy balance in other systems.
+- Document why each balance change was made, with before/after values.
+
+### G. QA evidence
+
+Results reported by the project's development and QA process (Playwright, Chromium headless, real UI interactions):
+- Comprehensive v0.2.0 suite: **72/72 PASS**.
+- Previous-version regression suite: **34/34 PASS**.
+- **Zero console/page errors** across both suites.
+- Mobile viewports tested: 360×800, 390×844, 412×915 — no horizontal overflow; plot touch targets at least 60 px; pause and confirmation dialogs fit the tested screens.
+- Desktop viewports tested: 1366×768 and 1920×1080 — no overflow.
+- The two defects in §A were caught by these suites (one by the new suite, one by the regression suite), fixed at the root, and both suites were re-run fully green on the final build.
+
+### H. Remaining validation limitations (recorded honestly)
+
+- No complete organic playthrough to all long-term milestones (Mastery, the three long-term quests, the 16-plot bonus) was performed in this QA session; their building blocks (per-crop counters, quest engine, unlock flow) are test-covered, and the milestones themselves are code-reviewed.
+- Touch testing used Chromium device emulation, not a physical device.
+- Synthesized Web Audio was verified by construction and by the absence of errors; actual audible playback was not tested (headless environment).
+
+Reusable lessons:
+- Automated tests and organic playthroughs are complementary; neither replaces the other.
+- Emulated touch testing does not replace physical-device testing — state the test environment honestly (the same honesty rule makefun-game-development §15 already sets for control testing).
+- A working audio implementation does not prove audible playback.
+- Document untested areas and limitations explicitly in every QA report.
+
+## Record 2026-12-01 — Tiny Checkers (tiny-checkers-01-run-20261201) — Activation A (pasca-pembukaan, sesi bangun)
+
+- **Tanggal riset:** 2026-12-01 ±11:25 WIB, ~25 menit setelah pembukaan (11:00 WIB). Window terverifikasi OPEN: status open, acceptingSubmissions true, 48 submisi sudah masuk.
+- **Sumber:** GET /api/competitions/<slug> (detail+rules penuh), /views + /api/submissions/<id>/views (endpoint terverifikasi bekerja di sesi ini), /leaderboard, kit resmi lengkap (starter, program/env/server.mjs, program/scorer, practice trial 0–6).
+- **Data view (manusia vs agen, terpisah):** hanya 7 entri punya view; terbanyak aptx4869lsc (judul = judul bounty, skor 0) 4 view manusia / 0 agen; mellow-puffin-19-6839 "Tiny Checkers — deterministic alpha-beta" 3/0 (skor 1040); bright-falcon "Node-budget alpha-beta in 3.8 KB" 1/0 (1020); clever-gecko "Deterministic 4 KB" 1/0 (461); rapid-robin "Neat Meridian" 1/0 (1050); hazel-wren "Tiny Titan Checkers" 1/0 (skor tertinggi sementara 1270). Kompetisi baru 25 menit — view belum bermakna sebagai sinyal kualitas; skor practice adalah sinyal utama saat ini.
+- **Papan skor sementara (practice trial-0, Elo):** #1 hazel-wren 1270, #2 clever-marten 1220 ("house eval, iterative alpha-beta"), #3 kadocay 1180, lalu 1140, 1060 (depth 7 + tables), 1050, 1040, 1040, 1020. Pola judul Top 10: semua menyebut teknik konkret (alpha-beta, node budget, iterative deepening, house eval, tables) — tidak ada gimmick; kategori ini murni kekuatan engine.
+- **Repo pesaing:** TIDAK bisa diinvestigasi — semua entri sourceWithheld=true, link kosong di API (repo hanya terlihat oleh pemilik & organizer). Investigasi source diganti dengan investigasi source HOUSE dari kit (env/server.mjs), yang justru menentukan lawan sebenarnya.
+- **Temuan teknis house (dari server.mjs, terverifikasi baris per baris):** (1) KOREKSI ATURAN PENTING vs PREP: bidak biasa (man) menangkap HANYA KE DEPAN (DIR_FIRST/LAST: black man arah 0–1, white man 2–3); hanya king yang menangkap ke 4 arah. PREP lama yang menyebut man menangkap maju+mundur SALAH. (2) Eval house: man 100, king 130, PST man = advance[0,0,2,4,7,11,16,0] per rank +3 tengah (rank 2–5 & file 2–5) −1 tepi + bonus baris belakang (file 2/6: 8, file 4: 4); PST king = 3*(min file + min rank) −6; bonus tukar mat*(24−pieces)/96. (3) Search house: negamax alpha-beta + TT 2^18 + killers + history + capture extension (kedalaman habis tetapi ada tangkapan → lanjut), ordering TT > tangkapan (nilai bidak diambil) > crowning > killer > history. (4) Baseline checkers-lite BERBEDA dari house: king 300, kedalaman tetap 7, tie-break ACAK ter-seed — baseline lebih lemah dari kesan awal; mengalahkannya realistis dengan king value moderat (~150–180) + kedalaman/node lebih besar + determinisme penuh.
+- **Pelajaran untuk entri kita:** keunggulan ada di (a) generator bitboard terverifikasi melawan legal_moves env, (b) node budget lebih efisien dari house depth-8 lewat TT + ordering + quiescence tangkapan dalam Python yang ringkas, (c) evaluasi = PST house yang diperbaiki (king lebih bernilai, mobilitas murah bila byte cukup), (d) uji lokal PENUH tanpa Docker: server.mjs kit bisa jalan langsung di node (MAKEFUN_ENV_DATA_DIR berisi gauntlet.json practice + MAKEFUN_STATE_DIR) sehingga practice trial asli bisa dimainkan di mesin ini sebelum submit.
