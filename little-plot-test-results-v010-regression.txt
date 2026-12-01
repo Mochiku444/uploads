@@ -1,0 +1,37 @@
+LITTLE PLOT — AUTOMATED QA RESULTS
+PASS  page loads, title is Little Plot — Little Plot — a cozy gardening game
+PASS  menu visible
+PASS  Continue hidden on fresh profile
+PASS  quality Low applies
+PASS  quality High applies
+PASS  game screen visible after New Garden
+PASS  starting coins = 30 — coins=30
+PASS  starting water 10/10
+PASS  buy lettuce seed: coins 30 -> 26 — coins=26
+PASS  buy lettuce seed: owned x4 — ×4
+PASS  plant lettuce on plot 0 (sprout shown) — "🌱"
+PASS  seed count drops to x3 after planting — ×3
+PASS  watering makes soil wet
+PASS  moisture bar full after watering — moisture=99.4433%
+PASS  lettuce reaches maturity with watering
+PASS  READY tag visible on mature plant
+PASS  harvest pays +9 coins — 26 -> 35
+PASS  harvest adds +9 score — score=9
+PASS  plot empty after harvest
+PASS  ArrowRight moves plot cursor to plot 1
+PASS  keyboard: '2' + Enter plants tulip on plot 1 — "🌱"
+PASS  P opens pause overlay
+PASS  Resume closes pause overlay
+PASS  mute toggle shows muted icon
+PASS  plot 9 starts locked with price shown — 🔒Buy plot🪙25
+PASS  restart asks for confirmation
+PASS  Restart Garden resets coins to 30 — coins=30
+PASS  Restart Garden clears plots
+PASS  desktop 1920x1080: no horizontal overflow — overflow=0px
+PASS  mobile: game starts via tap
+PASS  mobile: tap plants lettuce — "🌱"
+PASS  mobile 360x800: no horizontal overflow — overflow=0px
+PASS  mobile: grid fits inside viewport — {"left":20,"right":340,"w":360}
+PASS  zero console/page errors across both viewports
+
+Console/page errors captured: 0
