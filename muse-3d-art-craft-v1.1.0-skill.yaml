@@ -1,0 +1,31 @@
+name: muse-3d-art-craft
+version: 1.1.0
+display_name: Muse 3D Art & World Craft
+description: >
+  Enforces commercial-grade 3D visual quality, sculpted silhouettes, procedural
+  PBR materials, custom shaders, environmental storytelling, articulated characters,
+  gameplay-camera lighting, visual polish and VFX, audio and sound design quality,
+  audio-visual polish, an evidence-based quality benchmark, mobile-first 3D
+  performance, and honest multi-angle visual verification in Three.js / WebGL
+  game projects.
+priority: 30
+triggers:
+  - 3d game art
+  - 3d environment
+  - procedural pbr
+  - 3d character rig
+  - water shader
+  - wind shader
+  - three.js world
+  - 3d visual polish
+  - 3d asset qa
+exclusions:
+  - bounty rules or competition submission packaging (owned by makefun-competitive-agent)
+  - hud layout geometry, audio synthesis engines, or non-3d game loops (owned by makefun-game-development)
+  - modifying or overwriting existing skill files without explicit user approval
+requires_verification_gates:
+  - primitive_as_final_asset_check
+  - pbr_and_shader_integration_check
+  - mobile_android_chrome_readiness_check
+  - live_render_and_screenshot_qa
+  - honest_verification_status_report
