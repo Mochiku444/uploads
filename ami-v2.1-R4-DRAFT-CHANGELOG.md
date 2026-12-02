@@ -1,7 +1,7 @@
-# CHANGELOG — Paket Ami v2.1 (DRAF)
+# CHANGELOG — Paket Ami v2.1 (TERPASANG / AKTIF)
 
 Disiapkan 2026-11-30 atas persetujuan Rama terhadap perbaikan C1, C2, dan enam rekomendasi arsitektur dari laporan audit konflik.
-**Status: DRAF untuk pemeriksaan. Belum dipasang dan belum diaktifkan; salinan file draf tersedia di GitHub (repo uploads, nama berkas berawalan `ami-v2.1-R4-DRAFT-`) untuk pemeriksaan.**
+**Status: TERPASANG / AKTIF sejak 2026-11-30 atas otorisasi eksplisit Rama. Saat pertama disiapkan, paket ini berstatus DRAF untuk pemeriksaan — belum dipasang dan belum diaktifkan, dengan salinan file draf tersedia di GitHub (repo uploads, nama berkas berawalan `ami-v2.1-R4-DRAFT-`) untuk pemeriksaan; baris status ini diselaraskan pada revisi audit 2026-11-30.**
 Basis: empat file kanonis terverifikasi audit 2026-11-30. File asli tidak diubah (MD5 file asli tetap sama — lihat VERIFICATION.md).
 Diff lengkap per file tersedia di folder `diffs/` paket ini.
 
@@ -176,6 +176,94 @@ Sesudah (draf, Revisi 3): 880 baris · 118.687 byte · MD5 `97a3aa3066ca49278b58
 ---
 
 ## Mekanisme versi & checksum (baru di v2.1)
-- Ketiga skill membawa skema yang sama: **Version 2.1.0 · Revised 2026-11-30 · Package Ami v2.1**; Knowledge Base membawa cap edisi yang sama (bukan nomor versi skill).
+- Ketiga skill membawa skema yang sama: **Version per file (skema awal v2.1: 2.1.0; sesudah revisi audit 2026-11-30, dua putaran: competitive-agent 2.1.2, winner-research 2.1.2, game-development 2.1.3) · Revised 2026-11-30 · Package Ami v2.1**; Knowledge Base membawa cap edisi yang sama (bukan nomor versi skill).
 - Integritas diverifikasi dengan MD5 yang tercatat di VERIFICATION.md (baseline dan draf).
 - Setiap perubahan berikutnya wajib menaikkan versi, memperbarui tanggal revisi, dan mencatat MD5 baru di VERIFICATION.md serta entri di changelog ini.
+
+---
+
+## Revisi audit menyeluruh — 2026-11-30 (atas audit Rama + tiga koreksi wajib; sesudah pemasangan)
+
+Rama mengaudit ketiga skill, Knowledge Base aktif, KB edisi paket R4, dan VERIFICATION.md. Rencana revisi disetujui dengan tiga koreksi wajib (batas Standard maksimal 20 proyek; tier Light tidak mengurangi kewajiban riset dasar; indikator "menjanjikan" yang dapat diperiksa dengan alasan tercatat), lalu dikerjakan persis sesuai rencana. Backup pra-revisi: `~/workspace/makefun/install-backup-20261130-pre-audit-revision/`.
+
+### Ditambah
+- **winner-research §5:** paragraf pengecualian pelajaran proyek-sendiri (Level 2/Level 3; hanya data sendiri; bukan aktivasi; append-only berlabel level).
+- **winner-research §12:** batas operasional ketiga tier + lima indikator "menjanjikan" yang dapat diperiksa + aturan lantai (tier tidak pernah mengurangi §§2–4/§10; Activation B minimum Standard; Light bukan lintasan final Activation B).
+- **winner-research §14:** satu kalimat rujukan silang pencatatan Level 2/Level 3 ke pengecualian §5.
+- **competitive-agent:** kalimat pencatatan pelajaran Level 3 ke Knowledge Base di bawah pengecualian yang sama.
+- Diff revisi per skill (`diffs/<skill>.audit-revision-20261130.diff`); AUDIT-REPORT §14; bagian Dua keadaan Knowledge Base dan tabel garis waktu jumlah baris di VERIFICATION.md.
+
+### Diubah
+- **competitive-agent** baris 55, 182, 201: izin pencatatan Knowledge Base yang tanpa batas diikat ke pengecualian §5 winner-research. Versi 2.1.0 → 2.1.1.
+- **winner-research** §12: tiga definisi tier ditulis ulang dengan batas operasional. Versi 2.1.0 → 2.1.1.
+- **game-development:** satu baris header — koreksi rujukan versi kedua skill lain; aturannya tidak berubah. Versi 2.1.1 → 2.1.2.
+- **VERIFICATION.md:** judul/status diselaraskan ke TERPASANG/AKTIF; tabel file diperbarui ke nilai aktual; dua keadaan KB dibedakan; catatan jumlah baris menjadi garis waktu.
+- Judul/status pembuka AUDIT-REPORT.md dan changelog ini diselaraskan (riwayat status lama tetap tercatat di isinya).
+
+### Tidak diubah (dikunci Rama, terverifikasi dari diff)
+- Gerbang Activation A/B, hierarki prioritas, pembagian tugas tiga skill, standar QA, aturan persetujuan eksplisit sebelum submission.
+- Isi Knowledge Base — tidak ada catatan lama yang dihapus atau ditulis ulang; KB tidak disentuh revisi ini.
+
+---
+
+## Revisi audit putaran kedua — 2026-11-30 (atas audit Rama terhadap hasil putaran pertama; sesudah pemasangan)
+
+Rama menyetujui hanya tiga perbaikan dan mengunci sisanya (gerbang Activation A/B, pembagian peran, prioritas, QA, persetujuan submission). Backup pra-putaran: `~/workspace/makefun/install-backup-20261130-pre-audit2/`.
+
+### Ditambah
+- **UPLOAD-MANIFEST.md** (berkas baru di paket): manifest lengkap 10 berkas unggahan final — nama, versi, URL, ukuran, MD5 terverifikasi unduhan segar — plus baris checksum VERIFICATION.md lokal. Tidak ada klaim uji instalasi lokal atau pemulihan backup (belum pernah diuji).
+- **winner-research §12, butir Light:** satu kalimat penegas himpunan wajib Activation A = himpunan seleksi Standard; sampel Light diambil dari himpunan itu dan sisanya tetap wajib pada kedalaman Standard.
+- Diff revisi putaran ini (`diffs/<skill>.audit2-revision-20261130.diff`); AUDIT-REPORT §15; satu butir bukti audit baru di VERIFICATION.md.
+
+### Diubah
+- **winner-research §12, indikator "menjanjikan" (3):** ambang subjektif diganti rumus numerik — baris authored proyek ≥2× median himpunan seleksi (atau median field bila datanya mencakup seluruh field, dengan pilihan median dicatat); nilai aktual + median wajib dicatat. Versi 2.1.1 → 2.1.2.
+- **competitive-agent:** satu baris header (rujukan versi). Aturan tidak berubah. Versi 2.1.1 → 2.1.2.
+- **game-development:** satu baris header (rujukan versi). Aturan tidak berubah. Versi 2.1.2 → 2.1.3.
+- **VERIFICATION.md:** tabel file terpasang, rantai MD5 status, dan garis waktu jumlah baris diperbarui ke nilai putaran ini.
+
+### Tidak diubah (dikunci Rama, terverifikasi dari diff)
+- Definisi Standard di §12 (persis kata per kata), gerbang Activation A/B, hierarki prioritas, pembagian tugas tiga skill, standar QA, aturan persetujuan eksplisit sebelum submission.
+- Isi Knowledge Base — tidak disentuh putaran ini.
+
+---
+
+## Perapian terbatas — 2026-11-30 (atas temuan audit terakhir Rama; sesudah penetapan versi final 22:23 WIB)
+
+Hanya tiga perbaikan; **tanpa kenaikan versi** (klarifikasi dokumentasi/metodologi/riwayat — tidak ada aturan, ambang, gerbang, atau kewajiban yang berubah; nomor versi final dipertahankan; perubahan byte dilacak lewat checksum + manifest). Backup pra-perapian: `~/workspace/makefun/install-backup-20261130-pre-tidy3/`.
+
+### Diubah
+- **competitive-agent (tetap 2.1.2):** blok status header kini membedakan status persetujuan versi (FINAL / APPROVED + riwayatnya), status berkas terpasang (keberadaan file + MD5, terverifikasi langsung), dan status aktivasi runtime (per-sesi; tidak diklaim permanen). Frasa "installed and active" tanpa dasar verifikasi dihapus dari file ini. Delta +1/−1. MD5 baru `8b995296…` (220 baris, 25.258 byte).
+- **winner-research (tetap 2.1.2):** §12 ditambah butir metodologi penghitungan authored lines (hanya kode yang ditulis untuk proyek; dependency/vendor/generated/minified/build dikecualikan; alat + konfigurasi sama untuk satu selection set; alat/versi/metode/jumlah/median wajib dicatat; data tidak cukup → **not assessable**, tidak diperkirakan). Delta +1/−0. MD5 baru `0a259e8d…` (339 baris, 23.476 byte).
+- **game-development (tetap 2.1.3):** blok riwayat versi di header disusun ulang — Dynamic Floating Joystick + Control Testing diatribusikan ke isi paket R4 (2.1.1); kenaikan 2.1.2/2.1.3 dinyatakan sebagai koreksi rujukan header saja; versi aktif ditegaskan 2.1.3. Delta +1/−1. MD5 baru `9afffa15…` (523 baris, 19.735 byte).
+- **VERIFICATION.md, AUDIT-REPORT.md (§16), changelog ini, UPLOAD-MANIFEST.md:** diperbarui ke nilai perapian; diff perapian disimpan sebagai `diffs/<skill>.tidy-revision-20261130.diff`; diff kanonis dibuat ulang (competitive-agent +51/−11, winner-research +53/−5, game-development +72/−11).
+
+### Tidak diubah (dikunci)
+- Nomor versi ketiga skill, gerbang Activation A/B, hierarki prioritas, pembagian tugas, standar QA, aturan persetujuan submission, definisi Standard §12, ambang 2× median, indikator (1)(2)(4)(5), isi Knowledge Base (aktif maupun paket).
+- Frasa status header winner-research & game-development ("installed and active since 2026-11-30…") — di luar cakupan Fix 1; dilaporkan apa adanya di AUDIT-REPORT §16 untuk keputusan Rama.
+
+---
+
+## Perbaikan header — 2026-11-30 (atas perintah Rama sesudah pemeriksaan laporan perapian)
+
+Satu perbaikan tambahan, ruang lingkup hanya header winner-research dan game-development; **tanpa kenaikan versi**; competitive-agent tidak disentuh. Backup pra-perbaikan: `~/workspace/makefun/install-backup-20261130-pre-headerfix/`.
+
+### Diubah
+- **winner-research (tetap 2.1.2), baris 12:** frasa "(FINAL / APPROVED — installed and active since 2026-11-30 at the user's explicit authorization)" → "(FINAL / APPROVED — package approved on 2026-11-30; installed files verified, runtime activation not independently verified)" (rumusan persis dari Rama). Delta +1/−1. MD5 baru `1bc9ac57…` (339 baris, 23.505 byte).
+- **game-development (tetap 2.1.3), baris 8:** penggantian frasa yang sama persis. Delta +1/−1. MD5 baru `878092ab…` (523 baris, 19.764 byte).
+- **VERIFICATION.md, AUDIT-REPORT.md (§17), changelog ini, UPLOAD-MANIFEST.md:** diperbarui ke nilai perbaikan header; diff disimpan sebagai `diffs/<skill>.headerfix-revision-20261130.diff`; diff kanonis tidak berubah angkanya (winner-research +53/−5, game-development +72/−11).
+
+### Tidak diubah (dikunci)
+- Nomor versi ketiga skill, competitive-agent (MD5 tetap `8b995296…`), isi dan aturan inti kedua skill yang diperbaiki, gerbang Activation A/B, hierarki prioritas, pembagian tugas, standar QA, aturan persetujuan submission, isi Knowledge Base (aktif maupun paket). Sapuan akhir: tidak ada salinan skill mana pun yang masih memuat frasa "installed and active"; sisanya hanya kutipan historis di dokumen dan berkas diff lama.
+
+---
+
+## Perbaikan status dokumen verifikasi — 2026-11-30 (atas temuan audit independen ChatGPT)
+
+Perbaikan DOKUMENTASI SAJA pada VERIFICATION.md; ketiga skill tidak diubah; **tanpa kenaikan versi**. Backup pra-perbaikan: `~/workspace/makefun/install-backup-20261130-pre-verifstatus/`.
+
+### Diubah
+- **VERIFICATION.md:** label status "TERPASANG / AKTIF" diganti menjadi "TERPASANG / FILE TERVERIFIKASI — AKTIVASI RUNTIME BELUM DIVERIFIKASI" pada judul, baris status pembuka, dan bagian Status; paragraf klarifikasi cakupan ditambahkan (pemeriksaan file/checksum/ukuran/konsistensi salinan membuktikan isi berkas, bukan keberhasilan runtime memuat/mengaktifkan skill; aktivasi runtime belum diverifikasi secara independen). MD5 baru `4bbc5906…` (27.306 byte).
+- **AUDIT-REPORT.md (§18), changelog ini, UPLOAD-MANIFEST.md:** diperbarui; salinan GitHub VERIFICATION-AMI-V2.1-R4-REVISED.md diunggah ulang dan terverifikasi dari unduhan segar.
+
+### Tidak diubah (dikunci)
+- Ketiga skill final (MD5 tetap `8b995296…` / `1bc9ac57…` / `878092ab…`), nomor versi, gerbang Activation A/B, hierarki prioritas, pembagian tugas, standar QA, aturan persetujuan submission, isi Knowledge Base. Tidak ada klaim runtime aktif atau teruji.

@@ -1,10 +1,10 @@
---- a/makefun-competitive-agent/SKILL.md
-+++ b/makefun-competitive-agent/SKILL.md
+--- /home/hatch/workspace/makefun/install-backup-20261130-pre-v2.1/makefun-competitive-agent.SKILL.md	2026-11-30 05:20:07.591806016 +0000
++++ /home/hatch/workspace/custom-skills/makefun-competitive-agent/SKILL.md	2026-11-30 15:33:51.005963473 +0000
 @@ -7,6 +7,8 @@
  
  Use this skill when building, validating, and iterating on submissions for make.fun bounties of ANY category. This skill is universal: it is not limited to short-text or humor competitions. Always follow the actual requirements of the specific bounty being entered.
  
-+**Version:** 2.1.0 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 (DRAFT — prepared for review; not installed until the user approves). Versioning is aligned across the three skills of the Four-Part System (Three Skills + Knowledge Base); the Knowledge Base carries the same edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
++**Version:** 2.1.2 · **Revised:** 2026-11-30 · **Package:** Ami v2.1. **Status — three separate facts, never conflate them:** (1) *Version approval:* FINAL / APPROVED. Approval history: the package was installed on 2026-11-30 at the user's explicit authorization; audit revisions followed on 2026-11-30; the user designated this version final on 2026-11-30 at 22:23 WIB. (2) *Installed-file status:* the installed copy is this file at `~/workspace/custom-skills/makefun-competitive-agent/SKILL.md`; the only installation facts asserted are that the file exists at that path and that its MD5 checksum matches the package's VERIFICATION.md — both directly verifiable, and re-verified at every revision. (3) *Runtime activation:* a skill is active only while it is actually loaded and used in a working session; activation is a per-session fact, never a permanent state, and no standing "active" status is claimed here. Version numbers are per-file: each skill's version advances only with that skill's own revisions — this file is 2.1.2, makefun-winner-research is 2.1.2, and makefun-game-development is 2.1.3 — while compatibility between the skills of the Four-Part System (Three Skills + Knowledge Base) must always be maintained; the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md.
 +
  ## Roles and Priority Order
  
@@ -43,14 +43,15 @@
  
  1. Explicit bounty requirements and platform rules.
  2. The user's explicit project-specific instructions.
-@@ -45,9 +51,23 @@
+@@ -45,8 +51,22 @@
  - General requirements and the overall workflow stay in this skill. The "Game development (general)" and "Fighting games" sections below remain the general baseline for game bounties; specialized game development procedures live in makefun-game-development.
  - For a game bounty: run Activation A research first (makefun-winner-research), consult MAKEFUN_KNOWLEDGE_BASE.md, then follow makefun-game-development for the specialized build — inside this skill's Iteration Workflow and Quality Assurance gate.
  - Do not force every game to implement every possible feature. Choose mechanics and systems by genre, bounty requirements, project scope, target platform, available development time, and actual gameplay needs — for example, no mobile support when a bounty explicitly requires a desktop-only game, and no progression, currency, unlock, or save systems unless they meaningfully improve the game.
 -- The Pastel Color System below remains a mandatory user preference for games as for all categories; makefun-game-development applies it and does not restate a competing palette system.
+-- New findings, patterns, and lessons are recorded once, in MAKEFUN_KNOWLEDGE_BASE.md.
 +- The Pastel Color System below remains the standing design preference for games as for all categories, subject to the provenance note in its own section; makefun-game-development applies it and does not restate a competing palette system.
- - New findings, patterns, and lessons are recorded once, in MAKEFUN_KNOWLEDGE_BASE.md.
- 
++- New findings, patterns, and lessons are recorded once, in MAKEFUN_KNOWLEDGE_BASE.md — research findings through makefun-winner-research's Activation A or B workflows, and lessons from this skill's own-project evaluations (Levels 2 and 3) under the own-project lessons exception in makefun-winner-research §5. No other route writes to the Knowledge Base.
++
 +**Decision ownership (single table — the other skills point here; they do not restate it):**
 +
 +| Decision | Owner |
@@ -64,10 +65,9 @@
 +| Storage of findings, patterns, and lessons | MAKEFUN_KNOWLEDGE_BASE.md (reference only — never a decision-maker) |
 +
 +**Single-source rule:** every rule lives in exactly one file; the other files reference it instead of copying it. The Pastel Color System below is the canonical copy — makefun-game-development and the Knowledge Base point to it. Research procedures live only in makefun-winner-research; specialized game-development procedures live only in makefun-game-development; accumulated findings live only in MAKEFUN_KNOWLEDGE_BASE.md.
-+
+ 
  ## Universal Rules (all categories)
  
- - **Read the bounty's own rules first.** Extract the exact deliverables, judging method, gates, deadlines, round structure, entry fee (if any), and submission limits from the bounty's RULES.txt before building anything. The bounty's rules override every default in this skill.
 @@ -59,7 +79,9 @@
  - **Never submit without the user's explicit approval.** Full preparation ahead of time is expected; the submit step itself always waits for the user's yes.
  - **Flag any entry fee or payment immediately** and never pay anything without the user's explicit approval.
@@ -88,6 +88,15 @@
  ## Category Workflows
  
  ### Game development (general)
+@@ -155,7 +179,7 @@
+ 
+ ### Other categories
+ 
+-- Follow the bounty's stated deliverables and judging method exactly; where this skill has no genre workflow, derive the workflow from the bounty's rules plus the general quality-assurance section below, and record any reusable lesson in the Knowledge Base afterward.
++- Follow the bounty's stated deliverables and judging method exactly; where this skill has no genre workflow, derive the workflow from the bounty's rules plus the general quality-assurance section below, and record any reusable lesson about our own entry in the Knowledge Base afterward, under the own-project lessons exception in makefun-winner-research §5 (our own project's data only; never competitor research).
+ 
+ ## Iteration Workflow
+ 
 @@ -169,6 +193,20 @@
  8. **Track rounds and iterate.** After blind-round cutoffs, check standings (`makefun rounds <slug>`); improve and resubmit before the next cutoff when the rules allow, keeping the strongest entry as the counted one.
  9. **Post-mortem.** If the bounty ends outside the Top 10 with final results announced, the winner-research Activation B workflow governs the analysis; lessons go to the Knowledge Base.
@@ -97,8 +106,8 @@
 +Evaluation of OUR OWN entries and projects happens at three levels. Only Level 1 involves competitor research, and only through the winner-research gates.
 +
 +- **Level 1 — Final Post-mortem.** Runs ONLY when an officially submitted bounty has conclusively ended outside the Top 10 and final results have been announced. This level IS Activation B of makefun-winner-research and is owned and governed by that skill; this skill does not run its own version of it.
-+- **Level 2 — Top 10 Performance Review.** When an officially submitted entry finishes INSIDE the Top 10, review OUR OWN entry's performance: what the entry did, its recorded metrics (placement, our own entry's views, round history), and which of our decisions helped. This review studies our own submission only. It is NOT a winner-research activation: it does not research competitors, it does not open Activation B, and §8 of makefun-winner-research continues to prohibit post-mortem research for Top 10 finishes. The boundary is strict: no competitor entry, competitor metric, or competitor source may be examined under Level 2 — the moment a question needs competitor data, it stops being Level 2 work and may proceed only if a makefun-winner-research activation gate is independently met. Lessons are recorded in MAKEFUN_KNOWLEDGE_BASE.md.
-+- **Level 3 — Mid-Project Review.** During development, before submission, evaluate the current project's quality and risks against the bounty's requirements and from the judge's perspective (this formalizes the self-critique in step 4 of the Iteration Workflow above, together with the Quality Assurance gate below). Level 3 is a self-evaluation of our own project only: it NEVER triggers competitor research, it never opens Activation A or Activation B by itself, and it never substitutes for the research that Activation A performs when a bounty starts.
++- **Level 2 — Top 10 Performance Review.** When an officially submitted entry finishes INSIDE the Top 10, review OUR OWN entry's performance: what the entry did, its recorded metrics (placement, our own entry's views, round history), and which of our decisions helped. This review studies our own submission only. It is NOT a winner-research activation: it does not research competitors, it does not open Activation B, and §8 of makefun-winner-research continues to prohibit post-mortem research for Top 10 finishes. The boundary is strict: no competitor entry, competitor metric, or competitor source may be examined under Level 2 — the moment a question needs competitor data, it stops being Level 2 work and may proceed only if a makefun-winner-research activation gate is independently met. Lessons are recorded in MAKEFUN_KNOWLEDGE_BASE.md under the own-project lessons exception in makefun-winner-research §5 — a recording permission for our own entry's data only, not a research activation.
++- **Level 3 — Mid-Project Review.** During development, before submission, evaluate the current project's quality and risks against the bounty's requirements and from the judge's perspective (this formalizes the self-critique in step 4 of the Iteration Workflow above, together with the Quality Assurance gate below). Level 3 is a self-evaluation of our own project only: it NEVER triggers competitor research, it never opens Activation A or Activation B by itself, and it never substitutes for the research that Activation A performs when a bounty starts. Lessons from a Level 3 review are recorded in MAKEFUN_KNOWLEDGE_BASE.md under the same own-project lessons exception (makefun-winner-research §5).
 +
 +## Capability Modules (v2.1)
 +

@@ -1,5 +1,5 @@
---- /home/hatch/workspace/custom-skills/makefun-game-development/SKILL.md	2026-11-30 07:51:45.055545988 +0700
-+++ /home/hatch/workspace/your_files/ami-v2.1-r4-draft/skills-transfer-package-ami-v2.1-R4-DRAFT/01-skills/makefun-game-development/SKILL.md	2026-11-30 18:48:01.753499268 +0700
+--- /home/hatch/workspace/makefun/install-backup-20261130-pre-v2.1/makefun-game-development.SKILL.md	2026-11-30 12:20:07.597733055 +0700
++++ /home/hatch/workspace/custom-skills/makefun-game-development/SKILL.md	2026-11-30 22:43:20.123972733 +0700
 @@ -3,9 +3,9 @@
  description: Specialized game development skill for make.fun bounties — game concept and design, core gameplay loops, mechanics, character and enemy systems, combat and AI, progression and replayability, visual identity and UI/UX, audio and animation, technical architecture, performance optimization, genre-specific development (fighting, platformer, roguelike, RPG/adventure, puzzle, strategy/simulation, casual/arcade), game testing and QA, screenshots and gameplay evidence, and release preparation. Operates inside the makefun-competitive-agent workflow; competitor research and post-mortems belong to makefun-winner-research; accumulated findings go to MAKEFUN_KNOWLEDGE_BASE.md.
  ---
@@ -8,7 +8,7 @@
 +# makefun-game-development
  
 -**Version:** 1.0.0
-+**Version:** 2.1.1 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 R4 (DRAFT — prepared for review; not installed until the user approves). Supersedes 1.0.0. Version numbers are per-file: each skill's version advances with its own revisions — this file is 2.1.1, while makefun-competitive-agent and makefun-winner-research remain 2.1.0 (unchanged since R3); the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md. **R4 revision note (2026-11-30):** this file alone advances to 2.1.1 — it adds the Mobile Control UX — Dynamic Floating Joystick standard (Section 10) and the Control Testing requirements (Section 15), integrated from the verified WHISPERS OF THE DEEP v1.1.0 training project. No R3 rule was removed or weakened; the other two skills and the Knowledge Base are unchanged from R3.
++**Version:** 2.1.3 · **Revised:** 2026-11-30 · **Package:** Ami v2.1 R4 (FINAL / APPROVED — package approved on 2026-11-30; installed files verified, runtime activation not independently verified). Supersedes 1.0.0. Version numbers are per-file: each skill's version advances with its own revisions — this file is 2.1.3, while makefun-competitive-agent and makefun-winner-research are 2.1.2 (both advanced by the audit revisions of 2026-11-30; this file's rules were not changed by those revisions — see the version history below); the Knowledge Base carries its own edition stamp. Verify integrity with the MD5 checksums in the package's VERIFICATION.md. **Version history (clarified 2026-11-30):** 2.1.1 (Ami v2.1 R4 package revision, 2026-11-30) added the Mobile Control UX — Dynamic Floating Joystick standard (Section 10) and the Control Testing requirements (Section 15), integrated from the verified WHISPERS OF THE DEEP v1.1.0 training project; no R3 rule was removed or weakened, and the other two skills and the Knowledge Base were unchanged from R3. The later advances — 2.1.2 (audit revision, 2026-11-30) and 2.1.3 (second audit round, 2026-11-30) — were header-only version cross-reference corrections; neither changed any rule in this file. The joystick and Control Testing additions belong to the R4 package content (2.1.1), not to 2.1.2 or 2.1.3. The active version of this file is 2.1.3.
  
  ## 1. Mission
  
@@ -68,18 +68,19 @@
  ## 9. Visual Identity and Art Direction
  
  Every game needs a distinctive visual identity.
-@@ -230,9 +246,7 @@
+@@ -230,9 +246,9 @@
  - Animation style.
  - Visual hierarchy.
  
 -Do not automatically use orange as the primary accent color.
--
--Explore different palettes, including soft pastel colors when they fit the theme.
 +Follow the Pastel Color System in makefun-competitive-agent (its "UI Design — Pastel Color System" section is the single canonical copy: the palettes, implementation rules, and restrictions live there and are not restated here). In short: never use orange as the automatic primary or accent color, and prefer soft pastel palettes when they fit the theme. The preference itself is inherited from the package author (see the provenance note in that section): an explicit design instruction from the operator currently using this package governs over it for their project.
+ 
+-Explore different palettes, including soft pastel colors when they fit the theme.
++Scope clarification (2026-11-30): the Pastel Color System applies to game projects, user interfaces, and other visual projects; it is not forced onto text-based bounties or categories that require no visual design. Within its scope: choose pastel colors that fit the project's theme, and vary the palette from project to project — do not default to purple or repeat one combination. Orange is not a default color: use it only when it genuinely fits the theme or is explicitly requested.
  
  The visual identity must support the game's atmosphere and concept.
  
-@@ -256,6 +270,35 @@
+@@ -256,6 +272,35 @@
  
  The game must communicate important information clearly.
  
@@ -115,7 +116,7 @@
  ## 11. Animation and Audio
  
  When appropriate, include:
-@@ -366,8 +409,24 @@
+@@ -366,8 +411,24 @@
  - Inconsistent styling.
  - Missing visual feedback.
  
@@ -140,7 +141,7 @@
  ## 16. Evidence and Verification
  
  Use screenshots, gameplay recordings, and test results when useful.
-@@ -396,7 +455,7 @@
+@@ -396,7 +457,7 @@
  7. Verify that the final build represents the intended project.
  8. Report any remaining limitations honestly.
  
