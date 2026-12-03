@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEYOND THE VOID — A Journey Through the Universe</title>
+<style>
+:root{
+  --cy:#39d5f2; --cy2:#6ee7ff; --bl:#3b82f6; --vi:#a78bfa; --vi2:#8b5cf6;
+  --am:#fbbf24; --rd:#fb4d6d; --gn:#34d399;
+  --ink:#e8f6ff; --dim:#8fb8cc; --dim2:#5b7d94;
+  --glass:rgba(10,22,38,.78); --glass2:rgba(14,30,52,.62);
+  --line:rgba(57,213,242,.35); --line2:rgba(167,139,250,.30);
+  --tint1:rgba(59,130,246,.10); --tint2:rgba(139,92,246,.10);
+  --accent:var(--cy);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --mono:"Consolas","SF Mono","Roboto Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#020409;color:var(--ink);font-family:var(--font);
+  -webkit-user-select:none;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+button{font-family:var(--font);cursor:pointer}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(57,213,242,.35);border-radius:4px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+
+/* ---------- region light tint + glass reflection ---------- */
+#tint{position:fixed;inset:0;pointer-events:none;z-index:3;transition:background 1.2s;
+  background:radial-gradient(ellipse at 50% 42%,var(--tint1),transparent 60%),radial-gradient(ellipse at 78% 90%,var(--tint2),transparent 55%)}
+#glass{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.5;
+  background:linear-gradient(115deg,transparent 30%,rgba(190,240,255,.045) 42%,rgba(190,240,255,.10) 47%,rgba(190,240,255,.03) 52%,transparent 62%),
+             linear-gradient(250deg,transparent 55%,rgba(167,139,250,.05) 75%,transparent 92%)}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,5,.55) 100%)}
+#dmgflash{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(251,77,109,.5) 100%)}
+#bhdistort{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;
+  background:repeating-radial-gradient(circle at 50% 50%,transparent 0 120px,rgba(167,139,250,.05) 130px,transparent 150px)}
+
+/* ---------- COCKPIT ---------- */
+#cockpit{position:fixed;inset:0;pointer-events:none;z-index:10;transition:opacity .5s}
+#cockpit.hidden{opacity:0}
+.frame{position:absolute;background:linear-gradient(160deg,#101c2e,#0a1220 60%,#060b16);border:1px solid rgba(120,200,240,.14)}
+#frTop{top:0;left:0;right:0;height:7.5vh;clip-path:polygon(0 0,100% 0,100% 30%,82% 100%,18% 100%,0 30%);
+  background:linear-gradient(180deg,#131f33,#0a1322 80%);border-bottom:1px solid rgba(57,213,242,.18)}
+#frTop .beam{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;
+  letter-spacing:.5em;color:var(--cy);opacity:.85;text-shadow:0 0 8px var(--cy)}
+#frLeft{left:0;top:0;bottom:0;width:6.2vw;clip-path:polygon(0 0,100% 6%,62% 40%,62% 66%,100% 100%,0 100%);
+  background:linear-gradient(90deg,#0d1728,#0a1220)}
+#frRight{right:0;top:0;bottom:0;width:6.2vw;clip-path:polygon(100% 0,0 6%,38% 40%,38% 66%,0 100%,100% 100%);
+  background:linear-gradient(270deg,#0d1728,#0a1220)}
+.pillarLight{position:absolute;top:38%;width:4px;height:26%;border-radius:2px;background:var(--accent);
+  box-shadow:0 0 14px var(--accent);opacity:.8;transition:background .8s,box-shadow .8s}
+#plL{left:3.55vw}#plR{right:3.55vw}
+.seat{position:absolute;bottom:0;width:15vw;height:19vh;pointer-events:none;opacity:.96}
+#seatL{left:1.2vw;background:radial-gradient(ellipse at 50% 0%,#1b2c47 0 38%,transparent 39%),linear-gradient(180deg,#16233a,#0a1220 70%);
+  clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:20px 20px 0 0}
+#seatR{right:1.2vw;background:radial-gradient(ellipse at 50% 0%,#1b2c47 0 38%,transparent 39%),linear-gradient(180deg,#16233a,#0a1220 70%);
+  clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.seat::after{content:"";position:absolute;left:50%;top:34%;transform:translateX(-50%);width:56%;height:8px;border-radius:4px;
+  background:rgba(57,213,242,.25);box-shadow:0 0 10px rgba(57,213,242,.35)}
+#dash{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:64vw;max-width:1180px;height:21.5vh;min-height:158px;
+  pointer-events:auto;background:linear-gradient(180deg,rgba(16,28,48,.92),rgba(7,12,22,.97));
+  clip-path:polygon(4% 16%,96% 16%,100% 100%,0 100%);border-top:1px solid rgba(57,213,242,.28);
+  display:flex;gap:8px;padding:33px 18px 10px}
+.dpanel{flex:1;background:var(--glass2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;overflow:hidden;position:relative}
+.dpanel h4{font-size:11px;letter-spacing:.22em;color:var(--cy);font-weight:600;margin-bottom:5px;text-transform:uppercase}
+.dpanel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 30%);pointer-events:none}
+#radar{width:100%;height:calc(100% - 16px);display:block}
+.mrow{display:flex;align-items:center;gap:6px;margin:3.5px 0;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.mrow .lab{width:52px;letter-spacing:.08em}
+.mbar{flex:1;height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.mbar i{display:block;height:100%;border-radius:4px;transition:width .3s}
+.mrow .val{width:40px;text-align:right;color:var(--ink)}
+.btnGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cbtn{background:linear-gradient(180deg,rgba(57,213,242,.14),rgba(57,213,242,.05));border:1px solid var(--line);
+  color:var(--ink);font-size:12px;letter-spacing:.12em;padding:6px 2px;border-radius:6px;text-transform:uppercase;transition:.15s}
+.cbtn:hover{background:rgba(57,213,242,.28);box-shadow:0 0 12px rgba(57,213,242,.35)}
+.cbtn:active{transform:scale(.96)}
+.cbtn.warn{border-color:rgba(251,191,36,.5);color:var(--am)}
+.cbtn.on{background:rgba(167,139,250,.3);border-color:var(--vi)}
+.switchRow{display:flex;gap:5px;margin-top:5px}
+.sw{flex:1;text-align:center;font-size:10.5px;font-family:var(--mono);color:var(--dim2);border:1px solid rgba(255,255,255,.12);
+  border-radius:5px;padding:3px 0;cursor:pointer}
+.sw.on{color:var(--gn);border-color:rgba(52,211,153,.5);box-shadow:inset 0 0 8px rgba(52,211,153,.2)}
+.warnLight{width:9px;height:9px;border-radius:50%;background:#233044;display:inline-block;margin-right:4px;vertical-align:middle}
+.warnLight.amber{background:var(--am);box-shadow:0 0 9px var(--am);animation:blink 1s infinite}
+.warnLight.red{background:var(--rd);box-shadow:0 0 11px var(--rd);animation:blink .45s infinite}
+@keyframes blink{50%{opacity:.25}}
+#auraFace{display:flex;gap:8px;align-items:flex-start}
+#auraRing{width:44px;height:44px;flex:none;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 50% 42%,#bfefff 0 18%,#39d5f2 19% 30%,#123a5e 55%,#0a1830 100%);
+  box-shadow:0 0 16px rgba(57,213,242,.55),inset 0 0 12px rgba(167,139,250,.6);animation:auraPulse 3.2s ease-in-out infinite}
+@keyframes auraPulse{50%{box-shadow:0 0 26px rgba(57,213,242,.85),inset 0 0 18px rgba(167,139,250,.9)}}
+#auraTxt{font-size:12px;line-height:1.45;color:#cfeeff;min-height:52px}
+#auraTxt .who{color:var(--vi);font-family:var(--mono);font-size:10px;letter-spacing:.2em;display:block;margin-bottom:2px}
+#commsMini{font-family:var(--mono);font-size:10.5px;color:var(--dim2);margin-top:5px;line-height:1.5;height:30px;overflow:hidden}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:12;font-family:var(--mono)}
+#hud.hidden{display:none}
+#compass{position:absolute;top:8.6vh;left:50%;transform:translateX(-50%);width:430px;max-width:44vw;text-align:center}
+#compassBar{height:20px;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--glass2);position:relative}
+#compassStrip{position:absolute;top:0;left:0;white-space:nowrap;font-size:13px;color:var(--cy2);line-height:20px;will-change:transform}
+#compassNeedle{position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--am);box-shadow:0 0 6px var(--am)}
+#compassDeg{font-size:11.5px;color:var(--dim);margin-top:2px}
+.hudBox{background:var(--glass);border:1px solid var(--line);border-radius:9px;padding:8px 11px;backdrop-filter:blur(6px)}
+#resBox{position:absolute;top:8.6vh;right:7.4vw;display:flex;gap:16px;font-size:15px}
+#resBox b{color:#fff;font-weight:600}
+#resBox .ri{color:var(--cy)} #resBox .ii{color:var(--vi)} #resBox .ai{color:var(--am)} #resBox .xi{color:var(--gn)}
+#sysBox{position:absolute;top:8.6vh;left:7.4vw;font-size:12.5px;line-height:1.6;max-width:300px}
+#sysBox .gname{color:var(--vi);letter-spacing:.14em;font-size:11px}
+#sysBox .sname{color:#fff;font-size:17px;letter-spacing:.06em}
+#objBox{position:absolute;top:calc(8.6vh + 142px);left:7.4vw;font-size:12px;max-width:300px;color:var(--dim);line-height:1.5}
+#objBox .ot{color:var(--am);letter-spacing:.16em;font-size:11px}
+#objBox .on{color:var(--ink)}
+#shipBox{position:absolute;left:7.4vw;bottom:24vh;width:226px;font-size:12px}
+#shipBox .mrow .lab{width:46px}
+#tgtBox{position:absolute;left:50%;transform:translateX(-50%);bottom:23.4vh;text-align:center;font-size:12.5px;min-width:280px}
+#tgtBox .tn{color:#fff;font-size:15px;letter-spacing:.08em}
+#tgtBox .td{color:var(--cy)}
+#reticle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;opacity:.85}
+#reticle::before,#reticle::after{content:"";position:absolute;background:var(--cy);box-shadow:0 0 6px var(--cy)}
+#reticle::before{left:50%;top:0;width:1.5px;height:100%;transform:translateX(-50%);
+  background:linear-gradient(180deg,var(--cy) 0 26%,transparent 27% 73%,var(--cy) 74%)}
+#reticle::after{top:50%;left:0;height:1.5px;width:100%;transform:translateY(-50%);
+  background:linear-gradient(90deg,var(--cy) 0 26%,transparent 27% 73%,var(--cy) 74%)}
+#scanRing{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1.5px solid var(--cy);border-radius:50%;
+  width:60px;height:60px;opacity:0;pointer-events:none}
+#threatBox{position:absolute;right:7.4vw;bottom:24vh;text-align:right;font-size:12.5px}
+#threatBox .th{font-size:14px;letter-spacing:.14em}
+#camMode{position:absolute;right:7.4vw;top:calc(8.6vh + 58px);font-size:11.5px;color:var(--dim);text-align:right;line-height:1.6;cursor:pointer;transition:opacity .6s}
+#camMode b{color:var(--cy2);font-size:13px;letter-spacing:.1em}
+#camMode.dim{opacity:.35}
+#camMode:hover{opacity:1}
+#camMode.collapsed #camHint,#camMode.collapsed .cmLab{display:none}
+#stardate{position:absolute;left:50%;transform:translateX(-50%);top:calc(8.6vh + 34px);font-size:11px;color:var(--dim2);letter-spacing:.3em}
+#toasts{position:absolute;right:14px;top:31vh;width:350px;max-width:30vw;display:flex;flex-direction:column;gap:6px;align-items:stretch;z-index:15;pointer-events:none}
+.toast{background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:8px;
+  padding:9px 14px;font-size:13.5px;font-family:var(--font);text-align:left;animation:tin .35s;box-shadow:0 4px 24px rgba(0,0,0,.5)}
+.toast.gold{border-left-color:var(--am)} .toast.violet{border-left-color:var(--vi)} .toast.red{border-left-color:var(--rd)}
+.toast small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+#eventBanner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .6s;pointer-events:none}
+#eventBanner .eb1{font-size:30px;letter-spacing:.42em;color:#fff;text-shadow:0 0 30px var(--cy)}
+#eventBanner .eb2{font-size:12px;letter-spacing:.3em;color:var(--cy2);margin-top:6px}
+#letterbox{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;transition:opacity .8s}
+#letterbox::before,#letterbox::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000}
+#letterbox::before{top:0}#letterbox::after{bottom:0}
+#teleUI{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:12.5px;text-align:left;max-width:250px;display:none;
+  background:var(--glass);border:1px solid var(--vi);border-radius:8px;padding:7px 14px}
+#photoUI{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:14;width:210px;display:none;pointer-events:auto}
+#photoUI label{font-size:11px;color:var(--dim);letter-spacing:.12em;display:block;margin:7px 0 2px}
+#photoUI input[type=range]{width:100%}
+#photoUI select{width:100%;background:#0b1a2e;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:4px}
+#warpFx{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(120,200,255,.16) 75%,rgba(167,139,250,.28))}
+
+/* ---------- generic panels / menus ---------- */
+.overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(2,6,14,.55);backdrop-filter:blur(3px)}
+.overlay.open{display:flex}
+.panel{background:linear-gradient(165deg,rgba(13,26,46,.96),rgba(6,12,24,.97));border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 0 44px rgba(57,213,242,.14),0 18px 60px rgba(0,0,0,.6);padding:20px 22px;max-height:88vh;overflow:auto;position:relative}
+.panel::before{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 22%)}
+.panel h2{font-size:19px;letter-spacing:.28em;color:#fff;font-weight:600;margin-bottom:4px;text-transform:uppercase}
+.panel h2 span{color:var(--cy)}
+.panel .sub{font-size:12px;color:var(--dim);letter-spacing:.12em;margin-bottom:14px;font-family:var(--mono)}
+.xbtn{position:absolute;top:12px;right:14px;background:none;border:1px solid var(--line);color:var(--cy);width:30px;height:30px;border-radius:7px;font-size:14px;z-index:2}
+.xbtn:hover{background:rgba(57,213,242,.18)}
+.wide{width:min(1060px,94vw)} .med{width:min(760px,92vw)} .narrow{width:min(520px,92vw)}
+.mbtn{display:block;width:100%;text-align:left;background:linear-gradient(90deg,rgba(57,213,242,.10),rgba(139,92,246,.06));
+  border:1px solid var(--line);color:var(--ink);padding:12px 16px;border-radius:9px;margin:7px 0;font-size:16px;letter-spacing:.14em;transition:.15s}
+.mbtn:hover{border-color:var(--cy);box-shadow:0 0 16px rgba(57,213,242,.3);transform:translateX(4px)}
+.mbtn small{display:block;color:var(--dim);font-size:12px;letter-spacing:.04em;margin-top:2px;font-family:var(--mono)}
+.mbtn:disabled{opacity:.38;cursor:default;transform:none;box-shadow:none}
+.rowBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sbtn{background:rgba(57,213,242,.12);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:7px;font-size:13px;letter-spacing:.08em}
+.sbtn:hover{background:rgba(57,213,242,.26)} .sbtn:disabled{opacity:.4}
+.sbtn.gold{border-color:rgba(251,191,36,.55);color:var(--am)} .sbtn.violet{border-color:var(--line2);color:var(--vi)}
+select,.tin2{background:#0b1a2e;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-family:var(--font)}
+input[type=range]{accent-color:var(--cy)}
+table.kv{width:100%;border-collapse:collapse;font-size:13.5px}
+table.kv td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.06)}
+table.kv td:first-child{color:var(--dim);width:42%;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.card{border:1px solid var(--line);background:var(--glass2);border-radius:10px;padding:12px 14px;margin:8px 0}
+.card h3{font-size:15px;color:#fff;letter-spacing:.06em}
+.card p{font-size:13px;color:var(--dim);line-height:1.55;margin-top:4px}
+.card .meta{font-family:var(--mono);font-size:11.5px;color:var(--cy);margin-top:6px}
+.pill{display:inline-block;font-size:10.5px;font-family:var(--mono);letter-spacing:.1em;border:1px solid var(--line);
+  border-radius:20px;padding:2px 9px;color:var(--cy2);margin-right:5px}
+.pill.gold{color:var(--am);border-color:rgba(251,191,36,.5)} .pill.grey{color:var(--dim2)}
+.pill.green{color:var(--gn);border-color:rgba(52,211,153,.5)} .pill.red{color:var(--rd);border-color:rgba(251,77,109,.5)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:1200px){.grid2{grid-template-columns:1fr}}
+@media(max-width:1500px){
+  #compass{width:330px;max-width:32vw}
+  #resBox{top:calc(8.6vh + 36px);font-size:12.5px;gap:10px}
+  #camMode{top:calc(8.6vh + 86px)}
+  #toasts{width:300px;top:35vh}
+  #objBox{top:calc(8.6vh + 152px)}
+  #helpBar{font-size:10px;max-width:96vw}
+  #dash{width:72vw}
+}
+@media(max-height:820px){
+  #dash{height:25vh;min-height:182px;padding:24px 14px 8px}
+  .cbtn{padding:4px 2px}
+  .dpanel h4{margin-bottom:3px}
+  #auraTxt{min-height:44px}
+}
+.logList{font-size:13px;line-height:1.5}
+.logItem{border-bottom:1px solid rgba(255,255,255,.06);padding:8px 2px}
+.logItem b{color:#fff}.logItem .lt{color:var(--vi);font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+.logItem p{color:var(--dim);margin-top:2px}
+.progress{height:8px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--bl),var(--cy));border-radius:5px}
+
+/* ---------- main menu ---------- */
+#menu{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#menu.hidden{display:none}
+#menuTitle{text-align:center;margin-bottom:8px;animation:tin 1s}
+#menuTitle .pre{font-family:var(--mono);letter-spacing:.62em;font-size:12px;color:var(--cy2);text-shadow:0 0 14px var(--cy)}
+#menuTitle h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:.18em;font-weight:200;color:#fff;line-height:1.05;
+  text-shadow:0 0 34px rgba(57,213,242,.65),0 0 90px rgba(139,92,246,.5)}
+#menuTitle h1 b{font-weight:700;background:linear-gradient(90deg,var(--cy2),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+#menuTitle .tag{font-size:13px;letter-spacing:.34em;color:var(--dim);margin-top:8px}
+#menuBtns{width:340px;margin-top:26px}
+#menuFoot{position:absolute;bottom:20px;font-family:var(--mono);font-size:11px;color:var(--dim2);letter-spacing:.2em;text-align:center;line-height:1.8}
+#helpBar{position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:13;font-family:var(--mono);font-size:11px;
+  color:var(--dim2);letter-spacing:.06em;background:rgba(4,10,20,.55);padding:3px 12px;border-radius:12px;pointer-events:none;white-space:nowrap}
+#helpBar.hidden{display:none}
+#helpBar b{color:var(--dim)}
+#mapWrap{display:flex;gap:14px}
+#mapCv{border:1px solid var(--line);border-radius:10px;background:radial-gradient(ellipse at 50% 50%,#081426,#030711);cursor:pointer;flex:none}
+#mapSide{flex:1;min-width:230px;font-size:13.5px;line-height:1.55}
+.thumbGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.thumbGrid figure{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000}
+.thumbGrid img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.thumbGrid figcaption{font-size:11px;font-family:var(--mono);color:var(--dim);padding:5px 7px}
+#storyModal .panel{border-color:var(--vi)}
+#endingBanner{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;flex-direction:column;
+  background:radial-gradient(ellipse at center,rgba(30,10,60,.25),rgba(2,2,10,.88));text-align:center;padding:30px}
+#endingBanner.open{display:flex}
+#endingBanner h1{font-size:42px;letter-spacing:.3em;color:#fff;text-shadow:0 0 40px var(--vi)}
+#endingBanner p{max-width:640px;color:var(--dim);line-height:1.7;margin-top:14px;font-size:14.5px}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="warpFx"></div>
+<div id="letterbox"></div>
+<div id="tint"></div>
+<div id="glass"></div>
+<div id="vignette"></div>
+<div id="bhdistort"></div>
+<div id="dmgflash"></div>
+
+<!-- ============ COCKPIT ============ -->
+<div id="cockpit" class="hidden">
+  <div class="frame" id="frTop"><div class="beam">ISV MERIDIAN DAWN &nbsp;·&nbsp; PANORAMIC OBSERVATION DECK</div></div>
+  <div class="frame" id="frLeft"></div><div class="frame" id="frRight"></div>
+  <div class="pillarLight" id="plL"></div><div class="pillarLight" id="plR"></div>
+  <div class="seat" id="seatL"></div><div class="seat" id="seatR"></div>
+  <div id="dash">
+    <div class="dpanel" style="flex:.92">
+      <h4>◉ Scanner / Radar</h4>
+      <canvas id="radar" width="220" height="110"></canvas>
+    </div>
+    <div class="dpanel" style="flex:1.05">
+      <h4>▣ Ship Systems</h4>
+      <div class="mrow"><span class="lab">ENGINE</span><div class="mbar"><i id="mbEng" style="background:linear-gradient(90deg,#2563eb,#39d5f2);width:0%"></i></div><span class="val" id="mvEng">0%</span></div>
+      <div class="mrow"><span class="lab">REACTOR</span><div class="mbar"><i id="mbRea" style="background:linear-gradient(90deg,#7c3aed,#a78bfa);width:80%"></i></div><span class="val" id="mvRea">--</span></div>
+      <div class="mrow"><span class="lab">O₂ LIFE</span><div class="mbar"><i id="mbO2" style="background:linear-gradient(90deg,#059669,#34d399);width:99%"></i></div><span class="val" id="mvO2">99%</span></div>
+      <div class="mrow"><span class="lab">SHIELD</span><div class="mbar"><i id="mbShi" style="background:linear-gradient(90deg,#0891b2,#6ee7ff);width:100%"></i></div><span class="val" id="mvShi">100</span></div>
+      <div class="mrow"><span class="lab">HULL</span><div class="mbar"><i id="mbHul" style="background:linear-gradient(90deg,#b45309,#fbbf24);width:100%"></i></div><span class="val" id="mvHul">100</span></div>
+      <div class="mrow"><span class="lab"><span class="warnLight" id="wl1"></span>WARN</span><span style="font-size:11px;color:var(--dim)" id="warnTxt">ALL SYSTEMS NOMINAL</span></div>
+    </div>
+    <div class="dpanel" style="flex:1.05">
+      <h4>▤ Flight Controls</h4>
+      <div class="btnGrid">
+        <button class="cbtn" id="btnScan">Scan [E]</button>
+        <button class="cbtn" id="btnWarp">Warp [F]</button>
+        <button class="cbtn warn" id="btnJump">Hyperspace [J]</button>
+        <button class="cbtn" id="btnMap">Galaxy Map [M]</button>
+        <button class="cbtn" id="btnPhoto">Photo [P]</button>
+        <button class="cbtn" id="btnCam">Camera [C]</button>
+      </div>
+      <div class="switchRow">
+        <div class="sw on" id="swShield">SHIELD</div><div class="sw on" id="swScan">SCANNER</div>
+        <div class="sw on" id="swComms">COMMS</div><div class="sw" id="swLights">FLOOD</div>
+      </div>
+    </div>
+    <div class="dpanel" style="flex:1.25">
+      <h4>✦ AURA — Ship Intelligence</h4>
+      <div id="auraFace"><div id="auraRing"></div><div id="auraTxt"><span class="who">AURA</span><span id="auraMsg">Standing by, Commander.</span></div></div>
+      <div id="commsMini"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="compass"><div id="compassBar"><div id="compassStrip"></div><div id="compassNeedle"></div></div><div id="compassDeg">HDG 000°</div></div>
+  <div id="stardate">STARDATE 41247.3</div>
+  <div class="hudBox" id="sysBox"><div class="gname" id="hGalaxy">AURORA VEIL</div><div class="sname" id="hSystem">—</div><div id="hSysSub" style="color:var(--dim)">—</div></div>
+  <div class="hudBox" id="resBox">
+    <span><span class="ri">⬡ RESEARCH</span> <b id="rRes">0</b></span>
+    <span><span class="ii">◆ ISOTOPES</span> <b id="rIso">0</b></span>
+    <span><span class="ai">✦ ARTIFACTS</span> <b id="rArt">0</b></span>
+    <span><span class="xi">▲ LEVEL</span> <b id="rLvl">1</b></span>
+  </div>
+  <div id="camMode" title="Click to collapse / expand the camera panel"><span class="cmLab">CAMERA</span><br><b id="camName">COCKPIT</b><br><span id="camHint">C — cycle · 1–9 select · click to collapse</span></div>
+  <div class="hudBox" id="objBox"><div class="ot">◆ ACTIVE CONTRACT</div><div class="on" id="objName">None accepted</div><div id="objProg">Open the Mission Board [B]</div></div>
+  <div class="hudBox" id="shipBox">
+    <div class="mrow"><span class="lab">VEL</span><b id="hVel" style="color:#fff">0 u/s</b></div>
+    <div class="mrow"><span class="lab">FUEL</span><div class="mbar"><i id="hbFuel" style="background:linear-gradient(90deg,#2563eb,#39d5f2)"></i></div><span class="val" id="hvFuel">100</span></div>
+    <div class="mrow"><span class="lab">ENERGY</span><div class="mbar"><i id="hbEn" style="background:linear-gradient(90deg,#7c3aed,#a78bfa)"></i></div><span class="val" id="hvEn">100</span></div>
+    <div class="mrow"><span class="lab">SHIELD</span><div class="mbar"><i id="hbSh" style="background:linear-gradient(90deg,#0891b2,#6ee7ff)"></i></div><span class="val" id="hvSh">100</span></div>
+    <div class="mrow"><span class="lab">HULL</span><div class="mbar"><i id="hbHu" style="background:linear-gradient(90deg,#b45309,#fbbf24)"></i></div><span class="val" id="hvHu">100</span></div>
+  </div>
+  <div id="tgtBox" class="hudBox"><div class="tn" id="tgtName">NO TARGET</div><div class="td" id="tgtInfo">Open Galaxy Map [M] to plot a course</div></div>
+  <div class="hudBox" id="threatBox"><div style="color:var(--dim);font-size:11px;letter-spacing:.18em">THREAT</div><div class="th" id="threatVal" style="color:var(--gn)">NONE</div><div id="threatSub" style="color:var(--dim2);font-size:11.5px">space is quiet</div></div>
+  <div id="reticle"></div><div id="scanRing"></div>
+  <div id="teleUI">TELESCOPE — <span id="teleObj">deep field</span><br><span style="color:var(--dim)">Wheel: zoom · T: exit</span></div>
+  <div id="toasts"></div>
+  <div id="eventBanner"><div class="eb1" id="eb1"></div><div class="eb2" id="eb2"></div></div>
+</div>
+<div id="photoUI" class="hudBox">
+  <div style="color:#fff;letter-spacing:.2em;font-size:12.5px">📷 PHOTO MODE</div>
+  <label>EXPOSURE</label><input type="range" id="phExp" min="40" max="200" value="100">
+  <label>FIELD OF VIEW</label><input type="range" id="phFov" min="25" max="90" value="62">
+  <label>FILTER</label>
+  <select id="phFilter"><option value="none">Natural</option><option value="violet">Violet Deep</option><option value="teal">Teal Drift</option><option value="amber">Amber Relic</option><option value="mono">Monochrome</option></select>
+  <div class="rowBtns"><button class="sbtn gold" id="phSnap">◉ CAPTURE [Enter]</button><button class="sbtn" id="phExit">Exit [P]</button></div>
+  <div style="font-size:11px;color:var(--dim);margin-top:7px;font-family:var(--mono)">WASD move camera · mouse look · Shift fast</div>
+</div>
+<div id="helpBar" class="hidden"><b>WASD</b> thrust · <b>Mouse drag</b> look · <b>Shift</b> boost · <b>Ctrl</b> brake · <b>E</b> scan · <b>F</b> warp · <b>J</b> hyperspace · <b>M</b> map · <b>B</b> missions · <b>L</b> lab · <b>G</b> archive · <b>C</b> camera · <b>T</b> telescope · <b>P</b> photo · <b>H</b> HUD · <b>Esc</b> pause</div>
+
+<!-- ============ MAIN MENU ============ -->
+<div id="menu">
+  <div id="menuTitle"><div class="pre">DEEP SPACE EXPEDITION PROGRAM</div><h1>BEYOND<br>THE <b>VOID</b></h1><div class="tag">A JOURNEY THROUGH THE UNIVERSE</div></div>
+  <div id="menuBtns">
+    <button class="mbtn" id="mNew">NEW EXPEDITION<small>Begin a new voyage aboard the ISV Meridian Dawn</small></button>
+    <button class="mbtn" id="mContinue">CONTINUE<small id="contSub">No saved expedition found</small></button>
+    <button class="mbtn" id="mHangar">SHIP HANGAR<small>Upgrades, cockpit themes &amp; interior lighting</small></button>
+    <button class="mbtn" id="mArchive">DISCOVERY ARCHIVE<small>Every world, star and mystery you have recorded</small></button>
+    <button class="mbtn" id="mSettings">SETTINGS<small>Graphics, audio, controls</small></button>
+    <button class="mbtn" id="mCredits">CREDITS<small>About this expedition</small></button>
+  </div>
+  <div id="menuFoot">DESKTOP EDITION · KEYBOARD &amp; MOUSE · PLAYS FULLY OFFLINE<br>BEST EXPERIENCED AT 1920 × 1080</div>
+</div>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="overlay" id="pauseOv"><div class="panel narrow">
+  <h2>PAUSED <span>//</span> MERIDIAN DAWN</h2><div class="sub" id="pauseSub">EXPEDITION SUSPENDED</div>
+  <button class="mbtn" id="pResume">RESUME</button>
+  <button class="mbtn" id="pSettings">SETTINGS</button>
+  <button class="mbtn" id="pSave">SAVE EXPEDITION</button>
+  <button class="mbtn" id="pMenu">RETURN TO MAIN MENU</button>
+</div></div>
+
+<div class="overlay" id="mapOv"><div class="panel wide">
+  <button class="xbtn" data-close="mapOv">✕</button>
+  <h2>GALAXY MAP <span>//</span> NAVIGATION</h2><div class="sub">CLICK A SYSTEM TO TARGET IT · J — HYPERSPACE JUMP · WHEEL — ZOOM</div>
+  <div id="mapWrap"><canvas id="mapCv" width="640" height="520"></canvas><div id="mapSide"></div></div>
+</div></div>
+
+<div class="overlay" id="boardOv"><div class="panel wide">
+  <button class="xbtn" data-close="boardOv">✕</button>
+  <h2>MISSION BOARD <span>//</span> CONTRACTS</h2><div class="sub">EXPEDITION CONTRACTS · REWARDS PAID IN RESEARCH &amp; ISOTOPES</div>
+  <div id="boardList"></div>
+</div></div>
+
+<div class="overlay" id="labOv"><div class="panel wide">
+  <button class="xbtn" data-close="labOv">✕</button>
+  <h2>RESEARCH LAB <span>//</span> TECHNOLOGY</h2><div class="sub" id="labSub">SPEND RESEARCH DATA &amp; ISOTOPES · EVERY UPGRADE GRANTS A REAL CAPABILITY</div>
+  <div id="labList" class="grid2"></div>
+</div></div>
+
+<div class="overlay" id="archOv"><div class="panel wide">
+  <button class="xbtn" data-close="archOv">✕</button>
+  <h2>DISCOVERY ARCHIVE <span>//</span> SHIP DATABASE</h2><div class="sub" id="archSub">SCIENTIFIC LOG OF EVERYTHING YOU HAVE FOUND</div>
+  <div class="rowBtns" style="margin:0 0 8px">
+    <button class="sbtn" data-archtab="log">Discovery Log</button><button class="sbtn" data-archtab="photos">Photo Collection</button>
+    <button class="sbtn" data-archtab="ach">Achievements</button><button class="sbtn" data-archtab="story">Civilization Timeline</button>
+    <button class="sbtn" data-archtab="ency">Encyclopedia</button>
+  </div>
+  <div id="archBody"></div>
+</div></div>
+
+<div class="overlay" id="hangarOv"><div class="panel med">
+  <button class="xbtn" data-close="hangarOv">✕</button>
+  <h2>SHIP HANGAR <span>//</span> MERIDIAN DAWN</h2><div class="sub">VESSEL CONFIGURATION &amp; COCKPIT CUSTOMIZATION</div>
+  <div id="hangarBody"></div>
+</div></div>
+
+<div class="overlay" id="settingsOv"><div class="panel med">
+  <button class="xbtn" data-close="settingsOv">✕</button>
+  <h2>SETTINGS <span>//</span> SHIP SYSTEMS</h2><div class="sub">CHANGES APPLY IMMEDIATELY · NO RESTART, NO STATE LOSS</div>
+  <table class="kv">
+    <tr><td>GRAPHICS PRESET</td><td><select id="setPreset"><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>ULTRA</option></select> <span style="color:var(--dim);font-size:12px" id="presetNote"></span></td></tr>
+    <tr><td>BLOOM / GLOW</td><td><input type="checkbox" id="setBloom" checked> Enhanced glow sprites</td></tr>
+    <tr><td>NEBULA DENSITY</td><td><input type="range" id="setNeb" min="30" max="150" value="100"> <span id="setNebV">100%</span></td></tr>
+    <tr><td>MASTER VOLUME</td><td><input type="range" id="setVol" min="0" max="100" value="70"> <span id="setVolV">70%</span></td></tr>
+    <tr><td>AUDIO</td><td><button class="sbtn" id="setMute">Mute: OFF</button></td></tr>
+    <tr><td>MOUSE SENSITIVITY</td><td><input type="range" id="setSens" min="30" max="220" value="100"> <span id="setSensV">100%</span></td></tr>
+    <tr><td>INVERT Y</td><td><input type="checkbox" id="setInv"> Invert vertical look</td></tr>
+    <tr><td>COCKPIT THEME</td><td><select id="setTheme"><option value="void">Void Cyan</option><option value="violet">Violet Nebula</option><option value="emerald">Emerald Drift</option></select></td></tr>
+  </table>
+  <h3 style="margin:16px 0 6px;font-size:12px;letter-spacing:.2em;color:var(--cy)">KEY BINDINGS</h3>
+  <table class="kv" id="keyTable"></table>
+</div></div>
+
+<div class="overlay" id="creditsOv"><div class="panel narrow">
+  <button class="xbtn" data-close="creditsOv">✕</button>
+  <h2>CREDITS <span>//</span> BEYOND THE VOID</h2><div class="sub">AN ORIGINAL EXPEDITION</div>
+  <p style="font-size:13px;line-height:1.75;color:var(--dim)">You are the commander of the <b style="color:#fff">ISV Meridian Dawn</b>, last survey vessel of the Meridian Cartographic Initiative. Somewhere beyond the mapped galaxies, a civilization older than starlight went silent — and its final transmissions are only now reaching us.<br><br>
+  Design, code, universe generation, procedural audio and art direction were created for this single self-contained expedition file. Every galaxy, star and planet is generated deterministically from seed — no two commanders share exactly the same sky, yet every sky is exactly reproducible.<br><br>
+  <span style="color:var(--cy)">AURA</span> — Autonomous Understanding &amp; Reconnaissance Array — thanks you for listening.</p>
+</div></div>
+
+<div class="overlay" id="storyModal"><div class="panel med">
+  <h2 style="color:var(--vi)">⌁ ANCIENT TRANSMISSION</h2><div class="sub" id="storySub">SIGNAL DECODED</div>
+  <p id="storyText" style="font-size:14px;line-height:1.8;color:#e6dcff"></p>
+  <div class="rowBtns"><button class="sbtn violet" data-close="storyModal">Return to the stars</button></div>
+</div></div>
+
+<div id="endingBanner">
+  <div style="font-family:var(--mono);letter-spacing:.5em;color:var(--vi);font-size:12px">THE FINAL DISCOVERY</div>
+  <h1>THE VOID HEART</h1>
+  <p id="endingText"></p>
+  <div class="rowBtns" style="justify-content:center"><button class="sbtn violet" id="endingClose">Continue exploring — the universe remains</button></div>
+</div>
+
+<script>
+"use strict";
+/* ================= UTILITIES ================= */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const TAU=Math.PI*2;
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fmt(n){return Math.floor(n).toLocaleString("en-US")}
+function dist3(a,b){const dx=a.x-b.x,dy=a.y-b.y,dz=a.z-b.z;return Math.sqrt(dx*dx+dy*dy+dz*dz)}
+const V3=(x,y,z)=>({x:x||0,y:y||0,z:z||0});
+
+/* ================= AUDIO (all procedural Web Audio) ================= */
+const AU={ctx:null,master:null,muted:false,vol:.7,engOsc:null,engGain:null,engFil:null,started:false,
+start(){if(this.started)return;try{
+  const C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+  this.ctx=new C(); this.master=this.ctx.createGain(); this.master.gain.value=this.muted?0:this.vol*.5;
+  this.master.connect(this.ctx.destination);
+  // ambient pad: two detuned triangles through slow lowpass
+  const g=this.ctx.createGain(); g.gain.value=.05;
+  const f=this.ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=420;
+  [55,55.4,82.4,110.2].forEach((fr,i)=>{const o=this.ctx.createOscillator();o.type=i<2?"sine":"triangle";o.frequency.value=fr;
+    const og=this.ctx.createGain();og.gain.value=i<2?.5:.12;o.connect(og);og.connect(f);o.start()});
+  const lfo=this.ctx.createOscillator();lfo.frequency.value=.07;const lg=this.ctx.createGain();lg.gain.value=140;
+  lfo.connect(lg);lg.connect(f.frequency);lfo.start(); f.connect(g);g.connect(this.master);
+  // reactor hum
+  const r=this.ctx.createOscillator();r.type="sine";r.frequency.value=48;const rg=this.ctx.createGain();rg.gain.value=.016;
+  r.connect(rg);rg.connect(this.master);r.start();
+  // ventilation noise
+  const nb=this.ctx.createBuffer(1,this.ctx.sampleRate*2,this.ctx.sampleRate);const d=nb.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const ns=this.ctx.createBufferSource();ns.buffer=nb;ns.loop=true;
+  const nf=this.ctx.createBiquadFilter();nf.type="bandpass";nf.frequency.value=300;nf.Q.value=.6;
+  const ng=this.ctx.createGain();ng.gain.value=.006;ns.connect(nf);nf.connect(ng);ng.connect(this.master);ns.start();
+  // engine
+  this.engOsc=this.ctx.createOscillator();this.engOsc.type="sawtooth";this.engOsc.frequency.value=38;
+  this.engFil=this.ctx.createBiquadFilter();this.engFil.type="lowpass";this.engFil.frequency.value=160;
+  this.engGain=this.ctx.createGain();this.engGain.gain.value=0;
+  this.engOsc.connect(this.engFil);this.engFil.connect(this.engGain);this.engGain.connect(this.master);this.engOsc.start();
+  this.started=true;}catch(e){}},
+setEngine(sp,boost){if(!this.started)return;const t=this.ctx.currentTime;
+  this.engOsc.frequency.setTargetAtTime(36+sp*.55+(boost?26:0),t,.12);
+  this.engFil.frequency.setTargetAtTime(140+sp*4,t,.15);
+  this.engGain.gain.setTargetAtTime(clamp(sp/900,0,.14),t,.15)},
+beep(fr,dur,type,vol,slide){if(!this.started||this.muted)return;try{const t=this.ctx.currentTime;
+  const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(fr,t);
+  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,fr+slide),t+dur);
+  g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(this.master);o.start(t);o.stop(t+dur+.02);}catch(e){}},
+blip(){this.beep(880,.07,"sine",.05)}, ping(){this.beep(1320,.5,"sine",.07,-700)},
+chirp(){[660,880,1174].forEach((f,i)=>setTimeout(()=>this.beep(f,.09,"triangle",.06),i*85))},
+alarm(){this.beep(520,.16,"square",.05);setTimeout(()=>this.beep(520,.16,"square",.05),200)},
+warpSweep(){if(!this.started||this.muted)return;try{const t=this.ctx.currentTime;
+  const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type="sawtooth";
+  o.frequency.setValueAtTime(60,t);o.frequency.exponentialRampToValueAtTime(1900,t+2.4);
+  const f=this.ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=900;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.11,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+3.1);
+  o.connect(f);f.connect(g);g.connect(this.master);o.start(t);o.stop(t+3.2);}catch(e){}},
+setVol(v){this.vol=v;if(this.master)this.master.gain.value=this.muted?0:v*.5},
+setMute(m){this.muted=m;if(this.master)this.master.gain.value=m?0:this.vol*.5}};
+
+/* ================= UNIVERSE GENERATION (deterministic, seeded) ================= */
+const STAR_CLASSES=[
+ {k:"Blue Giant",col:"#9fd0ff",glow:"#5ea8ff",r:150,temp:"18,000 K",freq:.07},
+ {k:"Wolf-Rayet",col:"#cfe8ff",glow:"#7dd3fc",r:120,temp:"45,000 K",freq:.03},
+ {k:"Yellow Star",col:"#fff3b0",glow:"#ffd94d",r:100,temp:"5,800 K",freq:.16},
+ {k:"Orange Dwarf",col:"#ffd9a0",glow:"#ffb35c",r:85,temp:"4,400 K",freq:.12},
+ {k:"Red Giant",col:"#ffb3a0",glow:"#ff6b4a",r:190,temp:"3,600 K",freq:.08},
+ {k:"Red Dwarf",col:"#ff9d8a",glow:"#e14b32",r:55,temp:"3,100 K",freq:.18},
+ {k:"White Dwarf",col:"#ffffff",glow:"#cfe8ff",r:42,temp:"12,000 K",freq:.10},
+ {k:"Neutron Star",col:"#dff4ff",glow:"#67e8f9",r:30,temp:"600,000 K",freq:.06},
+ {k:"Pulsar",col:"#eafcff",glow:"#22d3ee",r:30,temp:"1,000,000 K",freq:.05},
+ {k:"Magnetar",col:"#f3e8ff",glow:"#a78bfa",r:30,temp:"900,000 K",freq:.03},
+ {k:"Protostar",col:"#ffe3c2",glow:"#fb923c",r:130,temp:"2,400 K",freq:.05},
+ {k:"Variable Star",col:"#fff7cc",glow:"#facc15",r:110,temp:"variable",freq:.07}];
+const PLANET_TYPES=[
+ {k:"Rocky Planet",cols:["#8a97a8","#5d6b7d","#a8b6c4"],freq:.16},
+ {k:"Gas Giant",cols:["#d9b98a","#b08d5f","#e8d3ae"],freq:.11},
+ {k:"Ice Giant",cols:["#a8e0e8","#6fb7c9","#c9f0f5"],freq:.09},
+ {k:"Ocean World",cols:["#3f8fd2","#2b6cb0","#63b3ed"],freq:.10},
+ {k:"Frozen Planet",cols:["#e8f4f8","#bcd9e8","#ffffff"],freq:.10},
+ {k:"Volcanic Planet",cols:["#4a2320","#7a2d1e","#2b1210"],freq:.07},
+ {k:"Desert Planet",cols:["#e3c07f","#c9a35c","#f0d9a0"],freq:.10},
+ {k:"Habitable World",cols:["#4caf7d","#2f7d5c","#7cc79b"],freq:.07},
+ {k:"Rogue Planet",cols:["#5b6472","#39404d","#767f8f"],freq:.05},
+ {k:"Crystal Planet",cols:["#c4b5fd","#8b5cf6","#e9d5ff"],freq:.05},
+ {k:"Ringed Giant",cols:["#cdb4e0","#9d84c0","#e6dcf5"],freq:.06},
+ {k:"Storm World",cols:["#7ea8c9","#52799e","#a9c6de"],freq:.04}];
+const GALAXY_DEFS=[
+ {name:"AURORA VEIL",type:"Spiral Galaxy",seed:1101,neb:["#2b6cb0","#7b4bb7","#c2528f","#1f8a8a"],amb:"#274b73",desc:"A grand-design spiral, young and blue, where the Meridian Initiative first learned to listen."},
+ {name:"HALCYON REACH",type:"Barred Spiral Galaxy",seed:2202,neb:["#7b4bb7","#4a5db0","#2b8a7b","#8f4bb0"],amb:"#3a2b63",desc:"A barred spiral wrapped in violet star-forming arms. Ancient observatories drift in its halo."},
+ {name:"THE EMBER THRONE",type:"Elliptical Galaxy",seed:3303,neb:["#8a4a3a","#6b3a6e","#4a3a6b","#7a5a2b"],amb:"#4a2b33",desc:"An ancient elliptical of dying suns and gravitational ghosts. Signals here are very, very old."},
+ {name:"SHATTERED CHOIR",type:"Colliding Galaxies",seed:4404,neb:["#2b8ab0","#b04a7b","#4bb08a","#6e4bb0"],amb:"#233a5e",desc:"Two galaxies tearing each other into tidal ribbons of newborn stars. Beautiful. Violent. Loud."},
+ {name:"PALE EXPANSE",type:"Irregular Dwarf Galaxy",seed:5505,neb:["#4a6b8a","#5b7d94","#3a5a7d","#6b8aa5"],amb:"#1d2f45",desc:"A ragged dwarf galaxy at the edge of the mapped dark. Something out here is off every chart."}];
+const SYS_PRE=["Ke","Va","Or","Th","Mi","Ze","Al","Ru","Es","Ka","No","Ly","Dr","Se","Io","Cy","An","Ve","Ha","Ur"];
+const SYS_SUF=["aris","une","ora","eth","ion","ara","os"," Prime"," Minor","ia","ex","ur","ath","is","on","ea"];
+const PHENOM=["nebula","blackhole","pulsar","derelict","artifact","signal","structure","comet","belt","megastructure","anomaly","observatory"];
+let UID=1;
+function pickW(rng,arr){let t=0;for(const a of arr)t+=a.freq;let x=rng()*t;for(const a of arr){x-=a.freq;if(x<=0)return a}return arr[arr.length-1]}
+function genUniverse(){
+  const galaxies=[];
+  GALAXY_DEFS.forEach((gd,gi)=>{
+    const rng=mulberry32(gd.seed);
+    const nSys=gi===4?9:10+Math.floor(rng()*4);
+    const systems=[];
+    for(let si=0;si<nSys;si++){
+      const srng=mulberry32(gd.seed*7+si*131+17);
+      const sc=pickW(srng,STAR_CLASSES);
+      const sys={id:"sys"+(UID++),galaxy:gi,name:SYS_PRE[Math.floor(srng()*SYS_PRE.length)]+SYS_SUF[Math.floor(srng()*SYS_SUF.length)],
+        gx:(srng()*2-1)*2600,gy:(srng()*2-1)*2600,starClass:sc.k,starCol:sc.col,starGlow:sc.glow,starR:sc.r,temp:sc.temp,
+        binary:srng()<.22,visited:false,objects:[],seed:gd.seed*7+si*131+17};
+      // central star object
+      sys.objects.push({id:"obj"+(UID++),type:"star",kind:sc.k,pos:V3(0,0,0),r:sc.r,name:sys.name+" "+(sys.binary?"A/B Binary":"Primary"),scanned:false,sysId:sys.id});
+      const nPl=2+Math.floor(srng()*4);
+      for(let pi=0;pi<nPl;pi++){
+        const pt=pickW(srng,PLANET_TYPES);
+        const ang=srng()*TAU,rad=900+pi*650+srng()*420;
+        const p={id:"obj"+(UID++),type:"planet",kind:pt.k,cols:pt.cols,pos:V3(Math.cos(ang)*rad,(srng()*2-1)*260,Math.sin(ang)*rad),
+          r:55+srng()*95,name:sys.name+" "+["I","II","III","IV","V","VI"][pi],scanned:false,sysId:sys.id,
+          rings:pt.k==="Ringed Giant"||srng()<.16,moons:Math.floor(srng()*4),rot: srng()*TAU,rotSp:(srng()*.02+.004)*(srng()<.5?-1:1),
+          clouds:srng()<.7,city:pt.k==="Habitable World",storm:pt.k==="Storm World",lava:pt.k==="Volcanic Planet"};
+        sys.objects.push(p);
+      }
+      // phenomena: guarantee rich coverage across the universe
+      const phen=new Set();
+      const want=2+Math.floor(srng()*2);
+      let guard=0;
+      while(phen.size<want&&guard++<30){const p=PHENOM[Math.floor(srng()*PHENOM.length)];
+        if(p==="signal"&&systems.some(s=>s.objects.some(o=>o.type==="signal")))continue;
+        phen.add(p)}
+      if(si===0&&gi===0){phen.add("nebula");phen.add("belt")}
+      if(si===2)phen.add("blackhole");
+      if(gi===2&&si===3)phen.add("blackhole");
+      phen.forEach(p=>{
+        const ang=srng()*TAU,rad=1600+srng()*2400;
+        const base={id:"obj"+(UID++),pos:V3(Math.cos(ang)*rad,(srng()*2-1)*700,Math.sin(ang)*rad),scanned:false,sysId:sys.id};
+        if(p==="nebula"){base.type="nebula";base.kind=["Emission Nebula","Reflection Nebula","Planetary Nebula","Supernova Remnant","Dark Nebula","Molecular Cloud"][Math.floor(srng()*6)];
+          base.name=base.kind.split(" ")[0]+" Veil "+sys.name;base.r=520;base.col=gd.neb[Math.floor(srng()*gd.neb.length)]}
+        else if(p==="blackhole"){base.type="blackhole";base.kind=srng()<.3?"Supermassive Black Hole":"Stellar Black Hole";
+          base.name=base.kind==="Supermassive Black Hole"?"The Maw of "+sys.name:"Eventide "+sys.name;base.r=base.kind==="Supermassive Black Hole"?120:70}
+        else if(p==="pulsar"){base.type="pulsar";base.kind="Pulsar Beacon";base.name="PSR "+sys.name+"-"+(100+Math.floor(srng()*800));base.r=34}
+        else if(p==="derelict"){base.type="derelict";base.kind="Abandoned Spacecraft";base.name="Derelict — "+["MV Kestrel","ISS Long Night","CSV Ardent","Old Meridian"][Math.floor(srng()*4)];base.r=46}
+        else if(p==="artifact"){base.type="artifact";base.kind="Ancient Artifact";base.name="Relic of "+sys.name;base.r=30}
+        else if(p==="signal"){base.type="signal";base.kind="Unidentified Signal";base.name="Signal Source "+sys.name;base.r=26}
+        else if(p==="structure"){base.type="structure";base.kind="Ancient Structure";base.name="The "+["Silent Obelisk","Hollow Crown","Ninth Arch","Listening Spire"][Math.floor(srng()*4)];base.r=80}
+        else if(p==="comet"){base.type="comet";base.kind="Long-Period Comet";base.name="Comet "+sys.name+"-"+Math.floor(srng()*90+10);base.r=22;base.vel=V3((srng()*2-1)*14,(srng()*2-1)*4,(srng()*2-1)*14)}
+        else if(p==="belt"){base.type="belt";base.kind="Asteroid Belt";base.name=sys.name+" Belt";base.r=700}
+        else if(p==="megastructure"){base.type="megastructure";base.kind="Artificial Megastructure";base.name="The "+sys.name+" Lattice";base.r=150}
+        else if(p==="anomaly"){base.type="anomaly";base.kind="Gravitational Anomaly";base.name="Anomaly "+sys.name+"-Ω";base.r=60}
+        else if(p==="observatory"){base.type="observatory";base.kind="Abandoned Observatory";base.name="Observatory "+sys.name;base.r=58}
+        sys.objects.push(base);
+      });
+      systems.push(sys);
+    }
+    galaxies.push({def:gd,systems,angle:rng()*TAU});
+  });
+  // Story chain: place 6 ordered signal sources in fixed, spread-out systems
+  const storySpots=[[0,3],[0,7],[1,2],[1,6],[2,4],[3,5]];
+  storySpots.forEach((sp,i)=>{
+    const sys=galaxies[sp[0]].systems[sp[1]%galaxies[sp[0]].systems.length];
+    sys.objects.push({id:"story"+(i+1),type:"story",kind:"Ancient Signal Source",pos:V3(1900,-320,1500+i*60),r:30,
+      name:"Ancient Signal "+["I","II","III","IV","V","VI"][i],scanned:false,sysId:sys.id,storyIndex:i});
+  });
+  // Wormhole pair: Aurora Veil sys 1 <-> Shattered Choir sys 1
+  const w1=galaxies[0].systems[1],w2=galaxies[3].systems[1];
+  w1.objects.push({id:"worm1",type:"wormhole",kind:"Wormhole",name:"Choir Gate (Wormhole)",pos:V3(-2100,420,-1800),r:95,scanned:false,sysId:w1.id,link:w2.id});
+  w2.objects.push({id:"worm2",type:"wormhole",kind:"Wormhole",name:"Veil Gate (Wormhole)",pos:V3(2100,-300,1700),r:95,scanned:false,sysId:w2.id,link:w1.id});
+  // Hidden Void Heart galaxy (revealed by story completion)
+  const vh={def:{name:"THE VOID HEART",type:"Unknown Region — Outside All Charts",seed:9909,neb:["#8b5cf6","#4c1d95","#312e81"],amb:"#241243",
+    desc:"No chart admits this place exists."},systems:[],angle:0,hidden:true};
+  const vs={id:"sysVoid",galaxy:5,name:"Void Heart",gx:0,gy:0,starClass:"Impossible Star",starCol:"#e9d5ff",starGlow:"#a78bfa",starR:170,temp:"—",binary:false,visited:false,seed:9909,objects:[]};
+  vs.objects.push({id:"objVoidStar",type:"star",kind:"Impossible Star",pos:V3(0,0,-600),r:170,name:"The Heart Star",scanned:false,sysId:"sysVoid"});
+  vs.objects.push({id:"objVoidHeart",type:"structure",kind:"The Final Discovery",pos:V3(0,0,900),r:210,name:"THE VOID HEART — Unknown Cosmic Structure",scanned:false,sysId:"sysVoid",final:true});
+  vs.objects.push({id:"objVoidNeb",type:"nebula",kind:"Void Nebula",pos:V3(-900,300,-300),r:700,name:"Heartshade Nebula",col:"#7c3aed",scanned:false,sysId:"sysVoid"});
+  vh.systems.push(vs); galaxies.push(vh);
+  return galaxies;
+}
+const GALAXIES=genUniverse();
+function findSystem(id){for(const g of GALAXIES)for(const s of g.systems)if(s.id===id)return s;return null}
+function sysGalaxy(sys){return GALAXIES[sys.galaxy]}
+
+/* ================= GAME STATE ================= */
+const CAMS=["COCKPIT","FREE-LOOK","EXTERNAL CHASE","CINEMATIC","INSPECTION","PANORAMIC","TELESCOPE","GALAXY MAP","PLANET OBS","FLYBY","PHOTO MODE","OBSERVATORY"];
+const S={mode:"menu",paused:false,time:0,stardate:41247.3,
+  sysId:GALAXIES[0].systems[0].id, pos:V3(-1500,180,2600), vel:V3(0,0,0), yaw:2.62, pitch:-.03, roll:0,
+  lookYaw:0,lookPitch:0, camMode:0, camBlend:1, fov:62, zoom:1,
+  fuel:100,energy:100,hull:100,shield:100,o2:99.4, shieldOn:true,scanOn:true,commsOn:true,flood:false,
+  res:25,iso:10,art:0,xp:0,level:1, discoveries:{}, discOrder:[], photos:[], visited:{}, galVisited:{},
+  upgrades:{}, missions:{}, story:0, storyDone:false, endingSeen:false, achievements:{},
+  targetSys:null,targetObj:null, warp:null, scanT:0,scanObj:null, bhTime:0,bhTier:0, eventsSeen:0,
+  photoCam:null, teleZoom:3, playSecs:0, distTravelled:0, settings:{preset:"HIGH",bloom:true,neb:1,vol:.7,muted:false,sens:1,inv:false,theme:"void",light:"#39d5f2"},
+  stats:{scans:0,jumps:0,photos:0,systems:0}};
+function curSys(){return findSystem(S.sysId)}
+function stats(){const up=id=>S.upgrades[id]?1:0;
+  return {maxSpeed:130+up("eng1")*45+up("eng2")*70, accel:60+up("eng1")*18+up("eng2")*26,
+  fuelEff:1-up("nav1")*.22-up("rea2")*.12, scanRange:950+up("scn1")*450+up("scn2")*650, scanTime:2.1-up("scn2")*.7,
+  shieldMax:100+up("shd1")*40+up("shd2")*50, hullMax:100+up("hul1")*50, yieldMul:1+up("ext1")*.5,
+  teleMax:6+up("obs1")*5, photoBonus:up("obs1")?.5:0}}
+function addXP(n){S.xp+=n;const need=S.level*120;if(S.xp>=need){S.xp-=need;S.level++;
+  toast("▲ EXPLORATION LEVEL "+S.level,"AURA has recalibrated your command protocols. New capabilities hum beneath the deck.","gold");
+  AURA.say("Level "+S.level+", Commander. The Dawn flies a little more like an extension of you now.");AU.chirp();checkAch()}}
+
+/* ================= TEXT CONTENT ================= */
+function describe(o){
+  const R=mulberry32(o.id.length*977+o.id.charCodeAt(2)*31);
+  const pick=a=>a[Math.floor(R()*a.length)];
+  switch(o.type){
+    case "star":return `Class ${o.kind}. Surface temperature ${curSys().temp}. Spectral analysis shows ${pick(["unusual helium enrichment","a stable, ancient fusion profile","rhythmic magnetic braiding in the corona","trace metals far above galactic average"])}. AURA notes: "A patient fire. It was burning before our species had words for light."`;
+    case "planet":{const t={};return `${o.kind}. Mass ${(R()*9+.3).toFixed(2)} Earth masses · mean temperature ${Math.floor(R()*260-140)}°C · atmosphere: ${pick(["nitrogen-oxygen, breathable traces","dense CO₂ with sulphur veils","thin argon, whisper-quiet","hydrogen-helium with ammonia bands","methane haze over deep oceans"])}. ${o.city?"City-light clusters detected on the night side — someone, or something, once lived here.":""}${o.rings?" A bright ring system spans "+(Math.floor(R()*40+18))+" thousand km.":""}${o.moons? " "+o.moons+" moon(s) in stable orbit.":""} Surface mapping archived to the Discovery Log.`}
+    case "nebula":return `${o.kind}. A cloud of ${pick(["ionized hydrogen and ancient stardust","glowing oxygen veils","cold molecular hydrogen, dark and fertile","the expanding shell of a star that died beautifully"])} spanning ${(R()*14+3).toFixed(1)} light-years. Protostellar density suggests new suns are condensing inside. Samples of exotic isotopes siphoned to storage.`;
+    case "blackhole":return `${o.kind}. Mass: ${(R()*900+40).toFixed(0)}${o.kind.startsWith("Supermassive")?" million":""} solar masses. The accretion disk radiates across every band we can measure; the lensing ring bends the light of ${Math.floor(R()*800+200)} background stars around the shadow. Time, near that edge, does not behave. We observed. We did not approach. AURA approves.`;
+    case "pulsar":return `${o.kind}. Rotation period ${(R()*900+40).toFixed(0)} ms, lighthouse beams sweeping with metronome precision. Its pulses are so regular that deep-space navigators use them as clocks. This one is off by ${(R()*3).toFixed(3)} ms from every model — AURA is quietly fascinated.`;
+    case "derelict":return `${o.kind}. The ${o.name.replace("Derelict — ","")} has been dark for an estimated ${Math.floor(R()*800+90)} years. Flight recorder recovered: the crew reported "a sound like a choir, coming from outside the hull" before telemetry ends. No bodies. No damage. Just an open airlock, facing the dark.`;
+    case "artifact":return `${o.kind}. Composition matches no entry in the materials database — a lattice that is somehow both metal and grown crystal. It is warm. It is very slightly heavier than it was a minute ago. AURA recommends we "keep it, catalogue it, and never, ever sleep next to it." Research teams will pay dearly for this.`;
+    case "signal":return `${o.kind}. A repeating pattern in the ${(R()*8+1).toFixed(1)} GHz band: prime-numbered pulses separated by intervals matching the hydrogen line. It is not addressed to us. It is much older than us. We recorded everything.`;
+    case "story":return `Ancient Signal Source. The pattern here is deliberate, structured, and heartbreakingly patient — a message repeated for longer than our civilization has existed. AURA's translation lattice is working. See the decoded transmission in your archive.`;
+    case "structure":return o.final?`It is not a station. It is not a ship. It is a structure the size of a moon, built around a caged singularity, still running after an age of silence — a heart, still beating, in the chest of the dark.`:`${o.kind}. Geometry that should not be load-bearing, holding position against gravity it seems to politely ignore. Construction predates every known civilization by orders of magnitude. Whoever built this understood the universe in ways we are only beginning to suspect.`;
+    case "comet":return `${o.kind}. Nucleus of dirty ice and pre-solar material, unchanged since before our sun ignited. Its tail carries organic compounds — the raw letters from which life spells itself.`;
+    case "belt":return `${o.kind}. ${fmt(Math.floor(R()*800000+120000))} catalogued fragments, the remains of a planet that never finished becoming. Rich in nickel-iron and rare isotopes; navigation hazard: moderate and beautiful.`;
+    case "megastructure":return `${o.kind}. A lattice of panels and spars in perfect formation around nothing at all — or around something our sensors slide off. Power signatures: zero. Structural integrity: perfect. It is either a monument, or it is waiting.`;
+    case "anomaly":return `${o.kind}. Local spacetime is folded here like a page corner. Clocks aboard ship disagree by ${(R()*4+.2).toFixed(2)} seconds after each pass. AURA has filed this under "important" and also under "do not touch."`;
+    case "observatory":return `${o.kind}. A Meridian-era listening post, abandoned mid-shift: a chair still turned toward the speaker grille, a cup fused to its warmer. The last logged entry reads only: "IT ANSWERED." Power rerouted; its deep-space array now feeds our scanners.`;
+    case "wormhole":return `A stable wormhole — a throat of folded space held open by exotic matter braided into a perfect ring. Transit is instantaneous and, according to AURA, "only mildly illegal under several laws of physics." Fly through the ring to transit.`;
+    default:return "Catalogued and archived."}}
+const TRANSMISSIONS=[
+ "…we built our towers from the bones of first light, and we were not afraid. If you hear this, you are late — but you are not too late. Follow the pattern. We left the pattern…",
+ "…the Choir counted eleven thousand years between each of our songs. Your species sings very fast. It is… refreshing. The second marker waits where twin suns argue…",
+ "…we mapped the dark between galaxies and found it was not empty. It was listening. Do not answer anything that uses your own voice. Third marker: where the old red suns gather…",
+ "…we were cartographers of endings. Every civilization we found had written its name somewhere it thought permanent. Stone fades. Stars fade. Patterns do not. Fourth marker follows…",
+ "…you will ask who we were. We were the ones who stayed. When the others fled the long silence, we stayed, and built a heart to beat in the dark until someone came. Fifth marker: the broken choir sings it…",
+ "…this is the last of the pattern. Beyond the pale edge of your charts there is a door we left open and a heart we left beating. Come and see what we stayed for. Come and finish the map. — THE CARTOGRAPHERS"];
+const MISSIONS=[
+ {id:"m1",name:"First Survey",desc:"Scan any 3 celestial objects to calibrate the Dawn's science suite.",type:"scans",goal:3,res:60,iso:5},
+ {id:"m2",name:"Heart of Darkness",desc:"Observe a black hole from safe range (within 2,600 units) for a cumulative 12 seconds.",type:"bh",goal:12,res:120,iso:12},
+ {id:"m3",name:"Cold Fire",desc:"Scan a Neutron Star, Pulsar or Magnetar.",type:"starclass",goal:1,classes:["Neutron Star","Pulsar","Magnetar"],res:90,iso:8},
+ {id:"m4",name:"The Signal Path",desc:"Decode Ancient Transmissions by scanning Ancient Signal Sources, in order.",type:"story",goal:3,res:150,iso:15},
+ {id:"m5",name:"Ghost Fleet",desc:"Scan an Abandoned Spacecraft and recover its flight recorder.",type:"objtype",goal:1,otypes:["derelict"],res:80,iso:10},
+ {id:"m6",name:"Cartographer's Eye",desc:"Photograph 3 different phenomena in Photo Mode.",type:"photos",goal:3,res:70,iso:6},
+ {id:"m7",name:"Isotope Harvest",desc:"Hold 60 Isotopes in storage at once (scan nebulae, belts and pulsars).",type:"isohold",goal:60,res:100,iso:0},
+ {id:"m8",name:"New Shores",desc:"Visit 6 different star systems.",type:"systems",goal:6,res:110,iso:10},
+ {id:"m9",name:"Relic Hunter",desc:"Recover an Ancient Artifact.",type:"objtype",goal:1,otypes:["artifact"],res:130,iso:20},
+ {id:"m10",name:"Map the Veil",desc:"Scan 4 nebulae of any kind.",type:"objtype",goal:4,otypes:["nebula"],res:95,iso:14}];
+const UPGRADES=[
+ {id:"eng1",name:"Ion Drive Tuning",branch:"ENGINE",cost:{res:80,iso:5},desc:"+45 max velocity, +18 thrust. The Dawn answers the throttle half a thought sooner."},
+ {id:"eng2",name:"Antimatter Injectors",branch:"ENGINE",req:"eng1",cost:{res:220,iso:30},desc:"+70 max velocity, +26 thrust. Controlled annihilation, responsibly applied."},
+ {id:"rea1",name:"Reactor Overclock",branch:"REACTOR",cost:{res:70,iso:8},desc:"Energy regenerates 60% faster and reactor output display rises. Shields thank you."},
+ {id:"rea2",name:"Zero-Point Tap",branch:"REACTOR",req:"rea1",cost:{res:200,iso:35},desc:"Hyperspace fuel efficiency +12%. Borrowing vacuum energy, returning it politely."},
+ {id:"shd1",name:"Deflector Weave",branch:"SHIELD",cost:{res:90,iso:10},desc:"+40 maximum shield capacity."},
+ {id:"shd2",name:"Aegis Lattice",branch:"SHIELD",req:"shd1",cost:{res:210,iso:28},desc:"+50 maximum shield capacity and faster shield regeneration."},
+ {id:"scn1",name:"Deep-Field Scanner",branch:"SCANNER",cost:{res:85,iso:6},desc:"+450 scan range. Faint things stop being invisible."},
+ {id:"scn2",name:"Quantum Resonance Array",branch:"SCANNER",req:"scn1",cost:{res:230,iso:32},desc:"+650 scan range and much faster scans."},
+ {id:"nav1",name:"Precision Nav Computer",branch:"NAVIGATION",cost:{res:75,iso:4},desc:"All travel fuel costs −22%. Shorter curves through folded space."},
+ {id:"hul1",name:"Ablative Hull Plating",branch:"HULL",cost:{res:95,iso:12},desc:"+50 maximum hull integrity."},
+ {id:"ext1",name:"Isotope Siphon",branch:"EXTRACTION",cost:{res:110,iso:15},desc:"+50% resource yield from every scan."},
+ {id:"obs1",name:"Observatory Array",branch:"OBSERVATORY",cost:{res:100,iso:10},desc:"Telescope zoom +5× and photographs earn +50% research."}];
+const ACHIEVEMENTS=[
+ {id:"a1",name:"First Light",desc:"Complete your first scan."},
+ {id:"a2",name:"Cartographer",desc:"Visit 5 different star systems."},
+ {id:"a3",name:"Deep Field",desc:"Visit 3 different galaxies."},
+ {id:"a4",name:"Event Horizon",desc:"Observe a black hole up close."},
+ {id:"a5",name:"Danger Close",desc:"Survive the danger zone of a black hole."},
+ {id:"a6",name:"Shutterbug",desc:"Capture 5 photographs."},
+ {id:"a7",name:"Archivist",desc:"Record 25 discoveries."},
+ {id:"a8",name:"Xenologist",desc:"Recover an ancient artifact."},
+ {id:"a9",name:"Signal Hunter",desc:"Decode 3 ancient transmissions."},
+ {id:"a10",name:"Void Walker",desc:"Reach the Void Heart."},
+ {id:"a11",name:"Completionist of the Dark",desc:"Decode all 6 transmissions."},
+ {id:"a12",name:"Wealth of Data",desc:"Earn 500 Research Data in total."},
+ {id:"a13",name:"Weathered",desc:"Witness 5 space-weather events."},
+ {id:"a14",name:"Long Voyage",desc:"Travel 150,000 units."}];
+const ENCY=[
+ ["Star Classes","Blue giants burn hot and brief; red dwarfs will outlive the current age of the universe. Neutron stars pack a sun's mass into a city; pulsars weaponize that spin into lighthouse beams; magnetars carry the strongest magnetic fields known. Wolf-Rayet stars are giants tearing themselves apart in stellar wind — glorious, and doomed."],
+ ["Black Holes","A black hole is not a hole and not, strictly, black: its accretion disk can outshine galaxies. The bright ring is light bent around the shadow — gravity acting as a lens. Cross the photon sphere and even light must orbit. Cross the event horizon and the word 'return' loses meaning."],
+ ["Nebulae","Nebulae are both nurseries and graveyards: emission nebulae glow where newborn stars ionize gas; supernova remnants are the expanding ashes of the massive dead. Every atom of iron in your blood was minted in such an ending."],
+ ["The Cartographers","Everything known of the vanished civilization comes from its signals: prime-pattern transmissions, structures that ignore gravity, and observatories abandoned mid-sentence. They called themselves cartographers of endings. Their final pattern points beyond the Pale Expanse, to a place no chart admits exists."],
+ ["Wormholes","A wormhole is folded spacetime with the fold held open. Natural examples should collapse instantly; the Choir Gate has been open for at least nine centuries. Someone is maintaining it. Or something is."],
+ ["Space Weather","Solar flares, pulsar bursts, magnetic storms and meteor streams are the weather of the void. Most are harmless at range. All of them are information: the universe announcing, in real time, what it is doing."]];
+
+/* ================= RENDERING ENGINE (Canvas 2D + custom 3D projection) ================= */
+const cv=$("cv"),ctx=cv.getContext("2d");
+let W=0,H=0,DPR=1;
+function applyPreset(){const p=S.settings.preset;
+  DPR=p==="LOW"?.6:p==="MEDIUM"?.8:p==="HIGH"?Math.min(devicePixelRatio||1,1.5):Math.min(devicePixelRatio||1,2);
+  resize(); $("presetNote").textContent={LOW:"reduced particles · 0.6× render scale",MEDIUM:"balanced · 0.8× render scale",HIGH:"enhanced particles · up to 1.5× scale",ULTRA:"maximum particles, glow & scale"}[p]}
+function resize(){W=innerWidth;H=innerHeight;cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener("resize",resize);
+/* glow sprites, pre-rendered per color */
+const spriteCache={};
+function glowSprite(col){if(spriteCache[col])return spriteCache[col];
+  const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");
+  const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"#ffffff");gr.addColorStop(.18,col);
+  gr.addColorStop(.5,col+"55");gr.addColorStop(1,"transparent");g.fillStyle=gr;g.fillRect(0,0,128,128);
+  spriteCache[col]=c;return c}
+function drawGlow(x,y,size,col,alpha){ctx.globalAlpha=alpha;ctx.drawImage(glowSprite(col),x-size/2,y-size/2,size,size);ctx.globalAlpha=1}
+/* starfield: fixed directions on a sphere, 3 parallax layers */
+const starLayers=[];
+(function(){const r=mulberry32(4242);const counts=[520,340,170];
+ counts.forEach((n,li)=>{const arr=[];for(let i=0;i<n;i++){const u=r()*2-1,th=r()*TAU,ph=Math.sqrt(1-u*u);
+   arr.push({x:ph*Math.cos(th),y:u,z:ph*Math.sin(th),s:r()*(li+1)*.9+.5,tw:r()*TAU,
+     col:["#ffffff","#cfe8ff","#ffe9c9","#e3d5ff"][Math.floor(r()*4)]})}starLayers.push({arr,depth:8600-li*1600})})})();
+/* particle pool */
+const PPOOL=[];for(let i=0;i<900;i++)PPOOL.push({on:false,x:0,y:0,z:0,vx:0,vy:0,vz:0,life:0,max:1,size:2,col:"#fff",drag:1});
+function spawnP(x,y,z,vx,vy,vz,life,size,col,drag){for(const p of PPOOL){if(!p.on){p.on=true;p.x=x;p.y=y;p.z=z;p.vx=vx;p.vy=vy;p.vz=vz;p.life=life;p.max=life;p.size=size;p.col=col;p.drag=drag||1;return}}}
+/* camera basis */
+const CAM={pos:V3(0,0,0),fwd:V3(0,0,1),right:V3(1,0,0),up:V3(0,1,0),focal:600};
+function setCam(pos,yaw,pitch,roll,fovDeg){CAM.pos=pos;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  CAM.fwd=V3(sy*cp,sp,cy*cp);let rx=cy,rz=-sy;CAM.right=V3(rx,0,rz);
+  CAM.up=V3(-sy*sp,cp,-cy*sp);
+  if(roll){const cr=Math.cos(roll),sr=Math.sin(roll);
+    const r2=V3(CAM.right.x*cr+CAM.up.x*sr,CAM.right.y*cr+CAM.up.y*sr,CAM.right.z*cr+CAM.up.z*sr);
+    const u2=V3(CAM.up.x*cr-CAM.right.x*sr,CAM.up.y*cr-CAM.right.y*sr,CAM.up.z*cr-CAM.right.z*sr);CAM.right=r2;CAM.up=u2}
+  CAM.focal=(H/2)/Math.tan(fovDeg*Math.PI/360)}
+function proj(p){const dx=p.x-CAM.pos.x,dy=p.y-CAM.pos.y,dz=p.z-CAM.pos.z;
+  const cx=dx*CAM.right.x+dy*CAM.right.y+dz*CAM.right.z, cyy=dx*CAM.up.x+dy*CAM.up.y+dz*CAM.up.z,
+        cz=dx*CAM.fwd.x+dy*CAM.fwd.y+dz*CAM.fwd.z;
+  if(cz<4)return null;return{x:W/2+cx/cz*CAM.focal,y:H/2-cyy/cz*CAM.focal,z:cz,s:CAM.focal/cz}}
+function angOf(o){const p=proj(o.pos);if(!p)return 999;const dx=p.x-W/2,dy=p.y-H/2;return Math.sqrt(dx*dx+dy*dy)/Math.min(W,H)}
+/* ---- object painters ---- */
+function drawStarObj(o,t){
+  const p=proj(o.pos);if(!p)return;const sys=curSys();
+  const sc=p.s*o.r*.30; if(sc<.4)return;
+  const pulsing=o.kind==="Variable Star"?(0.82+0.18*Math.sin(t*1.7)):1;
+  drawGlow(p.x,p.y,Math.min(1150,sc*7.5)*pulsing,o===sys.objects[0]?sys.starGlow:o.kind.includes("Pulsar")||o.kind==="Pulsar"?"#22d3ee":"#ffd94d",.85);
+  const g=ctx.createRadialGradient(p.x-sc*.3,p.y-sc*.3,0,p.x,p.y,sc);
+  g.addColorStop(0,"#ffffff");g.addColorStop(.55,o===sys.objects[0]?sys.starCol:"#fff7d6");g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,sc,0,TAU);ctx.fill();
+  if(o.type==="pulsar"||o.kind==="Pulsar"){ // rotating lighthouse beams
+    for(let b=0;b<2;b++){const a=t*2.4+b*Math.PI;const len=sc*11;
+      const gr=ctx.createLinearGradient(p.x,p.y,p.x+Math.cos(a)*len,p.y+Math.sin(a)*len);
+      gr.addColorStop(0,"rgba(140,240,255,.5)");gr.addColorStop(1,"transparent");
+      ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(p.x,p.y);
+      ctx.lineTo(p.x+Math.cos(a-.09)*len,p.y+Math.sin(a-.09)*len);ctx.lineTo(p.x+Math.cos(a+.09)*len,p.y+Math.sin(a+.09)*len);ctx.fill()}}
+  if(curSys().binary&&o===curSys().objects[0]){ // companion star
+    const a=t*.12,ox=Math.cos(a)*sc*3.4,oy=Math.sin(a)*sc*1.4;
+    drawGlow(p.x+ox,p.y+oy,sc*4.4,"#ffb35c",.8);
+    ctx.fillStyle="#ffe1b8";ctx.beginPath();ctx.arc(p.x+ox,p.y+oy,sc*.5,0,TAU);ctx.fill()}}
+function drawPlanet(o,t){
+  const p=proj(o.pos);if(!p)return;const sc=p.s*o.r*.50;if(sc<1.2)return;
+  const sys=curSys();const sp=proj(sys.objects[0].pos);
+  const lx=sp?(sp.x-p.x):-sc*.6,ly=sp?(sp.y-p.y):-sc*.4;const ll=Math.hypot(lx,ly)||1;
+  const hx=p.x+lx/ll*sc*.45,hy=p.y+ly/ll*sc*.45;
+  // atmosphere
+  drawGlow(p.x,p.y,sc*3.1,o.cols[1],.34);
+  const g=ctx.createRadialGradient(hx,hy,sc*.1,p.x,p.y,sc*1.02);
+  g.addColorStop(0,o.cols[2]);g.addColorStop(.45,o.cols[0]);g.addColorStop(.82,o.cols[1]);g.addColorStop(1,"rgba(2,6,16,.92)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,sc,0,TAU);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,sc,0,TAU);ctx.clip();
+  // rotating continents / bands
+  const rot=o.rot+t*o.rotSp*8;
+  ctx.globalAlpha=.34;ctx.fillStyle=o.cols[1];
+  if(o.kind==="Gas Giant"||o.kind==="Ringed Giant"||o.kind==="Storm World"){
+    for(let i=-2;i<3;i++){ctx.fillRect(p.x-sc,p.y+i*sc*.34+Math.sin(rot+i)*sc*.05,sc*2,sc*.17)}
+    if(o.storm){ctx.globalAlpha=.5;ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(p.x+sc*.3,p.y+sc*.2,sc*.22,sc*.12,0,0,TAU);ctx.fill()}
+  }else{
+    for(let i=0;i<5;i++){const bx=p.x+Math.sin(rot+i*2.3)*sc*.95,by=p.y+Math.sin(i*3.7)*sc*.55;
+      ctx.beginPath();ctx.ellipse(bx,by,sc*(.16+((i*37)%10)/38),sc*.13,0,0,TAU);ctx.fill()}
+  }
+  if(o.lava){ctx.globalAlpha=.85;ctx.fillStyle="#ff5a2a";ctx.shadowColor="#ff7a3a";ctx.shadowBlur=8;
+    for(let i=0;i<4;i++){const bx=p.x+Math.sin(rot*1.4+i*1.9)*sc*.8,by=p.y+Math.cos(i*2.6)*sc*.5;
+      ctx.beginPath();ctx.arc(bx,by,sc*.07,0,TAU);ctx.fill()}ctx.shadowBlur=0}
+  if(o.clouds){ctx.globalAlpha=.4;ctx.fillStyle="#ffffff";
+    for(let i=0;i<4;i++){const bx=p.x+Math.sin(rot*1.7+i*1.6)*sc*1.05,by=p.y+Math.sin(i*2.9+1)*sc*.6;
+      ctx.beginPath();ctx.ellipse(bx,by,sc*.3,sc*.09,0,0,TAU);ctx.fill()}}
+  // night side + city lights
+  const ng=ctx.createRadialGradient(p.x-lx/ll*sc*.4,p.y-ly/ll*sc*.4,sc*.2,p.x,p.y,sc*1.25);
+  ng.addColorStop(0,"rgba(0,0,10,0)");ng.addColorStop(1,"rgba(0,0,12,.78)");ctx.globalAlpha=1;ctx.fillStyle=ng;
+  ctx.fillRect(p.x-sc,p.y-sc,sc*2,sc*2);
+  if(o.city){ctx.fillStyle="#ffd98a";const R=mulberry32(o.id.length*13+7);
+    for(let i=0;i<26;i++){const a=R()*TAU,rr=R()*sc*.8;ctx.globalAlpha=.25+R()*.6;
+      ctx.fillRect(p.x+Math.cos(a)*rr-lx/ll*sc*.18,p.y+Math.sin(a)*rr*.8-ly/ll*sc*.18,1.6,1.6)}ctx.globalAlpha=1}
+  // polar caps
+  ctx.fillStyle="rgba(240,250,255,.75)";ctx.beginPath();ctx.ellipse(p.x,p.y-sc*.93,sc*.42,sc*.13,0,0,TAU);ctx.fill();
+  ctx.restore();
+  if(o.rings){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-.32);ctx.scale(1,.34);
+    for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(220,210,255,${.5-i*.13})`;ctx.lineWidth=sc*.09;
+      ctx.beginPath();ctx.arc(0,0,sc*(1.35+i*.22),0,TAU);ctx.stroke()}ctx.restore()}
+  // moons
+  for(let m=0;m<o.moons;m++){const a=t*(.14+m*.05)+m*2.1,md=sc*(1.7+m*.4);
+    const mx=p.x+Math.cos(a)*md,my=p.y+Math.sin(a)*md*.42;
+    ctx.fillStyle="#c9d6e2";ctx.beginPath();ctx.arc(mx,my,Math.max(1.4,sc*.1),0,TAU);ctx.fill()}}
+function drawBlackHole(o,t){
+  const p=proj(o.pos);if(!p)return;const sc=p.s*o.r*.75;if(sc<2)return;
+  const R=mulberry32(o.id.length*77);
+  // lensing: bent background star arcs
+  ctx.save();ctx.strokeStyle="rgba(190,225,255,.45)";ctx.lineWidth=1.2;
+  for(let i=0;i<22;i++){const a=R()*TAU+i,rr=sc*(1.5+R()*.8);
+    ctx.beginPath();ctx.arc(p.x,p.y,rr,a,a+.5+R()*.5);ctx.stroke()}ctx.restore();
+  // relativistic jets
+  for(const sgn of[-1,1]){const gr=ctx.createLinearGradient(p.x,p.y,p.x,p.y+sgn*sc*6);
+    gr.addColorStop(0,"rgba(150,220,255,.5)");gr.addColorStop(1,"transparent");ctx.fillStyle=gr;
+    ctx.beginPath();ctx.moveTo(p.x-sc*.12,p.y);ctx.lineTo(p.x+sc*.12,p.y);ctx.lineTo(p.x+sc*.5,p.y+sgn*sc*6);ctx.lineTo(p.x-sc*.5,p.y+sgn*sc*6);ctx.fill()}
+  drawGlow(p.x,p.y,sc*8.5,"#a78bfa",.55);drawGlow(p.x,p.y,sc*5.5,"#f59e0b",.6);
+  // accretion disk: rotating particles on tilted ellipse
+  const n=S.settings.preset==="LOW"?70:130;
+  for(let i=0;i<n;i++){const ph=(i/n)*TAU+t*(.9-((i%9)/40));const rr=sc*(1.35+((i*29)%50)/38);
+    const x=p.x+Math.cos(ph)*rr,y=p.y+Math.sin(ph)*rr*.30;
+    const hot=Math.cos(ph)>.2;ctx.fillStyle=hot?"rgba(255,230,170,.95)":"rgba(255,120,60,.8)";
+    ctx.fillRect(x,y,hot?3.2:2.2,hot?3.2:2.2)}
+  ctx.strokeStyle="rgba(255,240,200,.95)";ctx.lineWidth=2.6; // photon ring
+  ctx.beginPath();ctx.arc(p.x,p.y,sc*1.06,0,TAU);ctx.stroke();
+  ctx.fillStyle="#000";ctx.beginPath();ctx.arc(p.x,p.y,sc,0,TAU);ctx.fill();
+  ctx.strokeStyle="rgba(167,139,250,.5)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,sc*1.01,0,TAU);ctx.stroke()}
+function drawPoly(points,edges,col,fillA){
+  const pp=points.map(proj);if(pp.some(q=>!q))return;
+  if(fillA){ctx.fillStyle=col;ctx.globalAlpha=fillA;ctx.beginPath();
+    pp.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.fill();ctx.globalAlpha=1}
+  ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.beginPath();
+  edges.forEach(e=>{ctx.moveTo(pp[e[0]].x,pp[e[0]].y);ctx.lineTo(pp[e[1]].x,pp[e[1]].y)});ctx.stroke()}
+function rotPt(o,lx,ly,lz,rot){const c=Math.cos(rot),s=Math.sin(rot);
+  return V3(o.pos.x+lx*c-lz*s,o.pos.y+ly,o.pos.z+lx*s+lz*c)}
+function drawStructure(o,t){
+  const p=proj(o.pos);if(!p)return;const sc=p.s;if(sc*o.r<2)return;const u=o.r,rot=t*.15;
+  if(o.type==="derelict"){
+    const pts=[[-1,-.25,0],[1,-.25,0],[1.3,0,0],[1,.25,0],[-1,.25,0],[-1.3,0,0],[0,-.7,-.8],[0,.7,-.8],[0,0,1.4]].map(a=>rotPt(o,a[0]*u,a[1]*u,a[2]*u,rot));
+    drawPoly(pts,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,6],[4,6],[6,7],[7,3],[7,8],[8,1]],"#8fb8cc",.06);
+    drawGlow(p.x,p.y,sc*u*1.4,"#fb4d6d",.25);
+  }else if(o.type==="megastructure"){
+    const pts=[];for(let i=0;i<6;i++){const a=i/6*TAU;pts.push(rotPt(o,Math.cos(a)*u,Math.sin(a)*u*.4,Math.sin(a)*u,rot))}
+    pts.push(rotPt(o,0,-u*1.3,0,rot));pts.push(rotPt(o,0,u*1.3,0,rot));
+    drawPoly(pts,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,7],[6,0],[7,3]],"#a78bfa",.05);
+  }else if(o.type==="observatory"){
+    const pts=[[-.8,-.8,-.8],[.8,-.8,-.8],[.8,.8,-.8],[-.8,.8,-.8],[-.8,-.8,.8],[.8,-.8,.8],[.8,.8,.8],[-.8,.8,.8],[0,1.6,0]].map(a=>rotPt(o,a[0]*u,a[1]*u,a[2]*u,rot));
+    drawPoly(pts,[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7],[2,8],[3,8]],"#39d5f2",.05);
+    drawGlow(p.x,p.y-sc*u*.5,sc*u*.8,"#39d5f2",.4);
+  }else{ // ancient structure / final
+    const col=o.final?"#e9d5ff":"#c4b5fd";
+    const pts=[];for(let i=0;i<8;i++){const a=i/8*TAU;pts.push(rotPt(o,Math.cos(a)*u,0,Math.sin(a)*u,rot))}
+    pts.push(rotPt(o,0,-u*1.5,0,rot));pts.push(rotPt(o,0,u*1.5,0,rot));
+    const ed=[];for(let i=0;i<8;i++)ed.push([i,(i+1)%8],[8,i],[9,i]);
+    drawPoly(pts,ed,col,.05);drawGlow(p.x,p.y,sc*u*(o.final?3.4:2.2),"#8b5cf6",o.final?.65:.4);
+    if(o.final){ctx.strokeStyle="rgba(233,213,255,.8)";ctx.beginPath();ctx.arc(p.x,p.y,sc*u*(1.5+.1*Math.sin(t*2)),0,TAU);ctx.stroke()}}}
+function drawSimple(o,t){
+  const p=proj(o.pos);if(!p)return;const sc=p.s*o.r*.30;
+  if(o.type==="artifact"){if(sc<1)return;drawGlow(p.x,p.y,sc*5,"#fbbf24",.7);
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(t*.9);ctx.fillStyle="#ffe9a8";
+    ctx.fillRect(-sc*.5,-sc*.5,sc,sc);ctx.restore()}
+  else if(o.type==="signal"||o.type==="story"){const pl=.6+.4*Math.sin(t*4);
+    drawGlow(p.x,p.y,Math.max(26,sc*6)*pl,o.type==="story"?"#a78bfa":"#39d5f2",.8);
+    ctx.strokeStyle=o.type==="story"?"rgba(167,139,250,.8)":"rgba(57,213,242,.8)";
+    for(let i=1;i<3;i++){ctx.globalAlpha=.7-i*.25;ctx.beginPath();ctx.arc(p.x,p.y,((t*30+i*22)%66)+6,0,TAU);ctx.stroke()}ctx.globalAlpha=1}
+  else if(o.type==="anomaly"){drawGlow(p.x,p.y,Math.max(40,sc*4),"#a78bfa",.5);
+    ctx.strokeStyle="rgba(196,181,253,.7)";for(let i=0;i<3;i++){ctx.beginPath();
+      ctx.arc(p.x,p.y,Math.max(2,sc*(0.7+i*.45)+Math.sin(t*3+i)*3),0,TAU);ctx.stroke()}}
+  else if(o.type==="wormhole"){if(sc<2)return;
+    for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(103,232,249,${.85-i*.22})`;ctx.lineWidth=2.4-i*.5;
+      ctx.beginPath();ctx.arc(p.x,p.y,sc*(1+i*.24),t*(1+i*.4),t*(1+i*.4)+4.4);ctx.stroke()}
+    drawGlow(p.x,p.y,sc*3.4,"#22d3ee",.55);
+    ctx.fillStyle="rgba(2,10,20,.9)";ctx.beginPath();ctx.arc(p.x,p.y,sc*.82,0,TAU);ctx.fill()}
+  else if(o.type==="comet"){drawGlow(p.x,p.y,Math.max(18,sc*3),"#bfefff",.8);
+    const v=o.vel||V3(1,0,0);const pv=proj(V3(o.pos.x-v.x*22,o.pos.y-v.y*22,o.pos.z-v.z*22));
+    if(pv){const gr=ctx.createLinearGradient(p.x,p.y,pv.x,pv.y);gr.addColorStop(0,"rgba(160,230,255,.65)");gr.addColorStop(1,"transparent");
+      ctx.strokeStyle=gr;ctx.lineWidth=Math.max(1.5,sc*.3);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pv.x,pv.y);ctx.stroke()}}}
+let beltPts=null,beltFor=null;
+function drawBelt(o,t){const p=proj(o.pos);if(!p)return;
+  if(beltFor!==o.id){const R=mulberry32(o.id.length*331);beltPts=[];
+    for(let i=0;i<260;i++){const a=R()*TAU,rr=o.r*(0.75+R()*.5);beltPts.push({x:o.pos.x+Math.cos(a)*rr,y:o.pos.y+(R()*2-1)*46,z:o.pos.z+Math.sin(a)*rr,s:R()*2.4+.7})}beltFor=o.id}
+  ctx.fillStyle="rgba(190,180,165,.75)";
+  for(const b of beltPts){const q=proj(b);if(q&&q.z<4200){ctx.globalAlpha=clamp(1.4-q.z/4200,.15,1);ctx.fillRect(q.x,q.y,b.s,b.s)}}ctx.globalAlpha=1}
+function drawNebula(o,t){const p=proj(o.pos);if(!p)return;const base=p.s*o.r*.55*S.settings.neb;if(base<8)return;
+  const drift=Math.sin(t*.05+o.pos.x)*14;
+  ctx.globalCompositeOperation="lighter";
+  drawGlow(p.x+drift,p.y,base*2.2,o.col,.16);drawGlow(p.x-drift*.7,p.y+base*.14,base*1.5,o.col,.20);
+  drawGlow(p.x+base*.2,p.y-base*.12,base*.9,"#ffffff",.05);
+  ctx.globalCompositeOperation="source-over"}
+function drawGalaxyBackdrop(t){
+  // the host galaxy: a vast rotating spiral far behind everything
+  const g=GALAXIES[curSys().galaxy];if(!g||g.hidden&&curSys().id!=="sysVoid"){}
+  const cx=W*.74,cy=H*.26,R=Math.min(W,H)*.46,rot=t*.006+g.angle;
+  ctx.save();ctx.globalCompositeOperation="lighter";
+  const Rr=mulberry32(g.def.seed);
+  const arms=g.def.type.includes("Elliptical")?0:3;
+  const n=S.settings.preset==="LOW"?240:460;
+  for(let i=0;i<n;i++){const f=Rr();let a,rr;
+    if(arms){const arm=Math.floor(Rr()*arms);a=arm/arms*TAU+f*2.6+rot;rr=f*R}
+    else{a=Rr()*TAU;rr=Math.pow(Rr(),.6)*R*.8}
+    const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.62;
+    ctx.globalAlpha=.16*(1-f)+.04;ctx.fillStyle=Rr()<.25?g.def.neb[1]:"#cfe4ff";
+    ctx.fillRect(x,y,Rr()<.06?2.4:1.3,Rr()<.06?2.4:1.3)}
+  ctx.globalAlpha=.20;ctx.drawImage(glowSprite(g.def.neb[0]),cx-R*.5,cy-R*.3,R,R*.6);
+  ctx.restore();ctx.globalAlpha=1}
+function drawShipModel(t,thrust){
+  // stylized 3D ship drawn with the same projection (external cameras)
+  const f=CAM.fwd;const sp=V3(S.pos.x-f.x*0,S.pos.y,S.pos.z); // ship at player pos
+  const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+  const L=(lx,ly,lz)=>{const wx=lx*cy-lz*sy,wz=lx*sy+lz*cy;return V3(S.pos.x+wx,S.pos.y+ly,S.pos.z+wz)};
+  const hull=[[0,0,26],[7,2,-6],[4,5,-16],[-4,5,-16],[-7,2,-6],[0,-3,-10]];
+  const edges=[[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[2,3],[3,4],[4,5],[5,1],[1,5],[2,5]];
+  drawPoly(hull.map(a=>L(a[0],a[1],a[2])),edges,"#9fd8ef",.16);
+  // wings + engines
+  const w1=[L(-4,0,-8),L(-26,-2,-20),L(-8,-1,-22)],w2=[L(4,0,-8),L(26,-2,-20),L(8,-1,-22)];
+  drawPoly(w1,[[0,1],[1,2],[2,0]],"#7dd3fc",.22);drawPoly(w2,[[0,1],[1,2],[2,0]],"#7dd3fc",.22);
+  for(const sx of[-1,1]){const ep=proj(L(sx*17,-1.5,-21));if(ep)drawGlow(ep.x,ep.y,26+thrust*46+Math.sin(t*31)*4,"#39d5f2",.9)}
+  const cp=proj(L(0,3.4,6));if(cp)drawGlow(cp.x,cp.y,16,"#bfefff",.8)}
+
+/* ================= UI FEEDBACK ================= */
+function toast(title,sub,cls){const box=$("toasts");
+  if(cls==="cam")box.querySelectorAll(".toast.cam").forEach(e=>e.remove());
+  while(box.children.length>=4)box.firstChild.remove();
+  const d=document.createElement("div");d.className="toast "+(cls||"");
+  d.innerHTML="<b>"+title+"</b>"+(sub?"<small>"+sub+"</small>":"");
+  box.appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition="opacity .5s"},4200);
+  setTimeout(()=>d.remove(),4800)}
+const AURA={queue:[],busy:false,
+ say(txt){this.queue.push(txt);this.pump()},
+ pump(){if(this.busy||!this.queue.length)return;this.busy=true;const txt=this.queue.shift();
+   const el=$("auraMsg");let i=0;el.textContent="";
+   const iv=setInterval(()=>{el.textContent=txt.slice(0,++i);
+     if(i>=txt.length){clearInterval(iv);this.busy=false;setTimeout(()=>this.pump(),650)}},13);
+   if(S.commsOn)AU.chirp()},
+ line(txt){if(!S.commsOn)return;const c=$("commsMini");const d=document.createElement("div");d.textContent="▸ "+txt;c.prepend(d);
+   while(c.children.length>3)c.lastChild.remove()}};
+const AURA_AMBIENT=["The starfield density here is exquisite. No chart does it justice.","I have been counting background galaxies. I stopped at four hundred thousand. It felt like showing off.",
+ "Commander, the reactor hum is in B-flat today. The ship is content.","Somewhere behind us, a star is being born. Somewhere ahead, one is ending. We fly between birthdays and funerals.",
+ "I archived a photograph of this region in case the universe changes its mind about it."];
+function banner(t1,t2){$("eb1").textContent=t1;$("eb2").textContent=t2;$("eventBanner").style.opacity="1";
+  setTimeout(()=>$("eventBanner").style.opacity="0",3600)}
+/* ================= DISCOVERY / SCAN ================= */
+const REWARDS={star:{res:22,iso:2},planet:{res:18,iso:3},nebula:{res:26,iso:9},blackhole:{res:45,iso:10},pulsar:{res:34,iso:8},
+ derelict:{res:30,iso:6},artifact:{res:40,iso:12},signal:{res:38,iso:6},story:{res:55,iso:10},structure:{res:48,iso:12},
+ comet:{res:16,iso:4},belt:{res:20,iso:11},megastructure:{res:44,iso:10},anomaly:{res:36,iso:8},observatory:{res:33,iso:7},wormhole:{res:30,iso:5}};
+function nearestObject(maxD){let best=null,bd=maxD||1e9;
+  for(const o of curSys().objects){let d=dist3(S.pos,o.pos);if(o.type==="belt")d=Math.max(0,d-600);
+    if(d<bd){bd=d;best=o}}return{obj:best,d:bd}}
+function tryScan(){if(S.mode!=="play"||S.scanT>0||S.warp)return;
+  if(!S.scanOn){AURA.say("Scanner array is switched off at the dash, Commander. Flip the SCANNER switch to bring it back online.");return}
+  const{obj,d}=nearestObject(stats().scanRange);
+  if(!obj){AURA.say("Nothing within scanner range, Commander. Move closer to a celestial object.");return}
+  if(obj.scanned&&!(obj.type==="story"&&obj.storyIndex===S.story)){AURA.say(obj.name+" is already in our archive. The Dawn remembers everything once.");return}
+  S.scanT=stats().scanTime;S.scanObj=obj;AU.ping()}
+function completeScan(o){o.scanned=true;const st=stats();const rw=REWARDS[o.type]||{res:15,iso:3};
+  const res=Math.round(rw.res*st.yieldMul),iso=Math.round(rw.iso*st.yieldMul);
+  S.res+=res;S.iso+=iso;S.stats.scans++;S.totalRes=(S.totalRes||0)+res;
+  S.discoveries[o.id]={obj:o,res,iso,when:S.stardate};S.discOrder.unshift(o.id);
+  const desc=describe(o);
+  toast("✦ DISCOVERY — "+o.name.toUpperCase(),o.kind+" · +"+res+" Research · +"+iso+" Isotopes","violet");
+  AURA.line("Scanned: "+o.name);addXP(26);
+  if(o.final){S.storyDone=true;achieve("a10");
+    $("endingText").textContent="Beneath the structure's silent geometry, a single chamber holds a star map — complete, perfect, and finished. The Cartographers did not vanish. They completed their work, and left the heart beating so that whoever came next would know: the map can be finished. The universe can be known. AURA has recorded everything. The expedition continues — but its oldest question has been answered.";
+    setTimeout(()=>{$("endingBanner").classList.add("open");S.paused=true},900);
+    AURA.say("Commander… it is a heart. They built a heart for the universe, and left it beating for us. I am recording everything. I am… grateful.")}
+  else if(o.type==="story"){storyUnlock(o)}
+  else if(o.type==="artifact"){S.art++;AURA.say("Artifact secured in the vault. It is humming in a key I do not recognize. I have decided to find that charming.")}
+  else if(o.type==="blackhole"){achieve("a4");AURA.say("Black hole catalogued. Its shadow is the darkest thing we have ever measured — and the disk around it, the brightest.")}
+  else if(o.type==="derelict"){AURA.say("Flight recorder recovered. I have flagged the final transmission for your archive. It is… unsettling.")}
+  else if(o.type==="wormhole"){AURA.say("Wormhole charted. Transit is as simple as flying through the ring — the physics does the rest, loudly.")}
+  else AURA.say("Catalogued: "+o.kind.toLowerCase()+" — "+o.name+". "+(o.type==="planet"?"Surface map archived.":o.type==="nebula"?"Isotope siphon deployed.":"A beautiful entry for the archive."));
+  missionProgress(o);checkAch();saveGame(true)}
+function storyUnlock(o){const idx=o.storyIndex;
+  if(idx===S.story){S.story++;
+    $("storySub").textContent="ANCIENT TRANSMISSION "+["I","II","III","IV","V","VI"][idx]+" OF VI — DECODED BY AURA";
+    $("storyText").textContent=TRANSMISSIONS[idx];
+    openOv("storyModal");S.paused=true;
+    AURA.say("That was not background noise, Commander. That was a voice, older than this galaxy's current shape. I have decoded it.");
+    if(S.story>=3)achieve("a9");if(S.story>=6){achieve("a11");
+      GALAXIES[5].hidden=false;S.voidRevealed=true;
+      setTimeout(()=>{toast("⌁ COORDINATES RECEIVED — THE VOID HEART","A sixth galaxy has appeared on the navigation chart. It was always there. We simply could not see it before.","gold");
+        AURA.say("Commander… a new region just resolved on the chart. The Void Heart. The Cartographers' final marker. When you are ready — I am with you.")},1200)}
+  }else if(idx>S.story){o.scanned=false;AURA.say("This signal is out of sequence — the pattern wants them decoded in order. Transmission "+["I","II","III","IV","V","VI"][S.story]+" is still waiting for us. I have left this source un-decoded so we can return to it.")}
+  else AURA.say("A familiar echo. We have already decoded this voice.");
+  missionProgress(o);checkAch()}
+function achieve(id){if(S.achievements[id])return;S.achievements[id]=true;
+  const a=ACHIEVEMENTS.find(x=>x.id===id);if(!a)return;
+  toast("🏆 ACHIEVEMENT — "+a.name.toUpperCase(),a.desc,"gold");AU.beep(1180,.25,"triangle",.07,300)}
+function checkAch(){if(S.stats.scans>=1)achieve("a1");
+  if(Object.keys(S.visited).length>=5)achieve("a2");
+  if(Object.keys(S.galVisited).length>=3)achieve("a3");
+  if(S.photos.length>=5)achieve("a6");if(S.discOrder.length>=25)achieve("a7");
+  if(S.art>=1)achieve("a8");if((S.totalRes||0)>=500)achieve("a12");
+  if(S.eventsSeen>=5)achieve("a13");if(S.distTravelled>=150000)achieve("a14");
+  if(S.sysId==="sysVoid")achieve("a10")}
+/* ================= MISSIONS ================= */
+function missionVal(m){switch(m.type){
+  case "scans":return S.stats.scans; case "bh":return Math.floor(S.bhTime);
+  case "story":return S.story; case "photos":return S.stats.photos;
+  case "systems":return Object.keys(S.visited).length; case "isohold":return Math.floor(S.iso);
+  case "starclass":return S.discOrder.filter(id=>{const d=S.discoveries[id];return d&&d.obj.type==="star"&&m.classes.includes(d.obj.kind)}).length;
+  case "objtype":return S.discOrder.filter(id=>{const d=S.discoveries[id];return d&&m.otypes.includes(d.obj.type)}).length}return 0}
+function missionProgress(){for(const m of MISSIONS){const st=S.missions[m.id];
+  if(st==="active"&&missionVal(m)>=m.goal){S.missions[m.id]="done";S.res+=m.res;S.iso+=m.iso;
+    toast("◆ CONTRACT COMPLETE — "+m.name.toUpperCase(), "+"+m.res+" Research · +"+m.iso+" Isotopes","gold");
+    AURA.say("Contract fulfilled: "+m.name+". The Initiative sends its regards, and its funding.");AU.chirp();addXP(40)}}
+  refreshObjective()}
+function refreshObjective(){const act=MISSIONS.find(m=>S.missions[m.id]==="active");
+  if(act){$("objName").textContent=act.name;$("objProg").textContent=act.desc+" — "+Math.min(missionVal(act),act.goal)+"/"+act.goal}
+  else if(!S.storyDone){$("objName").textContent="Follow the Ancient Signal";$("objProg").textContent="Decode transmissions: "+S.story+"/6 — scan Ancient Signal Sources"}
+  else{$("objName").textContent="Free Exploration";$("objProg").textContent="The universe is yours, Commander"}}
+/* ================= TRAVEL ================= */
+function fuelCostTo(sys){const cs=curSys();const g1=GALAXIES[cs.galaxy].def.seed!==GALAXIES[sys.galaxy].def.seed;
+  const d=Math.hypot(sys.gx-cs.gx,sys.gy-cs.gy);return Math.round((6+d/260+(sys.galaxy!==cs.galaxy?16:0))*stats().fuelEff*10)/10}
+function startJump(targetSysId){if(S.warp)return;const ts=findSystem(targetSysId);if(!ts)return;
+  if(ts.id===S.sysId){AURA.say("We are already in "+ts.name+", Commander.");return}
+  const cost=fuelCostTo(ts);
+  if(S.fuel<cost){AURA.say("Insufficient fuel for that jump. We need "+cost+" units; the tanks hold "+Math.floor(S.fuel)+". Scan nebulae and belts to siphon reserves.");return}
+  S.fuel-=cost;S.warp={kind:"jump",t:0,dur:3.4,to:ts.id};AU.warpSweep();
+  AURA.say("Hyperspace jump plotted to "+ts.name+". Hold onto something conceptual.")}
+function startWarpTo(obj){if(S.warp||!obj)return;const d=dist3(S.pos,obj.pos);
+  if(d<400){AURA.say("We are practically on top of it, Commander. Thrusters will do.");return}
+  const cost=Math.max(1,Math.round(d/900*stats().fuelEff*10)/10);
+  if(S.fuel<cost){AURA.say("Not enough fuel to warp there. Cruise on thrusters, or jump elsewhere.");return}
+  S.fuel-=cost;S.warp={kind:"warp",t:0,dur:2.2,toObj:obj.id,from:V3(S.pos.x,S.pos.y,S.pos.z)};AU.warpSweep();
+  AURA.say("Warping to "+obj.name+".")}
+function arriveSystem(sysId,viaWorm){const sys=findSystem(sysId);S.sysId=sysId;
+  S.pos=V3(-2400,260,2400);S.vel=V3(0,0,0);S.yaw=2.35;S.pitch=-.02;
+  const first=!S.visited[sysId];S.visited[sysId]=true;S.galVisited[sys.galaxy]=true;S.stats.systems=Object.keys(S.visited).length;
+  const g=GALAXIES[sys.galaxy];
+  document.documentElement.style.setProperty("--tint1",g.def.amb+"2e");document.documentElement.style.setProperty("--tint2",g.def.neb[1]+"30");
+  banner(sys.name.toUpperCase(),g.def.name+" · "+g.def.type);
+  AURA.say(first?("Arriving in "+sys.name+" — "+g.def.name+". "+g.def.desc):("Welcome back to "+sys.name+", Commander."));
+  toast((viaWorm?"WORMHOLE TRANSIT":"ARRIVED")+" — "+sys.name,g.def.name+" · "+sys.starClass+" system · Fuel "+Math.floor(S.fuel)+"%");
+  S.stats.jumps++;missionProgress();checkAch();saveGame(true)}
+function emergencyJump(){const sys=curSys();const others=GALAXIES[sys.galaxy].systems.filter(s=>s.id!==sys.id);
+  const dest=others[Math.floor(Math.random()*others.length)];
+  S.hull=Math.max(8,S.hull-9);S.shield=0;flashDamage();
+  AURA.say("EMERGENCY JUMP. The singularity nearly kept us, Commander. Hull strained, shields gone — but we are out. Please… do not do that again.");
+  AU.alarm();arriveSystem(dest.id)}
+function flashDamage(){const d=$("dmgflash");d.style.opacity="1";setTimeout(()=>d.style.opacity="0",260)}
+/* ================= SPACE WEATHER EVENTS ================= */
+const EVENTS=[
+ {id:"flare",name:"SOLAR FLARE",sub:"CORONAL MASS EJECTION DETECTED",fn(){S.energy=Math.min(100,S.energy+22);
+   AURA.say("Solar flare from the primary. I have angled the collectors — free energy, courtesy of the star. Mind the static.")}},
+ {id:"meteor",name:"METEOR SHOWER",sub:"DEBRIS STREAM CROSSING OUR PATH",dur:20,fn(){S.meteorT=20;
+   AURA.say("Meteor shower ahead. Harmless at this density — and honestly, Commander, rather lovely.")}},
+ {id:"pulsar",name:"PULSAR BURST",sub:"COHERENT EMISSION SPIKE",fn(){const g=Math.round(14*stats().yieldMul);S.res+=g;
+   AURA.say("A pulsar burst just washed over the hull. I converted the spike into "+g+" research data. The universe is generous today.")}},
+ {id:"supernova",name:"DISTANT SUPERNOVA",sub:"A STAR ENDS, 40,000 LIGHT-YEARS AWAY",fn(){S.novaT=5;
+   AURA.say("Telemetry: a star has just ended, very far away. Its light will reach our home worlds in forty thousand years. We saw it first. I find that… moving.")}},
+ {id:"storm",name:"MAGNETIC STORM",sub:"SHIELD INTEGRITY FLUCTUATING",fn(){S.shield=Math.max(10,S.shield-14);
+   AURA.say("Magnetic storm. Shields are absorbing the worst of it. Instruments will settle shortly.")}},
+ {id:"comet",name:"COMET CROSSING",sub:"AN ANCIENT TRAVELLER PASSES",fn(){
+   const o={id:"evtComet"+Date.now(),type:"comet",kind:"Long-Period Comet",name:"Comet Vesper",pos:V3(S.pos.x-2600,300,S.pos.z-800),r:20,vel:V3(60,2,10),scanned:false,sysId:S.sysId,ephemeral:true};
+   curSys().objects.push(o);AURA.say("A comet is crossing our bow — Vesper, uncharted until this moment. Scan it before it leaves, if you wish.")}},
+ {id:"distress",name:"DISTRESS SIGNAL",sub:"FAINT MAYDAY ON AN OLD CHANNEL",fn(){const sys=curSys();
+   const d=sys.objects.find(o=>o.type==="derelict");
+   if(d){S.targetObj=d.id;AURA.say("Distress signal — automated, centuries old, from "+d.name+". I have marked it as your target. Someone should finally answer.")}
+   else AURA.say("A distress echo from long ago. Nothing remains to answer, Commander. I have logged it for the families.")}}];
+let eventTimer=55;
+function fireEvent(){const e=EVENTS[Math.floor(Math.random()*EVENTS.length)];
+  banner(e.name,e.sub);e.fn();S.eventsSeen++;checkAch();AU.beep(740,.3,"sine",.05)}
+/* ================= SAVE / LOAD ================= */
+function saveGame(quiet){try{const data={sysId:S.sysId,pos:S.pos,yaw:S.yaw,fuel:S.fuel,energy:S.energy,hull:S.hull,shield:S.shield,
+  res:S.res,iso:S.iso,art:S.art,xp:S.xp,level:S.level,upgrades:S.upgrades,missions:S.missions,story:S.story,
+  discoveries:Object.keys(S.discoveries),discOrder:S.discOrder,visited:S.visited,galVisited:S.galVisited,
+  achievements:S.achievements,stats:S.stats,settings:S.settings,photos:S.photos.map(p=>({src:p.src,cap:p.cap})),
+  voidRevealed:S.voidRevealed,totalRes:S.totalRes,bhTime:S.bhTime,eventsSeen:S.eventsSeen,distTravelled:S.distTravelled,storyDone:S.storyDone};
+  localStorage.setItem("btv_save_v1",JSON.stringify(data));if(!quiet)toast("EXPEDITION SAVED","Progress written to ship's memory core.")}catch(e){}}
+function loadSave(){try{const raw=localStorage.getItem("btv_save_v1");if(!raw)return false;const d=JSON.parse(raw);
+  S.sysId=d.sysId;S.pos=d.pos;S.yaw=d.yaw;S.fuel=d.fuel;S.energy=d.energy;S.hull=d.hull;S.shield=d.shield;
+  S.res=d.res;S.iso=d.iso;S.art=d.art;S.xp=d.xp;S.level=d.level;S.upgrades=d.upgrades||{};S.missions=d.missions||{};
+  S.story=d.story||0;S.discOrder=d.discOrder||[];S.visited=d.visited||{};S.galVisited=d.galVisited||{};
+  S.achievements=d.achievements||{};S.stats=d.stats||S.stats;Object.assign(S.settings,d.settings||{});
+  S.photos=(d.photos||[]);S.voidRevealed=d.voidRevealed;if(S.voidRevealed)GALAXIES[5].hidden=false;
+  S.totalRes=d.totalRes||0;S.bhTime=d.bhTime||0;S.eventsSeen=d.eventsSeen||0;S.distTravelled=d.distTravelled||0;S.storyDone=d.storyDone;
+  S.discoveries={};for(const id of(d.discoveries||[])){for(const g of GALAXIES)for(const s of g.systems){const o=s.objects.find(x=>x.id===id);
+    if(o){o.scanned=true;S.discoveries[id]={obj:o,res:0,iso:0,when:0}}}}
+  if((d.discOrder||[]).includes("welcome"))S.discoveries["welcome"]={obj:{id:"objWelcome",name:"ISV Meridian Dawn — Departure Log",kind:"SHIP LOG",type:"log"},res:0,iso:0,when:0};
+  S.discOrder=(d.discOrder||[]).filter(id=>S.discoveries[id]);
+  return true}catch(e){return false}}
+function hasSave(){try{return !!localStorage.getItem("btv_save_v1")}catch(e){return false}}
+
+/* ================= PANELS & OVERLAYS ================= */
+function openOv(id){$(id).classList.add("open");if(id!=="storyModal")S.paused=true;AU.blip();
+  if(id==="mapOv")drawMap();if(id==="boardOv")renderBoard();if(id==="labOv")renderLab();
+  if(id==="archOv")renderArchive("log");if(id==="hangarOv")renderHangar()}
+function closeOv(id){$(id).classList.remove("open");
+  if(!document.querySelector(".overlay.open"))S.paused=false}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeOv(b.dataset.close)));
+let archTab="log";
+document.querySelectorAll("[data-archtab]").forEach(b=>b.addEventListener("click",()=>renderArchive(b.dataset.archtab)));
+function renderBoard(){$("boardList").innerHTML=MISSIONS.map(m=>{const st=S.missions[m.id]||"avail";
+  const val=Math.min(missionVal(m),m.goal);
+  return `<div class="card"><h3>${m.name} ${st==="done"?'<span class="pill green">COMPLETE</span>':st==="active"?'<span class="pill gold">ACTIVE '+val+"/"+m.goal+"</span>":'<span class="pill">AVAILABLE</span>'}</h3>
+  <p>${m.desc}</p><div class="meta">REWARD · +${m.res} RESEARCH · +${m.iso} ISOTOPES</div>
+  ${st==="active"?`<div class="progress"><i style="width:${val/m.goal*100}%"></i></div>`:""}
+  ${st==="avail"?`<div class="rowBtns"><button class="sbtn" onclick="acceptMission('${m.id}')">Accept Contract</button></div>`:""}</div>`}).join("")}
+function acceptMission(id){S.missions[id]="active";AU.blip();renderBoard();refreshObjective();
+  AURA.say("Contract accepted: "+MISSIONS.find(m=>m.id===id).name+". I will track our progress.")}
+function renderLab(){$("labSub").textContent="RESEARCH ⬡ "+fmt(S.res)+" · ISOTOPES ◆ "+fmt(S.iso)+" · EVERY UPGRADE GRANTS A REAL CAPABILITY";
+  $("labList").innerHTML=UPGRADES.map(u=>{const owned=S.upgrades[u.id];
+  const locked=u.req&&!S.upgrades[u.req];const afford=S.res>=u.cost.res&&S.iso>=u.cost.iso;
+  return `<div class="card"><span class="pill violet">${u.branch}</span>${owned?'<span class="pill green">INSTALLED</span>':locked?'<span class="pill grey">LOCKED</span>':""}
+  <h3 style="margin-top:6px">${u.name}</h3><p>${u.desc}</p>
+  <div class="meta">COST · ⬡ ${u.cost.res} RESEARCH · ◆ ${u.cost.iso} ISOTOPES${u.req?" · REQUIRES "+UPGRADES.find(x=>x.id===u.req).name:""}</div>
+  ${!owned&&!locked?`<div class="rowBtns"><button class="sbtn ${afford?"gold":""}" ${afford?"":"disabled"} onclick="buyUpgrade('${u.id}')">Install Upgrade</button></div>`:""}</div>`}).join("")}
+function buyUpgrade(id){const u=UPGRADES.find(x=>x.id===id);if(S.res<u.cost.res||S.iso<u.cost.iso)return;
+  S.res-=u.cost.res;S.iso-=u.cost.iso;S.upgrades[id]=true;AU.chirp();
+  if(id==="shd1"||id==="shd2")S.shield=stats().shieldMax;if(id==="hul1")S.hull=stats().hullMax;
+  toast("⚙ UPGRADE INSTALLED — "+u.name.toUpperCase(),u.desc,"gold");AURA.say("Installed: "+u.name+". You will feel the difference, Commander.");
+  renderLab();saveGame(true)}
+function renderArchive(tab){archTab=tab;const b=$("archBody");
+  $("archSub").textContent="DISCOVERIES "+S.discOrder.length+" · SYSTEMS VISITED "+Object.keys(S.visited).length+" · PHOTOS "+S.photos.length+" · ACHIEVEMENTS "+Object.keys(S.achievements).length+"/"+ACHIEVEMENTS.length;
+  if(tab==="log"){b.innerHTML=S.discOrder.length?S.discOrder.map(id=>{const d=S.discoveries[id];const o=d.obj;
+    return `<div class="logItem"><span class="lt">${o.kind.toUpperCase()}</span> <b>${o.name}</b><p>${describe(o)}</p></div>`}).join("")
+    :'<p style="color:var(--dim)">No discoveries yet. Fly to an object and press E to scan it — the universe is waiting to be written down.</p>'}
+  else if(tab==="photos"){b.innerHTML=S.photos.length?`<div class="thumbGrid">${S.photos.map(p=>`<figure><img src="${p.src}"><figcaption>${p.cap}</figcaption></figure>`).join("")}</div>`
+    :'<p style="color:var(--dim)">No photographs yet. Press P anywhere beautiful.</p>'}
+  else if(tab==="ach"){b.innerHTML=ACHIEVEMENTS.map(a=>`<div class="logItem"><b>${S.achievements[a.id]?"🏆 ":"— "}${a.name}</b><p>${a.desc}</p></div>`).join("")}
+  else if(tab==="story"){let h='<div class="logItem"><b>The Cartographers — Civilization Timeline</b><p>A civilization that mapped endings, then stayed behind to build a heart in the dark. Their transmissions, in the order the pattern demands:</p></div>';
+    for(let i=0;i<6;i++)h+=`<div class="logItem"><span class="lt">TRANSMISSION ${["I","II","III","IV","V","VI"][i]}</span><p>${S.story>i?TRANSMISSIONS[i]:"<i style='color:var(--dim2)'>Not yet decoded. Scan Ancient Signal Source "+["I","II","III","IV","V","VI"][i]+" — signal sources glow violet in the dark.</i>"}</p></div>`;
+    if(S.voidRevealed)h+='<div class="logItem"><span class="lt">FINAL MARKER</span><p>The Void Heart has resolved on the navigation chart (Galaxy Map). The door is open.</p></div>';
+    b.innerHTML=h}
+  else{b.innerHTML=ENCY.map(e=>`<div class="logItem"><b>${e[0]}</b><p>${e[1]}</p></div>`).join("")}}
+function renderHangar(){const st=stats();
+  $("hangarBody").innerHTML=`
+  <table class="kv">
+  <tr><td>VESSEL</td><td>ISV Meridian Dawn — long-range survey frigate</td></tr>
+  <tr><td>MAX VELOCITY</td><td>${st.maxSpeed} u/s · THRUST ${st.accel}</td></tr>
+  <tr><td>SCAN RANGE</td><td>${st.scanRange} u · SHIELD CAP ${st.shieldMax} · HULL CAP ${st.hullMax}</td></tr>
+  <tr><td>UPGRADES INSTALLED</td><td>${Object.keys(S.upgrades).length} / ${UPGRADES.length} — manage in Research Lab [L]</td></tr>
+  <tr><td>EXPLORATION LEVEL</td><td>${S.level} · XP ${Math.floor(S.xp)} / ${S.level*120}</td></tr></table>
+  <h3 style="margin:14px 0 4px;font-size:12px;letter-spacing:.2em;color:var(--cy)">COCKPIT THEME</h3>
+  <div class="rowBtns">${["void","violet","emerald"].map(t=>`<button class="sbtn" onclick="setTheme('${t}')">${t==="void"?"Void Cyan":t==="violet"?"Violet Nebula":"Emerald Drift"}</button>`).join("")}</div>
+  <h3 style="margin:14px 0 4px;font-size:12px;letter-spacing:.2em;color:var(--cy)">INTERIOR LIGHT</h3>
+  <div class="rowBtns">${[["#39d5f2","Expedition Cyan"],["#a78bfa","Cartographer Violet"],["#34d399","Verdant"],["#fbbf24","Relic Amber"]].map(c=>`<button class="sbtn" onclick="setLight('${c[0]}')">${c[1]}</button>`).join("")}</div>
+  <p style="font-size:11.5px;color:var(--dim);margin-top:12px">Exterior running lights and engine glow follow the interior light choice — watch them change in External Chase camera [3].</p>`}
+function setTheme(t){S.settings.theme=t;const r=document.documentElement.style;
+  if(t==="void"){r.setProperty("--accent","#39d5f2");r.setProperty("--line","rgba(57,213,242,.35)")}
+  if(t==="violet"){r.setProperty("--accent","#a78bfa");r.setProperty("--line","rgba(167,139,250,.4)")}
+  if(t==="emerald"){r.setProperty("--accent","#34d399");r.setProperty("--line","rgba(52,211,153,.35)")}AU.blip()}
+function setLight(c){S.settings.light=c;$("plL").style.background=c;$("plL").style.boxShadow="0 0 14px "+c;
+  $("plR").style.background=c;$("plR").style.boxShadow="0 0 14px "+c;AU.blip()}
+/* ---- Galaxy Map ---- */
+let mapLevel=0,mapGalaxy=0,mapZoom=1,mapSysSel=null;
+function drawMap(){const mc=$("mapCv"),g=mc.getContext("2d");const sys=curSys();
+  if(mapLevel===0){const gal=GALAXIES[mapGalaxy];const R=mulberry32(gal.def.seed+5);
+    g.fillStyle="#040b18";g.fillRect(0,0,640,520);
+    // galaxy spiral backdrop
+    for(let i=0;i<700;i++){const f=R();const arm=Math.floor(R()*3);const a=arm/3*TAU+f*2.6+gal.angle;
+      const rr=f*235;g.fillStyle=R()<.3?gal.def.neb[0]:"#9fc6ee";g.globalAlpha=.5*(1-f)+.12;
+      g.fillRect(320+Math.cos(a)*rr,260+Math.sin(a)*rr*.8,1.6,1.6)}g.globalAlpha=1;
+    for(const s of gal.systems){const x=320+s.gx/2600*235,y=260+s.gy/2600*190;
+      const cur=s.id===S.sysId,tgt=S.targetSys===s.id;
+      g.fillStyle=cur?"#fff":tgt?"#fbbf24":s.visited?"#6ee7ff":"#54708c";
+      g.beginPath();g.arc(x,y,cur?6:4.4,0,TAU);g.fill();
+      g.strokeStyle=cur?"#39d5f2":tgt?"#fbbf24":"rgba(120,180,220,.25)";g.beginPath();g.arc(x,y,cur?11:8,0,TAU);g.stroke();
+      g.fillStyle=s.visited?"#eaf7ff":"#9dc0da";g.font="bold 12.5px Consolas";g.fillText(s.name+(s.visited?"":" · ?"),x+12,y+3)}
+    // route line to target
+    if(S.targetSys&&S.targetSys!==S.sysId){const t=findSystem(S.targetSys);
+      if(t.galaxy===mapGalaxy){g.strokeStyle="rgba(251,191,36,.55)";g.setLineDash([5,5]);g.beginPath();
+        g.moveTo(320+sys.gx/2600*235,260+sys.gy/2600*190);g.lineTo(320+t.gx/2600*235,260+t.gy/2600*190);g.stroke();g.setLineDash([])}}
+    const disc=GALAXIES.reduce((n,gg)=>n+gg.systems.reduce((m,s)=>m+s.objects.filter(o=>o.scanned).length,0),0);
+    const tot=GALAXIES.reduce((n,gg)=>n+gg.systems.reduce((m,s)=>m+s.objects.length,0),0);
+    $("mapSide").innerHTML=`<h3 style="color:#fff;letter-spacing:.1em">${gal.def.name}</h3>
+    <p style="color:var(--dim);line-height:1.6;margin:6px 0">${gal.def.type}<br>${gal.def.desc}</p>
+    <div class="rowBtns">${GALAXIES.map((gg,i)=>gg.hidden?"":`<button class="sbtn ${i===mapGalaxy?"gold":""}" onclick="mapGalaxy=${i};drawMap()">${gg.def.name}</button>`).join("")}</div>
+    <table class="kv" style="margin-top:10px">
+    <tr><td>CURRENT SYSTEM</td><td>${sys.name}</td></tr>
+    <tr><td>DISCOVERIES</td><td>${disc} / ${tot} objects catalogued</td></tr>
+    <tr><td>SYSTEMS VISITED</td><td>${Object.keys(S.visited).length} / ${GALAXIES.reduce((n,gg)=>n+(gg.hidden?0:gg.systems.length),0)}</td></tr>
+    <tr><td>FUEL</td><td>${Math.floor(S.fuel)} units</td></tr></table>
+    <p style="color:var(--dim2);font-size:11px;margin-top:10px;line-height:1.6">Click a system for its dossier and jump cost. Press <b style="color:var(--cy)">J</b> or the jump button to engage hyperspace. Wheel zooms into the system chart.</p>`}
+  else{ // system view
+    const s=findSystem(mapSysSel||S.sysId);g.fillStyle="#040b18";g.fillRect(0,0,640,520);
+    g.strokeStyle="rgba(57,213,242,.14)";for(let r=80;r<520;r+=110){g.beginPath();g.arc(320,260,r,0,TAU);g.stroke()}
+    for(const o of s.objects){if(o.type==="nebula"||o.type==="belt")continue;
+      const x=320+o.pos.x/5200*460*mapZoom,y=260+o.pos.z/5200*360*mapZoom;
+      g.fillStyle=o.scanned?"#34d399":o.type==="blackhole"?"#a78bfa":o.type==="story"?"#c4b5fd":"#6ee7ff";
+      g.beginPath();g.arc(x,y,o.type==="star"?8:5,0,TAU);g.fill();
+      g.fillStyle="#cfe9f8";g.font="12px Consolas";g.fillText(o.name,x+8,y+3)}
+    const px=320+S.pos.x/5200*460*mapZoom,py=260+S.pos.z/5200*360*mapZoom;
+    g.fillStyle="#fff";g.beginPath();g.arc(px,py,4,0,TAU);g.fill();g.strokeStyle="#fbbf24";g.beginPath();g.arc(px,py,8,0,TAU);g.stroke();
+    $("mapSide").innerHTML=`<h3 style="color:#fff;letter-spacing:.1em">${s.name} — SYSTEM CHART</h3>
+    <p style="color:var(--dim);line-height:1.6;margin:6px 0">${s.starClass} primary · ${s.objects.length} charted objects. Green = catalogued.</p>
+    <div class="rowBtns"><button class="sbtn" onclick="mapLevel=0;drawMap()">← Galaxy View</button></div>
+    <p style="color:var(--dim2);font-size:11px;margin-top:10px;line-height:1.6">Close the map and fly: your targeted object is tracked in the HUD. Press <b style="color:var(--cy)">F</b> to warp to a targeted object.</p>`}}
+$("mapCv").addEventListener("click",e=>{const r=$("mapCv").getBoundingClientRect();
+  const mx=(e.clientX-r.left)*(640/r.width),my=(e.clientY-r.top)*(520/r.height);
+  if(mapLevel===0){const gal=GALAXIES[mapGalaxy];
+    for(const s of gal.systems){const x=320+s.gx/2600*235,y=260+s.gy/2600*190;
+      if(Math.hypot(mx-x,my-y)<16){S.targetSys=s.id;mapSysSel=s.id;AU.blip();
+        const cost=fuelCostTo(s);
+        $("mapSide").innerHTML=`<h3 style="color:#fff">${s.name}</h3>
+        <p style="color:var(--dim);line-height:1.65;margin:6px 0">${s.starClass} system · ${gal.def.name}<br>${s.objects.length} charted objects · ${s.visited?"VISITED":"UNEXPLORED"}<br>
+        Jump distance: ${(Math.hypot(s.gx-curSys().gx,s.gy-curSys().gy)/38).toFixed(1)} ly · ETA: one hyperspace burn<br>
+        <b style="color:var(--am)">Fuel cost: ${cost} units</b> (tanks: ${Math.floor(S.fuel)})</p>
+        <div class="rowBtns"><button class="sbtn gold" onclick="closeOv('mapOv');startJump('${s.id}')">⟫ Hyperspace Jump [J]</button>
+        <button class="sbtn" onclick="mapLevel=1;drawMap()">System Chart →</button></div>
+        ${s.objects.filter(o=>!o.scanned).slice(0,4).map(o=>`<div style="font-size:11px;color:var(--dim);margin-top:5px">◇ ${o.kind} — unscanned</div>`).join("")}`;
+        return}}}
+  else{mapLevel=0;drawMap()}});
+$("mapCv").addEventListener("wheel",e=>{e.preventDefault();
+  if(mapLevel===0){mapLevel=1;mapSysSel=S.targetSys||S.sysId;drawMap()}
+  else{mapZoom=clamp(mapZoom+(e.deltaY<0?.25:-.25),.6,3);drawMap()}},{passive:false});
+/* ---- photo ---- */
+function capturePhoto(){const tmp=document.createElement("canvas");
+  const w=Math.min(960,W),h=Math.round(w*9/16);tmp.width=w;tmp.height=h;const g=tmp.getContext("2d");
+  const exp=parseInt($("phExp").value)/100,filt=$("phFilter").value;
+  g.filter=`brightness(${exp})`+(filt==="violet"?" hue-rotate(28deg) saturate(1.25)":filt==="teal"?" hue-rotate(-18deg) saturate(1.2)":filt==="amber"?" sepia(.45) saturate(1.2)":filt==="mono"?" grayscale(1) contrast(1.1)":"");
+  g.drawImage(cv,0,0,cv.width,cv.height,0,0,w,h);g.filter="none";
+  const{obj}=nearestObject(6000);const cap=(obj?obj.name+" · ":"Deep field · ")+curSys().name+" — Stardate "+S.stardate.toFixed(1);
+  S.photos.unshift({src:tmp.toDataURL("image/jpeg",.82),cap});S.stats.photos++;
+  const bonus=Math.round(8*(1+stats().photoBonus));S.res+=bonus;
+  toast("📷 PHOTOGRAPH ARCHIVED",cap+" · +"+bonus+" Research","gold");AU.beep(1500,.08,"square",.05);
+  missionProgress();checkAch();saveGame(true)}
+
+/* ================= INPUT ================= */
+const keys={};let mouseDown=false,lastMX=0,lastMY=0;
+addEventListener("keydown",e=>{keys[e.code]=true;AU.start();
+  if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
+  if(S.mode!=="play")return;
+  if(e.code==="Escape"){if(document.querySelector(".overlay.open")){document.querySelectorAll(".overlay.open").forEach(o=>o.classList.remove("open"));S.paused=false}
+    else{openOv("pauseOv")}return}
+  if(S.paused)return;
+  switch(e.code){
+    case "KeyE":tryScan();break;
+    case "KeyF":{const o=curSys().objects.find(x=>x.id===S.targetObj);if(o)startWarpTo(o);else AURA.say("No object targeted. Click a system on the Galaxy Map, then click an object marker in flight — or fly closer and I will track the nearest.");break}
+    case "KeyJ":if(S.targetSys)startJump(S.targetSys);else AURA.say("No destination plotted. Open the Galaxy Map [M] and click a system.");break;
+    case "KeyM":openOv("mapOv");break; case "KeyB":openOv("boardOv");break;
+    case "KeyL":openOv("labOv");break; case "KeyG":openOv("archOv");break;
+    case "KeyC":setCamMode((S.camMode+1)%12);break;
+    case "KeyT":setCamMode(S.camMode===6?0:6);break;
+    case "KeyP":setCamMode(S.camMode===10?0:10);break;
+    case "KeyH":$("hud").classList.toggle("hidden");break;
+    case "Enter":if(S.camMode===10)capturePhoto();break;
+    default:{const n=parseInt(e.key);if(n>=1&&n<=9)setCamMode(n-1)}}});
+addEventListener("keyup",e=>keys[e.code]=false);
+cv.addEventListener("mousedown",e=>{mouseDown=true;lastMX=e.clientX;lastMY=e.clientY;AU.start()});
+addEventListener("mouseup",()=>mouseDown=false);
+addEventListener("mousemove",e=>{if(!mouseDown||S.mode!=="play"||S.paused)return;
+  const dx=(e.clientX-lastMX)*.0032*S.settings.sens,dy=(e.clientY-lastMY)*.0032*S.settings.sens;
+  lastMX=e.clientX;lastMY=e.clientY;const inv=S.settings.inv?-1:1;
+  if(S.camMode===10&&S.photoCam){S.photoCam.yaw+=dx;S.photoCam.pitch=clamp(S.photoCam.pitch-dy*inv,-1.35,1.35)}
+  else if(S.camMode===1){S.lookYaw+=dx;S.lookPitch=clamp(S.lookPitch-dy*inv,-1.35,1.35)}
+  else{S.yaw+=dx;S.pitch=clamp(S.pitch-dy*inv,-1.3,1.3)}});
+cv.addEventListener("wheel",e=>{if(S.camMode===6){S.teleZoom=clamp(S.teleZoom+(e.deltaY<0?.6:-.6),1.2,stats().teleMax)}},{passive:true});
+cv.addEventListener("click",()=>{if(S.mode!=="play"||S.paused)return;
+  // click in flight: target nearest object to reticle
+  let best=null,ba=.09;for(const o of curSys().objects){if(o.type==="belt")continue;const a=angOf(o);if(a<ba){ba=a;best=o}}
+  if(best){S.targetObj=best.id;AURA.line("Target locked: "+best.name);AU.blip()}});
+function setCamMode(m){S.camMode=m;$("camName").textContent=CAMS[m];
+  const cmEl=$("camMode");cmEl.classList.remove("dim");clearTimeout(window.__cmDimT);window.__cmDimT=setTimeout(()=>cmEl.classList.add("dim"),3500);
+  $("cockpit").classList.toggle("hidden",[5,11].includes(m));
+  $("letterbox").style.opacity=m===3?1:0;
+  $("teleUI").style.display=m===6?"block":"none";
+  $("photoUI").style.display=m===10?"block":"none";
+  if(m===7){openOv("mapOv")} if(m===10&&!S.photoCam)S.photoCam={pos:V3(S.pos.x,S.pos.y,S.pos.z),yaw:S.yaw,pitch:S.pitch};
+  toast("CAMERA — "+CAMS[m],"","cam");AU.blip()}
+/* cockpit buttons */
+$("btnScan").onclick=()=>tryScan(); $("btnWarp").onclick=()=>{const o=curSys().objects.find(x=>x.id===S.targetObj);if(o)startWarpTo(o);else AURA.say("No object targeted. Click a system on the Galaxy Map, then click an object marker in flight — or fly closer and I will track the nearest.")};
+$("btnJump").onclick=()=>{if(S.targetSys)startJump(S.targetSys);else openOv("mapOv")};
+$("btnMap").onclick=()=>openOv("mapOv"); $("btnPhoto").onclick=()=>setCamMode(10);
+$("btnCam").onclick=()=>setCamMode((S.camMode+1)%12);
+$("camMode").onclick=()=>{$("camMode").classList.toggle("collapsed");AU.blip()};
+function bindSwitch(id,fn){$(id).onclick=()=>{$(id).classList.toggle("on");fn($(id).classList.contains("on"));AU.blip()}}
+bindSwitch("swShield",on=>{S.shieldOn=on;AURA.say(on?"Shields raised.":"Shields lowered — energy rerouted. Bold, Commander.")});
+bindSwitch("swScan",on=>{S.scanOn=on});
+bindSwitch("swComms",on=>{S.commsOn=on});
+bindSwitch("swLights",on=>{S.flood=on;$("glass").style.opacity=on?.15:.5});
+/* ================= SETTINGS / MENU WIRING ================= */
+function syncSettingsUI(){$("setPreset").value=S.settings.preset;$("setBloom").checked=S.settings.bloom;
+  $("setNeb").value=S.settings.neb*100;$("setNebV").textContent=Math.round(S.settings.neb*100)+"%";
+  $("setVol").value=S.settings.vol*100;$("setVolV").textContent=Math.round(S.settings.vol*100)+"%";
+  $("setSens").value=S.settings.sens*100;$("setSensV").textContent=Math.round(S.settings.sens*100)+"%";
+  $("setInv").checked=S.settings.inv;$("setTheme").value=S.settings.theme;
+  $("setMute").textContent="Mute: "+(S.settings.muted?"ON":"OFF")}
+$("setPreset").onchange=e=>{S.settings.preset=e.target.value;applyPreset()};
+$("setBloom").onchange=e=>S.settings.bloom=e.target.checked;
+$("setNeb").oninput=e=>{S.settings.neb=e.target.value/100;$("setNebV").textContent=e.target.value+"%"};
+$("setVol").oninput=e=>{S.settings.vol=e.target.value/100;$("setVolV").textContent=e.target.value+"%";AU.setVol(S.settings.vol)};
+$("setSens").oninput=e=>{S.settings.sens=e.target.value/100;$("setSensV").textContent=e.target.value+"%"};
+$("setInv").onchange=e=>S.settings.inv=e.target.checked;
+$("setTheme").onchange=e=>setTheme(e.target.value);
+$("setMute").onclick=()=>{S.settings.muted=!S.settings.muted;AU.setMute(S.settings.muted);syncSettingsUI()};
+$("keyTable").innerHTML=[["W A S D / Arrows","Thrust · strafe · pitch trim"],["Mouse (drag)","Look / steer"],["Shift","Boost"],["Ctrl / Space","Brake · Space also boosts gently"],["E","Scan object in range"],["F","Warp to targeted object"],["J","Hyperspace jump to targeted system"],["M / B / L / G","Galaxy Map · Missions · Research Lab · Archive"],["C / 1–9","Cycle camera / select camera"],["T","Telescope mode"],["P","Photo mode"],["H","Hide HUD (observation)"],["Esc","Pause / close panel"]].map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td></tr>`).join("");
+function startGame(fresh){AU.start();
+  if(fresh){localStorage.removeItem("btv_save_v1");
+    Object.assign(S,{sysId:GALAXIES[0].systems[0].id,pos:V3(-1500,180,2600),vel:V3(0,0,0),fuel:100,energy:100,hull:100,shield:100,
+    res:25,iso:10,art:0,xp:0,level:1,discoveries:{},discOrder:[],photos:[],visited:{},galVisited:{},upgrades:{},missions:{},story:0,achievements:{}});
+    for(const g of GALAXIES)for(const s of g.systems)for(const o of s.objects)o.scanned=false;
+    {const s0=GALAXIES[0].systems[0];const star=s0.objects[0];
+     const pl=s0.objects.filter(o=>o.type==="planet").sort((a,b)=>b.r-a.r)[0];
+     if(pl){const dx=pl.pos.x-star.pos.x,dz=pl.pos.z-star.pos.z;const dl=Math.hypot(dx,dz)||1;
+       S.pos=V3(pl.pos.x+dx/dl*(pl.r+330),pl.pos.y+70,pl.pos.z+dz/dl*(pl.r+330));
+       const tx=(pl.pos.x*3+star.pos.x)/4,ty=(pl.pos.y*3+star.pos.y)/4,tz=(pl.pos.z*3+star.pos.z)/4;
+       S.yaw=Math.atan2(tx-S.pos.x,tz-S.pos.z);
+       S.pitch=Math.atan2(ty-S.pos.y,Math.hypot(tx-S.pos.x,tz-S.pos.z));S.targetObj=pl.id}}
+    GALAXIES[5].hidden=true;S.voidRevealed=false}
+  S.mode="play";S.paused=false;$("menu").classList.add("hidden");
+  $("cockpit").classList.remove("hidden");$("hud").classList.remove("hidden");$("helpBar").classList.remove("hidden");
+  const sys=curSys();S.visited[sys.id]=true;S.galVisited[sys.galaxy]=true;
+  document.documentElement.style.setProperty("--tint1",GALAXIES[sys.galaxy].def.amb+"2e");
+  if(fresh){S.discoveries["welcome"]={obj:{id:"objWelcome",name:"ISV Meridian Dawn — Departure Log",kind:"SHIP LOG",type:"log"},res:0,iso:0,when:S.stardate};
+    S.discOrder=["welcome"];
+    setTimeout(()=>AURA.say("Welcome aboard the Meridian Dawn, Commander. Our first survey system is ahead — a ringed giant, a nebula, and a belt, all uncharted. Fly with WASD, look with the mouse, and press E near anything beautiful to scan it."),600);
+    setTimeout(()=>toast("OBJECTIVE — FIRST SURVEY","Accept the contract on the Mission Board [B], then scan 3 objects"),2600)}
+  refreshObjective();applyPreset();syncSettingsUI();setTheme(S.settings.theme);setLight(S.settings.light)}
+$("mNew").onclick=()=>startGame(true);
+$("mContinue").onclick=()=>{if(loadSave())startGame(false);else toast("NO SAVE FOUND","Begin a New Expedition first.")};
+$("mHangar").onclick=()=>{renderHangar();openOv("hangarOv");S.paused=false};
+$("mArchive").onclick=()=>{openOv("archOv");S.paused=false};
+$("mSettings").onclick=()=>{openOv("settingsOv");S.paused=false};
+$("mCredits").onclick=()=>{openOv("creditsOv");S.paused=false};
+$("pResume").onclick=()=>closeOv("pauseOv");
+$("pSettings").onclick=()=>{closeOv("pauseOv");openOv("settingsOv")};
+$("pSave").onclick=()=>saveGame(false);
+$("pMenu").onclick=()=>{saveGame(true);location.reload()};
+$("phSnap").onclick=capturePhoto;$("phExit").onclick=()=>setCamMode(0);
+$("endingClose").onclick=()=>{$("endingBanner").classList.remove("open");S.paused=false};
+if(hasSave())$("contSub").textContent="Resume your saved expedition";
+/* ================= FLIGHT & SYSTEMS UPDATE ================= */
+function update(dt,t){if(S.mode!=="play")return;
+  S.playSecs+=dt;S.stardate+=dt*.004;
+  const st=stats();const inPhoto=S.camMode===10;
+  const ent=inPhoto&&S.photoCam?S.photoCam:S;
+  // input thrust in facing frame
+  const f=V3(Math.sin(S.yaw)*Math.cos(S.pitch),Math.sin(S.pitch),Math.cos(S.yaw)*Math.cos(S.pitch));
+  const r=V3(Math.cos(S.yaw),0,-Math.sin(S.yaw));
+  const boost=(keys.ShiftLeft||keys.ShiftRight)?2.1:1;
+  const braking=keys.ControlLeft||keys.ControlRight;
+  let ax=0,ay=0,az=0;const A=st.accel*(inPhoto?2.4:1);
+  if(keys.KeyW||keys.ArrowUp){ax+=f.x*A;ay+=f.y*A;az+=f.z*A}
+  if(keys.KeyS||keys.ArrowDown){ax-=f.x*A*.7;ay-=f.y*A*.7;az-=f.z*A*.7}
+  if(keys.KeyA||keys.ArrowLeft){ax-=r.x*A*.7;az-=r.z*A*.7}
+  if(keys.KeyD||keys.ArrowRight){ax+=r.x*A*.7;az+=r.z*A*.7}
+  if(keys.Space){ax+=f.x*A*.5;ay+=f.y*A*.5;az+=f.z*A*.5}
+  if(keys.KeyR)ay+=A*.7; if(keys.KeyF2)ay-=A*.7;
+  if(keys.PageUp)S.vel.y+=A*dt*.8; if(keys.PageDown)S.vel.y-=A*dt*.8;
+  if(inPhoto&&S.photoCam){const pc=S.photoCam;const pf=V3(Math.sin(pc.yaw)*Math.cos(pc.pitch),Math.sin(pc.pitch),Math.cos(pc.yaw)*Math.cos(pc.pitch));
+    const sp=(keys.ShiftLeft?260:90)*dt;
+    if(keys.KeyW) {pc.pos.x+=pf.x*sp;pc.pos.y+=pf.y*sp;pc.pos.z+=pf.z*sp}
+    if(keys.KeyS) {pc.pos.x-=pf.x*sp;pc.pos.y-=pf.y*sp;pc.pos.z-=pf.z*sp}
+    if(keys.KeyA) {pc.pos.x-=Math.cos(pc.yaw)*sp;pc.pos.z+=Math.sin(pc.yaw)*sp}
+    if(keys.KeyD) {pc.pos.x+=Math.cos(pc.yaw)*sp;pc.pos.z-=Math.sin(pc.yaw)*sp}}
+  else{S.vel.x+=ax*dt*boost;S.vel.y+=ay*dt*boost;S.vel.z+=az*dt*boost;
+    const drag=braking?.12:(boost>1?.995:.992);S.vel.x*=drag;S.vel.y*=drag;S.vel.z*=drag;
+    const spd=Math.hypot(S.vel.x,S.vel.y,S.vel.z),mx=st.maxSpeed*boost;
+    if(spd>mx){S.vel.x*=mx/spd;S.vel.y*=mx/spd;S.vel.z*=mx/spd}
+    // warp sequencing
+    if(S.warp){S.warp.t+=dt;const w=S.warp,k=w.t/w.dur;
+      $("warpFx").style.opacity=Math.sin(Math.min(1,k)*Math.PI)*.95;
+      if(w.kind==="warp"){const o=curSys().objects.find(x=>x.id===w.toObj);
+        if(o){const stop=V3(o.pos.x-f.x*(o.r+320),o.pos.y-f.y*(o.r+320),o.pos.z-f.z*(o.r+320));
+          const e=k*k*(3-2*k);S.pos.x=lerp(w.from.x,stop.x,e);S.pos.y=lerp(w.from.y,stop.y,e);S.pos.z=lerp(w.from.z,stop.z,e)}}
+      if(k>=1){$("warpFx").style.opacity=0;
+        if(w.kind==="jump"){S.warp=null;arriveSystem(w.to)}
+        else{S.warp=null;S.vel=V3(0,0,0);AURA.say("Warp complete. Object in visual range.")}}
+    }else{S.pos.x+=S.vel.x*dt;S.pos.y+=S.vel.y*dt;S.pos.z+=S.vel.z*dt;
+      S.distTravelled+=spd*dt}
+    // world bounds: gentle turn-back
+    const bd=5600,dd=Math.hypot(S.pos.x,S.pos.y,S.pos.z);
+    if(dd>bd){S.pos.x*=bd/dd;S.pos.y*=bd/dd;S.pos.z*=bd/dd}
+    // fuel & energy
+    S.fuel=Math.max(0,S.fuel-(spd>4?dt*(boost>1?.16:.07):0));
+    S.energy=clamp(S.energy+(S.upgrades.rea1?.9:.55)*dt*(S.shieldOn?1:1.6),0,100);
+    S.o2=clamp(S.o2-dt*.002+dt*.0016,94,100);
+    if(S.shieldOn&&S.energy>1)S.shield=Math.min(st.shieldMax,S.shield+dt*(S.upgrades.shd2?2.4:1.4));
+    // comets drift
+    for(const o of curSys().objects)if(o.type==="comet"&&o.vel){o.pos.x+=o.vel.x*dt;o.pos.y+=o.vel.y*dt;o.pos.z+=o.vel.z*dt}
+    // engine particles
+    if(spd>20&&Math.random()<.6){const bx=S.pos.x-f.x*26,by=S.pos.y-f.y*26-2,bz=S.pos.z-f.z*26;
+      spawnP(bx,by,bz,-S.vel.x*.2+(Math.random()*2-1)*6,-S.vel.y*.2+(Math.random()*2-1)*6,-S.vel.z*.2+(Math.random()*2-1)*6,.7,2.4,"#39d5f2",.9)}
+    // wormhole transit
+    for(const o of curSys().objects)if(o.type==="wormhole"&&dist3(S.pos,o.pos)<o.r+30){
+      AURA.say("Wormhole transit!");AU.warpSweep();arriveSystem(o.link,true);break}
+    // black hole physics
+    let tier=0;const bh=curSys().objects.find(o=>o.type==="blackhole");
+    if(bh){const d=dist3(S.pos,bh.pos);
+      if(d<2600){S.bhTime+=dt;if(S.bhTime>2)achieve("a4");missionProgress()}
+      if(d<1500)tier=1; if(d<820){tier=2;
+        const pull=9000/(d*.09+40);S.vel.x+=(bh.pos.x-S.pos.x)/d*pull*dt;S.vel.y+=(bh.pos.y-S.pos.y)/d*pull*dt;S.vel.z+=(bh.pos.z-S.pos.z)/d*pull*dt;
+        if(S.shieldOn)S.shield=Math.max(0,S.shield-dt*7);else S.hull=Math.max(0,S.hull-dt*4);
+        if(Math.random()<dt*2)AU.alarm()}
+      if(d<330){emergencyJump();return}
+      if(tier!==S.bhTier){S.bhTier=tier;
+        if(tier===1)AURA.say("Black hole at observation range. The lensing ring is stable. This is the view we came for, Commander.");
+        if(tier===2){achieve("a5");AURA.say("WARNING — we are inside the danger envelope. Gravity is pulling, shields are straining. Thrust out, Commander, now.")}}
+    }
+    $("bhdistort").style.opacity=S.bhTier===2?.85:S.bhTier===1?.3:0;
+    // scanning
+    if(S.scanT>0){S.scanT-=dt;const o=S.scanObj;
+      if(o&&Math.random()<.5)spawnP(o.pos.x+(Math.random()*2-1)*o.r,o.pos.y+(Math.random()*2-1)*o.r,o.pos.z+(Math.random()*2-1)*o.r,0,0,0,.5,3,"#6ee7ff",1);
+      if(S.scanT<=0&&o){completeScan(o);S.scanObj=null;S.scanT=0}}
+    // events
+    eventTimer-=dt;if(eventTimer<=0){eventTimer=55+Math.random()*45;fireEvent()}
+    if(S.meteorT>0){S.meteorT-=dt;if(Math.random()<.5){const a=Math.random()*TAU;
+      spawnP(S.pos.x+Math.cos(a)*1600,600,S.pos.z+Math.sin(a)*1600,-Math.cos(a)*300,-160,-Math.sin(a)*300,3.4,2.6,"#ffe9c9",1)}}
+    if(S.novaT>0)S.novaT-=dt;
+    // ambient AURA
+    if(Math.random()<dt*.006)AURA.say(AURA_AMBIENT[Math.floor(Math.random()*AURA_AMBIENT.length)]);
+    AU.setEngine(spd,boost>1)}
+  checkAchLight()}
+let achTick=0;function checkAchLight(){if(++achTick%240===0)checkAch()}
+/* ================= CAMERA & RENDER ================= */
+let flyT=0;
+function computeCamera(dt,t){const m=S.camMode;flyT+=dt;
+  const sys=curSys();
+  if(S.mode==="menu"){setCam(V3(Math.sin(t*.02)*2600,300,Math.cos(t*.02)*2600),-t*.02+2.4,-.04,0,58);CAM.pos=V3(Math.sin(t*.03)*2400,260,-2600);return}
+  const f=V3(Math.sin(S.yaw)*Math.cos(S.pitch),Math.sin(S.pitch),Math.cos(S.yaw)*Math.cos(S.pitch));
+  switch(m){
+    case 0:setCam(S.pos,S.yaw+S.lookYaw*.35,S.pitch+S.lookPitch*.35,S.roll,62);break;
+    case 1:setCam(S.pos,S.yaw+S.lookYaw,S.pitch+S.lookPitch,0,62);break;
+    case 2:{const bp=V3(S.pos.x-f.x*95,S.pos.y-f.y*95+26,S.pos.z-f.z*95);
+      setCam(bp,S.yaw,S.pitch,0,60);CAM.pos=bp;break}
+    case 3:{const a=t*.07;const bp=V3(S.pos.x+Math.sin(a)*130,S.pos.y+34,S.pos.z+Math.cos(a)*130);
+      CAM.pos=bp;const ly=Math.atan2(S.pos.x-bp.x,S.pos.z-bp.z),lp=Math.atan2(S.pos.y-bp.y,Math.hypot(S.pos.x-bp.x,S.pos.z-bp.z));
+      setCam(bp,ly,lp,0,55);break}
+    case 4:{const a=t*.22;const bp=V3(S.pos.x+Math.sin(a)*55,S.pos.y+Math.sin(t*.5)*14,S.pos.z+Math.cos(a)*55);
+      const ly=Math.atan2(S.pos.x-bp.x,S.pos.z-bp.z),lp=Math.atan2(S.pos.y-bp.y,Math.hypot(S.pos.x-bp.x,S.pos.z-bp.z));
+      setCam(bp,ly,lp,0,48);break}
+    case 5:setCam(S.pos,S.yaw+Math.sin(t*.05)*1.1,S.pitch+.06,0,74);break;
+    case 6:setCam(S.pos,S.yaw+S.lookYaw,S.pitch+S.lookPitch,0,Math.max(7,64/S.teleZoom));break;
+    case 7:setCam(S.pos,S.yaw,S.pitch,0,62);break;
+    case 8:{const{obj}=nearestObject(9000);if(obj){const d=obj.r*3.4+160;
+        const bp=V3(obj.pos.x-d*.6,obj.pos.y+d*.34,obj.pos.z-d*.6);
+        const ly=Math.atan2(obj.pos.x-bp.x,obj.pos.z-bp.z),lp=Math.atan2(obj.pos.y-bp.y,Math.hypot(obj.pos.x-bp.x,obj.pos.z-bp.z));
+        setCam(bp,ly,lp,0,50)}else setCam(S.pos,S.yaw,S.pitch,0,62);break}
+    case 9:{const{obj}=nearestObject(9000);const tgt=obj||sys.objects[0];
+      const a=flyT*.1,d=tgt.r*4+320;const bp=V3(tgt.pos.x+Math.cos(a)*d,tgt.pos.y+d*.22,tgt.pos.z+Math.sin(a)*d);
+      const ly=Math.atan2(tgt.pos.x-bp.x,tgt.pos.z-bp.z),lp=Math.atan2(tgt.pos.y-bp.y,Math.hypot(tgt.pos.x-bp.x,tgt.pos.z-bp.z));
+      setCam(bp,ly,lp,0,52);break}
+    case 10:{const pc=S.photoCam||{pos:S.pos,yaw:S.yaw,pitch:S.pitch};
+      setCam(pc.pos,pc.yaw,pc.pitch,0,parseInt($("phFov").value));break}
+    case 11:setCam(S.pos,S.yaw+Math.sin(t*.04)*.7,S.pitch+Math.sin(t*.023)*.16,0,54);break}}
+function render(t){
+  ctx.fillStyle="#020409";ctx.fillRect(0,0,W,H);
+  drawGalaxyBackdrop(t);
+  // far starfield projected from camera orientation
+  for(const layer of starLayers){for(const s of layer.arr){
+    const px=CAM.pos.x+s.x*layer.depth,py=CAM.pos.y+s.y*layer.depth,pz=CAM.pos.z+s.z*layer.depth;
+    const q=proj(V3(px,py,pz));if(!q)continue;const tw=.55+.45*Math.sin(t*2+s.tw);
+    ctx.globalAlpha=tw;ctx.fillStyle=s.col;ctx.fillRect(q.x,q.y,s.s,s.s)}}
+  ctx.globalAlpha=1;
+  if(S.novaT>0){ctx.fillStyle=`rgba(200,225,255,${S.novaT/5*.35})`;ctx.fillRect(0,0,W,H)}
+  const sys=curSys();if(!sys)return;
+  const sorted=sys.objects.slice().sort((a,b)=>dist3(CAM.pos,b.pos)-dist3(CAM.pos,a.pos));
+  for(const o of sorted){if(o.type==="nebula")drawNebula(o,t)}
+  for(const o of sorted){
+    if(o.type==="nebula")continue;
+    if(o.type==="star"||o.type==="pulsar")drawStarObj(o,t);
+    else if(o.type==="planet")drawPlanet(o,t);
+    else if(o.type==="blackhole")drawBlackHole(o,t);
+    else if(o.type==="belt")drawBelt(o,t);
+    else if(o.type==="derelict"||o.type==="structure"||o.type==="megastructure"||o.type==="observatory")drawStructure(o,t);
+    else drawSimple(o,t)}
+  // particles
+  for(const p of PPOOL){if(!p.on)continue;p.life-=1/60;if(p.life<=0){p.on=false;continue}
+    p.x+=p.vx/60;p.y+=p.vy/60;p.z+=p.vz/60;p.vx*=p.drag;p.vy*=p.drag;p.vz*=p.drag;
+    const q=proj(p);if(q){ctx.globalAlpha=clamp(p.life/p.max,0,1);drawGlow(q.x,q.y,p.size*q.s*.9,p.col,.8)}}
+  ctx.globalAlpha=1;
+  // ship in external cams
+  if([2,3,4].includes(S.camMode)&&S.mode==="play"){const spd=Math.hypot(S.vel.x,S.vel.y,S.vel.z);
+    // reposition: temporarily set CAM-relative ship draw uses world pos = S.pos; draw with glow at projected pos
+    const q=proj(S.pos);if(q){drawShipModel(t,clamp(spd/200,0,1))}}
+  // scan ring HUD pulse
+  if(S.scanT>0){const sr=$("scanRing");sr.style.opacity=".9";const sc=60+(1-S.scanT/stats().scanTime)*130;
+    sr.style.width=sc+"px";sr.style.height=sc+"px"}
+  else $("scanRing").style.opacity="0";
+  // flood light
+  if(S.flood){ctx.fillStyle="rgba(190,240,255,.05)";ctx.fillRect(0,0,W,H)}}
+/* radar */
+function drawRadar(){const rc=$("radar");if(!rc||!rc.offsetParent&&S.mode!=="play")return;const g=rc.getContext("2d");
+  const w=rc.width,h=rc.height;g.fillStyle="rgba(4,14,26,.9)";g.fillRect(0,0,w,h);
+  g.strokeStyle="rgba(57,213,242,.3)";g.beginPath();g.arc(w/2,h/2,h/2-3,0,TAU);g.stroke();
+  g.beginPath();g.arc(w/2,h/2,h/4,0,TAU);g.stroke();
+  const sw=(S.time*1.4)%TAU;const gr=g.createConicGradient?null:null;
+  g.strokeStyle="rgba(110,231,255,.8)";g.beginPath();g.moveTo(w/2,h/2);
+  g.lineTo(w/2+Math.cos(sw)*(h/2-3),h/2+Math.sin(sw)*(h/2-3));g.stroke();
+  for(const o of curSys().objects){if(o.type==="nebula"||o.type==="belt")continue;
+    const dx=(o.pos.x-S.pos.x)/46,dz=(o.pos.z-S.pos.z)/46;if(Math.abs(dx)>w/2-6||Math.abs(dz)>h/2-6)continue;
+    g.fillStyle=o.scanned?"#34d399":o.type==="blackhole"?"#a78bfa":"#6ee7ff";
+    g.fillRect(w/2+dx-1.5,h/2+dz-1.5,3,3)}
+  g.fillStyle="#fff";g.beginPath();g.arc(w/2,h/2,2.4,0,TAU);g.fill()}
+/* ================= HUD REFRESH ================= */
+let hudTick=0;
+function refreshHUD(){if(S.mode!=="play")return;const st=stats();const sys=curSys();
+  const spd=Math.hypot(S.vel.x,S.vel.y,S.vel.z);
+  $("hGalaxy").textContent=GALAXIES[sys.galaxy].def.name;
+  $("hSystem").textContent=sys.name;$("hSysSub").textContent=sys.starClass+" · "+sys.objects.filter(o=>o.scanned).length+"/"+sys.objects.length+" catalogued";
+  $("rRes").textContent=fmt(S.res);$("rIso").textContent=fmt(S.iso);$("rArt").textContent=S.art;$("rLvl").textContent=S.level;
+  $("hVel").textContent=Math.round(spd)+" u/s";
+  const bar=(id,v,mx)=>{$(id).style.width=clamp(v/mx*100,0,100)+"%"};
+  bar("hbFuel",S.fuel,100);bar("hbEn",S.energy,100);bar("hbSh",S.shield,st.shieldMax);bar("hbHu",S.hull,st.hullMax);
+  $("hvFuel").textContent=Math.floor(S.fuel);$("hvEn").textContent=Math.floor(S.energy);
+  $("hvSh").textContent=Math.floor(S.shield);$("hvHu").textContent=Math.floor(S.hull);
+  bar("mbEng",spd,st.maxSpeed*2.1);$("mvEng").textContent=Math.round(spd/st.maxSpeed*100)+"%";
+  $("mbRea").style.width=(62+Math.sin(S.time*.8)*8+S.energy*.3)+"%";$("mvRea").textContent=(S.upgrades.rea1?"4.2":"3.6")+" TW";
+  bar("mbO2",S.o2,100);$("mvO2").textContent=S.o2.toFixed(0)+"%";
+  bar("mbShi",S.shield,st.shieldMax);$("mvShi").textContent=Math.floor(S.shield);
+  bar("mbHul",S.hull,st.hullMax);$("mvHul").textContent=Math.floor(S.hull);
+  const wl=$("wl1"),wt=$("warnTxt");
+  if(S.bhTier===2){wl.className="warnLight red";wt.textContent="GRAVITY WELL — CRITICAL";wt.style.color="var(--rd)"}
+  else if(S.bhTier===1){wl.className="warnLight amber";wt.textContent="BLACK HOLE — OBSERVATION RANGE";wt.style.color="var(--am)"}
+  else if(S.fuel<18){wl.className="warnLight amber";wt.textContent="FUEL LOW";wt.style.color="var(--am)"}
+  else{wl.className="warnLight";wt.textContent="ALL SYSTEMS NOMINAL";wt.style.color="var(--dim)"}
+  // compass
+  let hdg=((S.yaw*180/Math.PI)%360+360)%360;
+  $("compassDeg").textContent="HDG "+String(Math.round(hdg)).padStart(3,"0")+"° · "+sys.name.toUpperCase();
+  const strip=$("compassStrip");
+  if(!strip.dataset.built){let txt="";const pts=["N","NE","E","SE","S","SW","W","NW"];
+    for(let r=0;r<3;r++)for(let i=0;i<8;i++)txt+="&nbsp;&nbsp;&nbsp;"+pts[i]+"&nbsp;&nbsp;&nbsp;·";
+    strip.innerHTML=txt;strip.dataset.built="1"}
+  strip.style.transform="translateX("+(-(hdg/360)*strip.scrollWidth/3+175)+"px)";
+  $("stardate").textContent="STARDATE "+S.stardate.toFixed(1)+" · COSMIC CALENDAR DAY "+Math.floor(S.playSecs/60+1);
+  // target
+  const to=S.targetObj?curSys().objects.find(o=>o.id===S.targetObj):null;
+  const{obj:near,d:nd}=nearestObject(1e9);
+  const tgt=to||near;
+  if(tgt){$("tgtName").textContent=(to?"◎ ":"◈ ")+tgt.name+(tgt.scanned?" ✓":"");
+    $("tgtInfo").textContent=tgt.kind+" · "+fmt(dist3(S.pos,tgt.pos))+" u"+(nd<stats().scanRange&&!tgt.scanned?" · IN SCAN RANGE — press E":tgt.scanned?" · catalogued":" · F warp · click reticle to retarget")}
+  // threat
+  const th=$("threatVal");
+  if(S.bhTier===2){th.textContent="CRITICAL";th.style.color="var(--rd)";$("threatSub").textContent="gravitational pull"}
+  else if(S.bhTier===1){th.textContent="CAUTION";th.style.color="var(--am)";$("threatSub").textContent="black hole proximity"}
+  else if(S.meteorT>0){th.textContent="LOW";th.style.color="var(--am)";$("threatSub").textContent="meteor stream"}
+  else{th.textContent="NONE";th.style.color="var(--gn)";$("threatSub").textContent="space is quiet"}
+  if(S.camMode===6){const c=nearestObject(9000).obj;$("teleObj").textContent=c?c.name+" — "+c.kind:"deep field"}
+  if((hudTick++%20)===0)drawRadar()}
+/* ================= MAIN LOOP ================= */
+let lastT=performance.now();
+function loop(now){requestAnimationFrame(loop);let dt=(now-lastT)/1000;lastT=now;
+  if(dt>.05)dt=.05;if(dt<0)dt=0;S.time+=dt;
+  if(!S.paused)update(dt,S.time);
+  computeCamera(dt,S.time);render(S.time);refreshHUD()}
+resize();applyPreset();syncSettingsUI();setTheme(S.settings.theme);setLight(S.settings.light);
+requestAnimationFrame(loop);
+/* QA / automation hooks */
+window.__BTV={S,GALAXIES,CAMS,startGame,tryScan,startJump,startWarpTo,setCamMode,arriveSystem,
+  nearestObject,describe,missionVal,stats,saveGame,loadSave,AU,openOv,closeOv,VERSION:"0.2.0"};
+</script>
+</body>
+</html>
