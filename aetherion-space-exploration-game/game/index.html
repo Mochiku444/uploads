@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AETHERION: Echoes of the Architects</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <header id="hud-top" class="hud-panel hidden">
+    <div class="stat-group">
+      <div class="bar-wrap" title="Hull Integrity">
+        <span class="bar-label">HULL</span>
+        <div class="bar-track"><div id="bar-hull" class="bar-fill hull"></div></div>
+        <span id="val-hull" class="bar-num">100</span>
+      </div>
+      <div class="bar-wrap" title="Reactor Energy">
+        <span class="bar-label">ENG</span>
+        <div class="bar-track"><div id="bar-energy" class="bar-fill energy"></div></div>
+        <span id="val-energy" class="bar-num">100</span>
+      </div>
+      <div class="bar-wrap" title="Jump Fuel">
+        <span class="bar-label">FUEL</span>
+        <div class="bar-track"><div id="bar-fuel" class="bar-fill fuel"></div></div>
+        <span id="val-fuel" class="bar-num">100</span>
+      </div>
+    </div>
+
+    <div class="sector-readout">
+      <span id="hud-system-name">SOLARA VERGE</span>
+      <span id="hud-coords">0000 : 0000</span>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-codex" class="icon-btn" title="Ship Console & Crafting [Tab]">CONSOLE</button>
+      <button id="btn-map" class="icon-btn" title="Star Map [M]">MAP</button>
+      <button id="btn-pause" class="icon-btn" title="Pause [Esc]">II</button>
+    </div>
+  </header>
+
+  <aside id="quest-pill" class="hud-panel hidden">
+    <div class="quest-tag">DIRECTIVE</div>
+    <div id="quest-title">Survey the Verge</div>
+    <div id="quest-desc">Fly near an uncharted planet and hold SCAN [Space].</div>
+  </aside>
+
+  <div id="context-prompt" class="hidden"></div>
+
+  <div id="touch-layer" class="hidden">
+    <div id="joystick-zone"><div id="joystick-knob"></div></div>
+    <div id="touch-buttons">
+      <button id="touch-boost" class="touch-act">BOOST</button>
+      <button id="touch-mine" class="touch-act">MINE</button>
+      <button id="touch-scan" class="touch-act primary">SCAN</button>
+    </div>
+  </div>
+
+  <section id="console-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <nav class="tab-bar">
+          <button class="tab-btn active" data-tab="upgrades">UPGRADES</button>
+          <button class="tab-btn" data-tab="crafting">FABRICATOR</button>
+          <button class="tab-btn" data-tab="codex">XENO-CODEX</button>
+          <button class="tab-btn" data-tab="starmap">STAR MAP</button>
+        </nav>
+        <button id="btn-close-console" class="close-btn">✕</button>
+      </div>
+      <div id="cargo-strip"></div>
+      <div id="console-body" class="modal-body"></div>
+    </div>
+  </section>
+
+  <section id="main-menu" class="screen-overlay">
+    <div class="menu-box">
+      <div class="eyebrow">DEEP SPACE SURVEY EXPEDITION</div>
+      <h1>AETHERION</h1>
+      <p class="subtitle">ECHOES OF THE ARCHITECTS</p>
+      <div class="menu-buttons">
+        <button id="btn-start" class="btn-primary">LAUNCH EXPEDITION</button>
+        <button id="btn-continue" class="btn-secondary hidden">RESUME SIGNAL</button>
+        <button id="btn-settings-open" class="btn-secondary">SYSTEM SETTINGS</button>
+      </div>
+      <div class="controls-hint">
+        Desktop: WASD / Arrows to Fly • Shift to Boost • Space to Scan • E to Mine / Dock • Tab for Console
+      </div>
+    </div>
+  </section>
+
+  <section id="pause-menu" class="screen-overlay hidden">
+    <div class="menu-box compact">
+      <h2 id="pause-title">SYSTEM PAUSED</h2>
+      <div class="settings-list">
+        <label class="setting-row">
+          <span>Master Audio</span>
+          <input type="checkbox" id="opt-audio" checked />
+        </label>
+        <label class="setting-row">
+          <span>Touch Controls Overlay</span>
+          <input type="checkbox" id="opt-touch" />
+        </label>
+        <label class="setting-row">
+          <span>High-Contrast Telemetry</span>
+          <input type="checkbox" id="opt-contrast" />
+        </label>
+        <label class="setting-row">
+          <span>Render Scale (Mobile Perf)</span>
+          <select id="opt-dpr">
+            <option value="1">Performance (1.0x)</option>
+            <option value="1.5" selected>Balanced (1.5x)</option>
+            <option value="2">Ultra (Native)</option>
+          </select>
+        </label>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="btn-primary">RESUME FLIGHT</button>
+        <button id="btn-restart" class="btn-secondary">NEW EXPEDITION</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
