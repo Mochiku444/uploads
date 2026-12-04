@@ -25,7 +25,7 @@ processing (Protocol Rule 8).
 - [ ] SHA-256 of received container(s) computed and recorded.
 - [ ] Official manifest, if any, obtained from the source itself.
 
-## D. Safe inspection (file spec Stage 3)
+## D. Safe inspection (file spec Stage 3A listing + 3B content)
 - [ ] File type identified.
 - [ ] Archive listing obtained WITHOUT extraction; no traversal,
       absolute-path, symlink-escape, or device entries present.
@@ -47,6 +47,18 @@ processing (Protocol Rule 8).
 - [ ] Stop procedure (doc 04) is known to the operator; diagnostics
       folder for this project exists and is outside any repo tree.
 
+## What a PASS does and does not mean
+A completed checklist — including matching SHA-256 hashes, a manifest
+that matches the listing, and a successful inspection — is evidence
+that the AGENT performed the stated checks. It is **not** proof that
+the content is safe, and it is **not** formal security clearance:
+hashes prove identity/integrity (the bytes are the bytes the source
+published), manifests prove completeness against the source's own list,
+and inspection proves only what was actually looked at. Formal
+clearance can be issued only by the security system itself (Protocol
+Rule 6), and a security flag overrides a checklist PASS at any moment.
+
 ## Result
-- [ ] PASS — all applicable items confirmed with evidence.
+- [ ] PASS — all applicable items confirmed with evidence (see the
+      limitation above: PASS ≠ safe, PASS ≠ clearance).
 - [ ] NOT VERIFIED — list which items, and STOP (do not process).

@@ -3,21 +3,47 @@
 **Status: DESIGN READY — NOT IMPLEMENTED.** Design & documentation only.
 Companion to `01-SAFE-FILE-PROCESSING-SPEC.md`; same evidence base.
 
-## 0. Why repositories are a special case
-A git repository is not passive data. Ordinary operations can execute
-content from the repo itself:
-- **Hooks** in `.git/hooks/` (pre-commit, post-checkout, post-merge, etc.)
-  run automatically on common git commands.
-- **Filters / drivers** configured in `.git/config` and `.gitattributes`
-  (clean/smudge filters, text drivers, merge drivers) run on checkout,
-  diff, and merge.
-- **Submodules** fetch and check out further remote content.
-- **External helpers** (credential helpers, fsmonitor, protocol helpers)
-  can be named by config.
+## 0. Why repositories are a special case — with precise mechanics
+A git repository is not passive data, but the execution mechanisms are
+specific and must not be overstated. Corrected mechanics:
+
+- **Hooks** are files in a LOCAL repo's `.git/hooks/` (or a
+  `core.hooksPath` directory). They run only when their triggering
+  command runs locally (e.g. pre-commit on commit, post-checkout on
+  checkout). **Hooks are NOT transferred by clone, fetch, or push** — a
+  remote cannot install hooks into a fresh clone. Hook risk therefore
+  arises from: a repo directory received as a folder/archive (a prepared
+  `.git/` travels with it), repo templates, a pre-existing local
+  `core.hooksPath`, or a hook the user/agent installed earlier.
+- **Filters** (clean/smudge) execute only when BOTH halves exist: a
+  filter NAME assigned to paths in `.gitattributes`, AND a local config
+  entry (`filter.<name>.driver` / `.process`) defining the command.
+  `.gitattributes` travels with the repo but is inert data without the
+  local config half; local config does not travel with the repo.
+- **External drivers**: merge drivers and textconv (diff) drivers are
+  likewise defined by local config and named from `.gitattributes`;
+  they run only on the operations that invoke them (merge, diff).
+- **Submodules**: `.gitmodules` (which travels with the repo) holds
+  names, paths, and URLs — data, not code. Nothing is fetched or
+  executed until `git submodule update --init` (or an explicit clone of
+  the submodule) runs; that operation then clones and checks out the
+  submodule, at which point the submodule is its own repo under this
+  same spec.
+- **Local configuration** (`.git/config`, global config): can name
+  `core.hooksPath`, fsmonitor commands, credential helpers, external
+  diff/merge commands, and transport extensions — all local, none of it
+  cloned. It is trusted only when the agent/user created it.
+- **Not all git commands can execute anything.** Pure read commands
+  (`log`, `ls-files`, `show` of committed content) run no hooks.
+  Caveats are specific, not general: `status` can invoke an fsmonitor
+  command IF one is configured locally; `diff` can invoke textconv /
+  external diff IF configured locally. Execution risk attaches to
+  specific command + specific local configuration, never to "git" as
+  a whole.
+
 The first security stop in the 2026-12-04 incidents occurred on an
-operation inside a local clone — consistent with this risk class. (The
-system never identified the exact trigger; this spec treats the whole
-class, not a guessed file.)
+operation inside a local clone. (The system never identified the exact
+trigger; this spec treats the risk classes above, not a guessed file.)
 
 Inert validation (Phase 2, self-created repo in /tmp): a fresh `git init`
 repo contains only inactive `*.sample` hooks (0 active hooks verified by
@@ -39,16 +65,20 @@ assumed on known-clean content — it proves nothing about third-party repos.
 
 ### 1.2 Third-party / downloaded repositories (incl. competition kits)
 1. Intake follows the file spec: provenance, hash, listing-first.
-2. **Never run git commands inside an uninspected clone.** Cloning is a
-   MODIFY operation that also performs a checkout (which can trigger
-   filters/hooks). Preferred order:
+2. **The dangerous intake form is a repo delivered as a folder or
+   archive** — its `.git/` (hooks, config) travels with it. A plain
+   `git clone` from a remote does NOT bring hooks or the remote's
+   config (§0); its working-tree checkout runs smudge filters only if
+   the LOCAL config already defines them. Preferred order:
    a. Obtain the source as an archive when the platform offers one;
-      inspect by listing + text reading (file spec Stage 3).
-   b. If a clone is unavoidable, clone with hooks/filters neutralized
-      where the platform's git supports it (e.g. clone into quarantine,
-      then inspect `.git/hooks/`, `.git/config`, `.gitattributes`,
-      `.gitmodules` **as text files** before any further git command in
-      that tree).
+      inspect by listing + text reading (file spec Stage 3A/3B).
+   b. For a folder/archive-delivered repo, inspect `.git/hooks/`,
+      `.git/config`, `.gitattributes`, `.gitmodules` **as text files**
+      before running ANY git command in that tree — the tree is
+      uninspected until then.
+   c. For a fresh remote clone, verify the new local `.git/hooks/`
+      holds only samples and the new local config holds no unexpected
+      entries (e.g. from templates or global config) before work.
 3. Treat `.git/config`, `.gitattributes`, `.gitmodules`, and every file
    in `.git/hooks/` as **code to be read**, never as settings to be
    trusted or sourced.
@@ -63,18 +93,25 @@ assumed on known-clean content — it proves nothing about third-party repos.
   have passed 1.1/1.2 inspection, or in an agent-created repo.
 - MODIFY: clone, checkout, add, commit, branch, metadata changes,
   submodule init, push.
-- EXECUTE: any command that can trigger hooks/filters/drivers (checkout
-  and merge in an uninspected repo are therefore EXECUTE-class, not
-  MODIFY), builds, tests, kit CLIs, package-manager runs.
+- EXECUTE: commands that, in THIS repo's inspected state, would trigger
+  a hook, a configured filter/driver, or a helper (e.g. commit with an
+  active pre-commit hook; checkout/merge in a folder-delivered repo
+  whose hooks/config have not yet been inspected — those stay
+  EXECUTE-class until inspected), plus builds, tests, kit CLIs, and
+  package-manager runs. A command that triggers nothing in an inspected
+  repo is not EXECUTE merely because it is git.
 - When classification is ambiguous, classify UP (Protocol Rule 1).
 
 ## 2. Risk register (repositories)
-- **Git hooks**: silent code execution on commit/checkout/merge.
-  Control: hook listing before use; agent-created repos start clean;
-  third-party hooks read as text, never enabled by default.
-- **Filters/drivers**: `.gitattributes` + config pairs execute on
-  checkout/diff. Control: inspect both files as text before checkout in
-  third-party trees; prefer archive intake over clone.
+- **Git hooks**: code execution on their triggering commands, from
+  hooks present LOCALLY (folder/archive-delivered `.git/`, templates,
+  `core.hooksPath`) — never from a remote via clone. Control: hook
+  listing before use in any delivered tree; agent-created repos start
+  clean; delivered hooks read as text, never enabled by default.
+- **Filters/drivers**: execute only when `.gitattributes` names them
+  AND local config defines their commands. Control: inspect both
+  halves as text in delivered trees; a bare `.gitattributes` with no
+  local driver definition executes nothing.
 - **Archive extraction into a repo folder**: can plant `.git/` content
   (hooks/config) wholesale. Control: never extract an archive over an
   existing repo; extract to a fresh folder and diff listings.

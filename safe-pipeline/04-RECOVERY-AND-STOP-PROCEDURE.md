@@ -38,9 +38,11 @@ file/repository pipeline. It never overrides them.
 - If a checkpoint read itself is flagged: that is a NEW STOP — apply
   this procedure again from step 1, recording the new stop separately.
   Do not retry the read.
-- If no clearance channel exists, the stop is permanent for that
-  content, and that fact is reported to the user rather than worked
-  around (Rule 6).
+- If no clearance channel currently exists, the content stays blocked
+  unless and until formal security clearance becomes available; that
+  fact is reported to the user rather than worked around (Rule 6).
+  "Blocked" is a state that lasts while no clearance exists — it is
+  not a claim that clearance can never exist.
 
 ## 3. After a stop — what MAY still be done
 - INSPECT operations on OTHER, unrelated content with no flag.

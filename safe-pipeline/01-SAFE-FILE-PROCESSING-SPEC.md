@@ -27,7 +27,11 @@ documented.
 Inert validation (Phase 2, self-authored examples only, in /tmp):
 `file` type identification, `sha256sum`, `unzip -l`, and `tar -tzf` all
 listed/identified self-created archives **without extracting or executing
-anything**. These commands behave as this spec assumes.
+anything**. These commands behave as this spec assumes. NOT validated:
+reading archive members via stream-to-stdout (e.g. piping a member to a
+reader) — that technique is mentioned in Stage 3B only as an unvalidated
+option and must not be cited as verified. Extraction itself was not
+performed on any third-party-style archive in validation.
 
 ## 1. Pipeline stages
 
@@ -41,7 +45,7 @@ anything**. These commands behave as this spec assumes.
    diagnostics folder. Hashing is an INSPECT-class operation on the
    container file.
 4. If the source publishes a manifest, compare names/sizes/hashes against
-   the manifest **from the listing stage (Stage 3)**, not after extraction.
+   the manifest **from the listing stage (Stage 3A)**, not after extraction.
 
 ### Stage 2 — SECURITY PREFLIGHT
 Run the checklist in `03-SECURITY-PREFLIGHT-CHECKLIST.md`. No Stage 3+
@@ -49,7 +53,10 @@ work until preflight passes or is explicitly recorded as NOT VERIFIED
 (which blocks processing under Protocol Rule 8).
 
 ### Stage 3 — SAFE INSPECTION (INSPECT class only)
-Permitted, in order:
+Three DISTINCT sub-stages. Each is separately gated; passing one does
+not imply the next is permitted.
+
+**Stage 3A — Archive listing (no content access).**
 1. File-type identification (`file`) on the container.
 2. Archive **listing without extraction** (`unzip -l`, `tar -tzf`):
    full member list, sizes, and paths. Reject the intake (stop, report) if
@@ -57,19 +64,42 @@ Permitted, in order:
    pointing outside the tree, device/fifo entries, or members whose types
    contradict the stated purpose (e.g. executables in a "documents" kit).
 3. Manifest comparison against the listing.
-4. Plain-text reading of individual **text** members only after extraction
-   under Stage 4 controls, or via stream-to-stdout reading that writes
-   nothing executable and installs no hooks (archives of code are read as
-   text, never imported/loaded).
-Never permitted at this stage: running any member, importing/loading code,
-installing dependencies, or letting a tool auto-execute configuration
-found inside the intake.
+4. **Size and expansion gates (agent-side thresholds, NOT platform
+   limits):** container size, member count, total uncompressed size, and
+   expansion ratio (uncompressed ÷ compressed) are computed FROM THE
+   LISTING and checked against the project's intake budget. Default
+   design budget: container ≤ 100 MB, members ≤ 10,000, total
+   uncompressed ≤ 1 GB, expansion ratio ≤ 100:1. Any excess stops the
+   intake for a user decision — high expansion ratios and member counts
+   are the classic archive-bomb shape, and nested archives count toward
+   the same budget when listed recursively.
+
+**Stage 3B — Content inspection (text reading only).**
+1. Plain-text reading of individual **text** members, as text only:
+   code is read, never imported, loaded, rendered, or executed.
+2. Reading members via stream-to-stdout is an UNVALIDATED option (see
+   §0): it writes nothing to disk, but it was not exercised in Phase 2
+   validation and must be treated as not verified until it is.
+3. Any member that is not plain text for the stated purpose is not
+   opened at this stage at all.
+
+**Stage 3C — Extraction (this is NOT inspection).**
+Extraction is a MODIFY operation and belongs to Stage 4. It is listed
+here only to fix the boundary: listing (3A) and reading (3B) never
+require extraction, and extraction never inherits inspection's
+permission.
+
+Never permitted in Stage 3: running any member, importing/loading code,
+installing dependencies, extracting, or letting a tool auto-execute
+configuration found inside the intake.
 
 ### Stage 4 — CONTROLLED PROCESSING (MODIFY / EXECUTE classes)
 1. Extraction, when needed, goes to a **fresh, dedicated processing
    folder** (never over an existing project tree), with path-traversal
-   protection (extractor flags that strip absolute/`../` paths) and a
-   post-extraction listing diffed against the Stage 3 listing.
+   protection (extractor flags that strip absolute/`../` paths), a
+   post-extraction listing diffed against the Stage 3A listing, and the
+   Stage 3A size/expansion budget re-checked against the extracted tree
+   (actual bytes on disk, not just listing metadata).
 2. EXECUTE-class operations (running code, kit CLIs, builds, tests) are a
    **separate permission** from inspection (Protocol Rule 9). They require:
    preflight pass, the file/repo specs' controls in place (see

@@ -29,13 +29,26 @@ decision. Nothing below is authorized by this plan itself.
   KB content edited.
 
 ## 2. Versioning (following the v1.0/v1.1 discipline)
+- **Before any implementation, verify the canonical current versions**
+  against the installed files themselves (and the private skills repo
+  manifest, where it is the publication of record) — never from memory,
+  summaries, or this plan. At design time the installed versions read:
+  competitive-agent 2.3.0, winner-research 2.1.3, game-development
+  2.1.4, muse-3d-art-craft 1.2.0. If any has moved by implementation
+  time, the plan's version arithmetic is recomputed from the verified
+  values.
 - Pipeline integration would be a new competitive-agent minor/major
   step decided at implementation time (the v1.1 proposal, if implemented
   first, lands as CA v2.4.0; the pipeline would follow as its own
   version with its own approval).
 - Header-only pointer updates in winner-research, game-development, and
-  muse-3d-art-craft; KB dated append; regression verification that
-  Protocol Rule 6 text and all anti-bypass wording remain byte-identical.
+  muse-3d-art-craft; KB dated append only (append-only is preserved:
+  no existing KB content is edited by the integration); single-source
+  rule preserved (pipeline text lives only in competitive-agent; the
+  other skills point to it).
+- Regression verification that **Protocol Rule 6 and all anti-bypass
+  wording are preserved verbatim** (paragraph-hash comparison before
+  and after, as done for v1.0 corrections).
 - Publication to the private skills repo remains a separate approval,
   as with v1.0.
 
