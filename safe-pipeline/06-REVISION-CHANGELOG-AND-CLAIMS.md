@@ -4,8 +4,16 @@
 Revision pass performed 2026-12-04, documentation only. No skill, KB,
 repo, or project file was changed; no commit, push, publication, or
 build was made. (The copies uploaded to the public uploads repo earlier
-at the user's link request are the PRE-revision texts; this revision
-exists only locally until the user decides otherwise.)
+at the user's link request were the PRE-revision texts; the revision
+itself was subsequently uploaded at the user's link request (uploads
+commit `1db337e`). Verified state (final synchronization check,
+2026-12-04, by SHA-256 comparison): documents 01, 02, 03, 04, and 06 —
+local and public copies are byte-identical. Document 05 — the public
+Git repository contains the revised version, while the raw download
+endpoint returned stale pre-revision bytes during one check; the Git
+repository content is treated as the verified publication source for
+this comparison, and the raw endpoint inconsistency is recorded here
+without any claim about its cause.)
 
 ## Changelog (2026-12-04 revision pass)
 1. **01 File Processing** — Stage 3 split into three distinct
