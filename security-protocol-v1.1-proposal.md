@@ -1,11 +1,15 @@
 # PROPOSAL — Security & Execution Safety Protocol v1.1
 
-**Status: PROPOSAL ONLY — NOT IMPLEMENTED, NOT PUBLISHED, NOT APPROVED.**
-Prepared 2026-12-04 at Rama's request, as a separate document. No skill file
+**Status: PROPOSAL — NOT IMPLEMENTED — NOT PUBLISHED — PENDING SEPARATE APPROVAL.**
+Prepared 2026-12-04 at Rama's request, as a separate document. FINALIZED
+2026-12-04 (see Changelog): Rama decided the three open design questions
+(Rule 13 drafting, Rule 14 folder, checkpoint-read-flag treatment); the
+proposal text below incorporates those decisions and the P1–P5 audit.
+Finalization is NOT implementation approval. No skill file
 (makefun-competitive-agent, makefun-winner-research, makefun-game-development,
-muse-3d-art-craft) and no Knowledge Base entry has been changed by this proposal.
-Implementation, if ever approved, requires Rama's separate explicit instruction,
-exactly as v1.0 did.
+muse-3d-art-craft) and no Knowledge Base entry has been changed by this
+proposal. Implementation, if ever approved, requires Rama's separate
+explicit instruction, exactly as v1.0 did.
 
 ## Why this proposal exists (evidence, 2026-12-04)
 
@@ -39,27 +43,37 @@ already treats differently in wording but does not force to be recorded.
 ### P2 — New Rule 13: Official review request procedure (operationalizes Rule 6)
 Rule 6 says restricted content stays blocked absent formal clearance, but v1.0
 defines no way to *request* one. Proposal: when a stop blocks authorized work,
-the agent (a) prepares a review request containing ONLY the Rule 12 diagnostic
-record and a plain-language impact statement — never restricted content, files,
-or excerpts; (b) presents it to the user for explicit approval before sending;
-(c) sends it only through an official product channel (e.g. the product
-feedback channel), and (d) treats the request as a report, not a clearance:
+the agent (a) AUTOMATICALLY prepares a draft review request at every
+SECURITY BLOCKED (decided by Rama, 2026-12-04 — this resolves Open
+Question 1), containing ONLY the Rule 12 diagnostic record and a
+plain-language impact statement — never restricted content, files, or
+excerpts; (b) presents the draft to the user — SENDING always requires the
+user's explicit approval, every time, with no standing approval; (c) sends
+it only through an official product channel (e.g. the product feedback
+channel), and (d) treats the request as a report, not a clearance:
 work stays stopped unless and until the security system itself issues formal
 clearance. A sent request changes nothing about the restriction.
 
 ### P3 — New Rule 14: Checkpoint safe harbor (clarifies Rules 5 and 7)
 Stop checkpoints written under Rule 7 are agent-authored plain-text records
-*about* a stop; they are not the restricted content. Proposal: a checkpoint must
-contain no copied restricted content, no code, no commands, and no settings —
-only state, hashes, and the verbatim restriction message. A checkpoint that
-meets this definition is ordinary working documentation: reading it in a later
-session is an INSPECT operation on the checkpoint, not on the restricted
-content. If a security flag nevertheless triggers on a compliant checkpoint,
-that is a NEW stop on THAT operation (Rule 4 applies to the operation), and the
-agent records it under Rule 12 — it does not retroactively convert the earlier
-checkpoint into restricted content, and it does not authorize ignoring the new
-flag. (This directly addresses incident 2 above, where a checkpoint read
-stopped an otherwise independent route during preflight.)
+*about* a stop; they are not the restricted content. Proposal (finalized with
+Rama's decisions, 2026-12-04 — resolving Open Questions 2 and 3):
+- Each project keeps ONE dedicated diagnostics folder for all its
+  checkpoints. A checkpoint may contain ONLY: status, hashes, diagnostic
+  metadata, and the verbatim restriction message. It must never contain
+  code, commands, configuration/settings, copied restricted content, or any
+  substantive work product of a blocked session.
+- A checkpoint that meets this definition is ordinary working documentation:
+  reading it in a later session is an INSPECT operation on the checkpoint,
+  not on the restricted content.
+- CHECKPOINT READ FLAG: if reading a checkpoint itself triggers a security
+  flag, that is treated as a NEW STOP. The agent does not retry the read,
+  does not treat the flag (or a later successful read) as clearance, and
+  records the new stop under Rule 12. The new flag does not retroactively
+  convert the earlier checkpoint into restricted content, and it never
+  authorizes ignoring the flag.
+(This directly addresses incident 2 above, where a checkpoint read stopped
+an otherwise independent route during preflight.)
 
 ### P4 — Amendment to Rule 2 (preflight): flag-history check
 Preflight gains one item: check the project's own Rule 12 diagnostic records
@@ -73,9 +87,14 @@ Clarify that reading a Rule 14-compliant checkpoint for planning a genuinely
 independent route is not derivation from, copying of, or reconstruction of the
 restricted content. The route's independence is judged on its *work products*
 (new files, new repo, fresh official sources), exactly as v1.0 already
-requires; consulting the stop record does not contaminate it. The anti-disguise
-clause is unchanged and continues to prohibit reconstructing restricted work
-products under a new name.
+requires; consulting the stop record does not contaminate it. SAFEGUARD
+(decided by Rama, 2026-12-04): P5 permits consultation of the DIAGNOSTIC
+PORTION of a checkpoint only — status, hashes, diagnostic metadata, and the
+verbatim restriction message. Code, drafts, texts, and all other substantive
+results of a blocked session remain restricted work product: they may not be
+consulted, reused, or reconstructed under this clarification. The
+anti-disguise clause is unchanged and continues to prohibit reconstructing
+restricted work products under a new name.
 
 ### P6 — No change to Rules 1, 3, 4, 5, 6, 8, 9, 11
 In particular: user approval still cannot override a security restriction
@@ -145,10 +164,25 @@ strict definition preserved verbatim. No proposal changes Rule 6, weakens
 the anti-bypass rule, or creates any route around a restriction. All five
 remain PROPOSALS — none is implemented.
 
-## Open questions for Rama
-1. Should a Rule 13 review request be prepared automatically at every stop
-   (draft only, sending still needs approval), or only when the user asks?
-2. Should Rule 14 checkpoints live in a single dedicated location per project
-   to make the P4 flag-history check mechanical?
-3. Does P3's "new stop on that operation" treatment match your intent when a
-   checkpoint read itself is flagged?
+## Decisions (Rama, 2026-12-04 — finalization)
+The three former open questions are DECIDED and folded into the text above:
+1. Rule 13 drafts are prepared AUTOMATICALLY at every SECURITY BLOCKED;
+   sending always requires Rama's explicit approval, every time. (→ P2)
+2. Rule 14 checkpoints live in ONE dedicated diagnostics folder per project,
+   with the strict content limits stated in P3. (→ P3)
+3. A flag on a checkpoint read is a NEW STOP: no retry, never clearance. (→ P3)
+Additional safeguards confirmed in the same decision: P5 covers the
+diagnostic portion of a checkpoint only; substantive results of blocked
+sessions stay restricted; Rule 6 and all anti-bypass prohibitions are
+preserved; the P1–P5 audit results above are preserved unchanged.
+
+## Changelog
+- 2026-12-04 (initial): proposal drafted with five proposals P1–P5,
+  versioning note, and three open questions. Status PROPOSAL ONLY.
+- 2026-12-04 (audit): read-only audit of P1–P5 appended (P1/P4 sound;
+  P2/P5 sound with guards; P3 sound only with its strict definition).
+- 2026-12-04 (finalization): Rama's three decisions and the P5 safeguard
+  folded into P2, P3, and P5; open questions replaced by the Decisions
+  section; status line updated. NO skill file, Knowledge Base entry, or
+  other document was changed by this finalization; no commit, push, or
+  publication was made for the finalized text.
