@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YONAKI RAMEN — Master Development Specification</title>
+<style>
+:root{--cream:#fff8ec;--paper:#fffdf8;--ink:#2b2118;--muted:#6f6152;--red:#b3402e;--sage:#8aa382;--teal:#3d6b6a;--navy:#1d2a44;--amber:#d99a3d;--line:#eadfc9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--navy);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(160deg,#1d2a44 0%,#24365c 60%,#3d6b6a 130%);color:var(--cream);text-align:center;padding:56px 20px 44px}
+header .jp{font-size:clamp(28px,6vw,44px);letter-spacing:.12em;margin:0}
+header h1{font-size:clamp(30px,7vw,52px);letter-spacing:.18em;margin:6px 0 4px;color:#f6c177}
+header .sub{letter-spacing:.28em;text-transform:uppercase;font-size:clamp(11px,2.6vw,14px);color:#f3e3c2;margin:4px 0}
+header .tag{font-style:italic;color:#cfe0da;margin-top:10px;font-size:15px}
+main{max-width:860px;margin:-18px auto 40px;background:var(--paper);border-radius:14px;padding:clamp(20px,5vw,52px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+h2{font-size:clamp(21px,4.5vw,27px);color:var(--red);border-bottom:2px solid var(--line);padding-bottom:6px;margin:38px 0 14px}
+h2:first-of-type{margin-top:6px}
+h3{font-size:clamp(17px,3.8vw,20px);color:var(--teal);margin:26px 0 10px}
+p{margin:10px 0} .lead{text-align:center;color:var(--muted);font-style:italic}
+ul,ol{margin:10px 0 10px 4px;padding-left:22px} li{margin:7px 0}
+a{color:var(--teal);word-break:break-all}
+strong{color:#7a2d20}
+footer{text-align:center;color:#9fb4c8;font-size:13px;padding:0 16px 36px;font-style:italic}
+@media(max-width:480px){main{border-radius:0;margin-top:0}}
+</style>
+</head>
+<body>
+<header>
+<p class="jp">夜鳴きラーメン</p>
+<h1>YONAKI RAMEN</h1>
+<p class="sub">Midnight Railway Yatai</p>
+<p class="sub">Master Development Specification</p>
+<p class="tag">Unified project brief for Gemini Neon</p>
+</header>
+<main>
+<p><strong>MIDNIGHT RAILWAY YATAI
+Master Development Specification</strong></p>
+<p><em>Unified project brief for Gemini Neon</em></p>
+<h2>How to use this document</h2>
+<p>This document combines the opening instruction and all six specification parts into one unified project brief. Provide the entire document to Gemini Neon as the single source of truth. The six parts are not separate projects or optional add-ons. Do not send superseded earlier prompt drafts separately.</p>
+<h2>Opening instruction to Gemini Neon</h2>
+<p>I am providing one unified Master Development Specification for YONAKI RAMEN — MIDNIGHT RAILWAY YATAI. Treat every section in this document as part of the same project specification. Preserve all requirements, constraints, and acceptance criteria. Do not silently simplify, omit, or replace requirements.
+
+First, read the complete document. Identify conflicts, dependencies, technical limitations, and risks. Then produce a complete implementation plan covering architecture, development stages, dependencies, risk assessment, testing strategy, and delivery structure. Do not begin implementation until I explicitly authorize implementation. Do not claim that any feature is implemented or verified unless it has actually been built and tested.</p>
+<h2>Project identity and creative vision</h2>
+<p>Project title: 夜鳴きラーメン — YONAKI RAMEN</p>
+<p>Subtitle: Midnight Ramen Stall · Takao Railway Nights</p>
+<p>Create a polished, cozy Japanese ramen-stall simulation set at night beside a small road beneath or alongside an elevated railway inspired by the Takao / Keio railway atmosphere. The player operates a compact yatai, prepares ramen through tactile cooking steps, serves a changing queue of customers, and gradually develops a beloved late-night food stall.</p>
+<p>The intended feeling is intimate, warm, peaceful, atmospheric, and commercially finished. It should feel like a place players want to linger in. Avoid horror, oppressive gloom, excessive neon, visual clutter, generic prototype styling, primitive graybox assets, and arbitrary orange or purple color dominance.</p>
+<h2>Part 1 — Identity, references, and visual direction</h2>
+<h3>Visual references</h3>
+<ul>
+<li>01 — Night stall: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-01.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-01.jpg</a></li>
+<li>02 — Served ramen: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-02.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-02.jpg</a></li>
+<li>03 — Fresh noodle drawer: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-03.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-03.jpg</a></li>
+<li>04 — Noodles ready: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-04.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-04.jpg</a></li>
+<li>05 — Noodles into pot: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-05.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-05.jpg</a></li>
+<li>06 — Soup seasoning in bowl: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-06.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-06.jpg</a></li>
+<li>07 — Pouring soup: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-07.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-07.jpg</a></li>
+<li>08 — Draining steaming noodles: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-08.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-08.jpg</a></li>
+<li>09 — Noodles into soup: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-09.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-09.jpg</a></li>
+<li>10 — Slicing chashu: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-10.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-10.jpg</a></li>
+<li>11 — Lantern and menu: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-11.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-11.jpg</a></li>
+<li>12 — Night queue: <a href="https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-12.jpg" target="_blank" rel="noopener">https://raw.githubusercontent.com/Mochiku444/uploads/main/takao-ramen-yatai-12.jpg</a></li>
+</ul>
+<h3>Art direction</h3>
+<ul>
+<li>Use a warm, inviting palette: lantern red, warm cream, wood brown, muted sage, soft teal, midnight navy, and restrained amber highlights.</li>
+<li>Create strong warm-versus-cool contrast: warm stall lighting against a deep blue night environment.</li>
+<li>Use believable materials: aged wood, painted metal, fabric noren, ceramic bowls, stainless cooking surfaces, glass, wet asphalt, and paper menus.</li>
+<li>The stall must be visually legible and attractive from the gameplay camera. Ramen, hands/tools, menu, lanterns, queue, and railway context should read clearly.</li>
+<li>Prioritize a cohesive finished visual identity over asset quantity. Avoid obvious primitives, placeholder geometry, flat unlit surfaces, and inconsistent art styles.</li>
+<li>Use the supplied images as visual guidance for mood, stall arrangement, ramen presentation, cooking sequence, lantern/menu, and customer queue. Do not simply paste the photos into the game.</li>
+</ul>
+<h2>Part 2 — Japanese environment and world-building</h2>
+<p>Build a compact but richly authored Japanese roadside environment. It should feel recognizably Japanese through specific everyday details, not through random decorative clichés.</p>
+<ul>
+<li>Elevated railway structure overhead or nearby, with convincing support columns, tracks, safety details, and passing trains.</li>
+<li>Japanese beverage vending machines with believable product layouts, illuminated displays, and prices in yen.</li>
+<li>Authentic Japanese road and railway signage, including 止まれ (stop), speed-limit signs, pedestrian crossing signs, directional signs, and railway warnings where appropriate.</li>
+<li>Left-hand traffic conventions, Japanese road markings, sidewalks, zebra crossings, guardrails, drains, manholes, curb edges, and narrow streets.</li>
+<li>Utility poles, overhead cables, transformers, streetlights, bicycles, mailboxes, compact homes, small shops, izakaya façades, noren curtains, posters, air-conditioning units, and shopfront details.</li>
+<li>Subtle Takao-inspired distant mountain silhouettes and trees, used as background atmosphere rather than a competing focal point.</li>
+<li>A few readable environmental zones: the ramen stall and customer seating; the road and vending-machine area; railway infrastructure; nearby shopfronts and residential edges; distant night scenery.</li>
+<li>Small interactive details may include vending machines, menu boards, lanterns, noren, a bicycle, selected doors/windows, and environmental props. Interaction must be purposeful and must not overload the scene.</li>
+<li>Use modular assets and level-of-detail techniques. Apply frustum and, where practical, occlusion culling to avoid rendering objects that are not visible, while preserving collision, navigation, and interaction behavior.</li>
+</ul>
+<h2>Part 3 — Atmosphere, dynamic weather, time, and audio</h2>
+<p>Weather must be dynamic and varied. Rain must not be continuous or permanently active. The default experience should remain cozy and welcoming in every weather state.</p>
+<ul>
+<li>Support clear nights, cloudy nights, light drizzle, gentle rain, occasional moderate/heavier rain, and post-rain conditions.</li>
+<li>Weather should transition naturally rather than switching abruptly. Include dry periods; do not make rain the permanent baseline.</li>
+<li>After rain, retain wet-ground reflections and occasional roof drips for a while, then allow surfaces to dry gradually.</li>
+<li>Rain intensity should affect sound, puddles, reflections, and selected ambience without making the scene visually noisy.</li>
+<li>Add subtle life: lanterns swaying gently, noren moving in a light breeze, steam rising from pots and bowls, distant windows glowing, occasional passing bicycles or pedestrians, and a cat resting in a sheltered place.</li>
+<li>Use a night progression with subtle changes in ambient light, customer traffic, and environmental activity.</li>
+<li>Create a special Last Train Moment: a final train passes, the queue gradually thins, the stall remains warmly illuminated, and the atmosphere becomes quieter as the night winds down.</li>
+<li>Audio should include a restrained cozy music bed, railway/train ambience, distant city ambience, rain variants, footsteps, stall sounds, boiling water, noodle draining, bowl handling, serving, and distinct UI feedback.</li>
+<li>Keep audio layers balanced. Important cooking feedback must remain audible without becoming harsh or repetitive. Provide volume controls and sensible defaults.</li>
+<li>Do not claim audio quality has passed without actual playback/listening verification.</li>
+</ul>
+<h2>Part 4 — Core ramen cooking gameplay</h2>
+<p>The cooking loop should be tactile, understandable, and satisfying. Each step should have a clear visual response and meaningful player input rather than being a sequence of automatic animations.</p>
+<h3>Example menu and starting prices</h3>
+<ul>
+<li>Shoyu Ramen — ¥850</li>
+<li>Miso Ramen — ¥950</li>
+<li>Tonkotsu Ramen — ¥1,100</li>
+<li>Special Chashu Ramen — ¥1,300</li>
+</ul>
+<p>Prices are fictional gameplay values and may be balanced during development.</p>
+<h3>Cooking sequence</h3>
+<ol>
+<li>Receive and inspect the customer order.</li>
+<li>Select the correct fresh noodles from the noodle drawer.</li>
+<li>Place noodles into boiling water and manage the cooking timer.</li>
+<li>Prepare the soup base and seasoning in the serving bowl.</li>
+<li>Pour the hot soup into the bowl.</li>
+<li>Lift and drain the noodles with a strainer; show steam and water movement.</li>
+<li>Transfer noodles into the soup.</li>
+<li>Slice and add chashu.</li>
+<li>Add the requested toppings, such as green onions, bamboo shoots, nori, and egg.</li>
+<li>Present and serve the completed ramen to the customer.</li>
+</ol>
+<p>Cooking timing and order accuracy should influence quality. Overcooked or undercooked noodles, missing toppings, wrong broth, or incorrect orders should affect the result in a fair and readable way. Provide clear feedback and avoid punishing players for unclear controls.</p>
+<h3>Cooking acceptance criteria</h3>
+<ul>
+<li>Every major cooking step is visibly represented and has a clear input or decision.</li>
+<li>The player can identify the current order, current step, and next required action.</li>
+<li>Ingredients and tools respond consistently to touch, mouse, or keyboard input.</li>
+<li>Cooking mistakes are communicated clearly and affect quality in a consistent way.</li>
+<li>The finished bowl visibly reflects the selected broth, noodles, chashu, and toppings.</li>
+<li>The serving action completes the order and produces understandable customer feedback.</li>
+</ul>
+<h2>Part 5 — Customers, queue, business, and progression</h2>
+<ul>
+<li>Create varied customer archetypes with distinct but understated visual identities, preferences, patience, and reactions.</li>
+<li>Maintain a readable queue near the stall. Customers should arrive, wait, order, receive food, react, and leave naturally.</li>
+<li>Customer patience should be visible and fair. Avoid sudden unexplained abandonment.</li>
+<li>Track satisfaction, order accuracy, service speed, and food quality. Use these to influence tips, reputation, and return visits.</li>
+<li>Include regular customers whose visits and dialogue can gradually reveal small stories and preferences.</li>
+<li>Provide a simple business economy: revenue, ingredient costs, stock levels, restocking, and upgrade costs.</li>
+<li>Track ingredient inventory and communicate shortages before the player accepts an order they cannot fulfill.</li>
+<li>Allow gradual progression through stall upgrades, equipment improvements, décor, menu expansion, and quality-of-life improvements.</li>
+<li>Optional drinks and side items can expand the menu when the core ramen loop is stable.</li>
+<li>Include daily goals, reputation milestones, occasional special customers, and unlockable secret recipes.</li>
+<li>Offer a relaxed mode and a more challenging business mode if scope allows; keep the core experience enjoyable without pressure.</li>
+<li>Save and restore meaningful progress reliably, including currency, upgrades, unlocks, settings, and progression state.</li>
+</ul>
+<h2>Part 6 — UI, technical requirements, QA, and delivery</h2>
+<h3>Interface and controls</h3>
+<ul>
+<li>Create a clean, polished interface that matches the cozy Japanese stall aesthetic.</li>
+<li>Support responsive layouts for mobile and desktop. Touch controls must be comfortable on a phone; keyboard and mouse must work well on desktop.</li>
+<li>Use readable typography, clear icons, concise prompts, and strong visual hierarchy. Avoid covering important cooking interactions.</li>
+<li>Provide language-ready UI architecture. At minimum, structure text so localization can be added without rewriting gameplay.</li>
+<li>Camera framing must keep the cooking area and customer-facing stall readable. Avoid disorienting camera movement.</li>
+</ul>
+<h3>Technical and performance targets</h3>
+<ul>
+<li>Target practical performance on midrange Android hardware, including devices around Snapdragon 662 class, while maintaining a polished desktop experience.</li>
+<li>Provide Low, Medium, and High graphics presets with sensible defaults and clear descriptions.</li>
+<li>Scale shadows, effects, particles, reflections, and background detail by quality level.</li>
+<li>Use efficient geometry, texture sizes, batching/instancing where appropriate, asset reuse, and sensible draw-call management.</li>
+<li>Use LOD and frustum culling; use occlusion culling where practical. Never disable collision or interaction merely because an object is not currently rendered.</li>
+<li>Avoid unnecessary per-frame allocations, excessive physics objects, expensive transparent effects, and uncontrolled particle counts.</li>
+<li>Ensure the game remains usable at different aspect ratios and screen sizes.</li>
+</ul>
+<h3>Visual and audio polish</h3>
+<ul>
+<li>Use tasteful steam, subtle lighting bloom, restrained reflections, and small environmental animations.</li>
+<li>Ensure effects reinforce gameplay and atmosphere rather than obscuring the scene.</li>
+<li>Use distinct, appropriately mixed audio cues for cooking stages, customer service, and environmental ambience.</li>
+<li>Provide settings for music, sound effects, and ambience.</li>
+</ul>
+<h3>QA and review requirements</h3>
+<ul>
+<li>Test core gameplay from a fresh start through multiple complete customer orders.</li>
+<li>Test inventory depletion, restocking, upgrades, customer patience, special orders, saving, loading, and settings persistence.</li>
+<li>Test touch interaction and keyboard/mouse interaction independently.</li>
+<li>Test weather transitions and confirm that rain is not permanently active.</li>
+<li>Test train passage, queue behavior, cooking interactions, collision, navigation, and scene performance.</li>
+<li>Review the experience at 1280×720, 1440×900, and 1920×1080, as well as a representative mobile viewport.</li>
+<li>Record actual test conditions, observed results, known issues, and evidence. Do not mark a test PASS unless it was performed.</li>
+<li>Distinguish implemented, partially implemented, unimplemented, blocked, and verified features in reports.</li>
+</ul>
+<h3>Suggested development stages</h3>
+<p><strong>Stage A — Foundation: </strong>Project setup, scene structure, camera, input architecture, asset pipeline, and performance baseline.</p>
+<p><strong>Stage B — Stall and environment: </strong>Build the yatai, railway context, street layout, Japanese environmental details, and lighting foundation.</p>
+<p><strong>Stage C — Cooking prototype: </strong>Implement the complete ramen preparation loop with readable interactions and feedback.</p>
+<p><strong>Stage D — Customers and business: </strong>Add customer flow, queue, orders, satisfaction, economy, stock, and progression.</p>
+<p><strong>Stage E — Atmosphere and content: </strong>Add dynamic weather, night progression, Last Train Moment, audio, ambient life, and menu expansion.</p>
+<p><strong>Stage F — Polish and optimization: </strong>Improve materials, animation, VFX, UI, responsiveness, accessibility, and device performance.</p>
+<p><strong>Stage G — Verification and delivery: </strong>Run QA, resolve blockers, capture evidence, document limitations, and prepare the release package.</p>
+<h3>Implementation reporting and delivery rules</h3>
+<ul>
+<li>Before implementation, provide an architecture and staged plan with dependencies and risks.</li>
+<li>Work in small verifiable stages. Report what changed, what was tested, and what remains.</li>
+<li>Do not fabricate screenshots, performance numbers, test results, or feature completion.</li>
+<li>Do not silently remove a requirement because it is difficult; explain the limitation and propose a decision for approval.</li>
+<li>Keep project files organized and provide clear run/build instructions.</li>
+<li>Do not publish, submit, push to an external repository, connect accounts, or perform other external actions without explicit user authorization.</li>
+<li>A plan marked READY is not permission to submit or publish. Wait for explicit approval before any consequential external action.</li>
+</ul>
+<h2>Final instruction</h2>
+<p>Treat this document as one complete specification. First return a structured implementation plan and identify any genuine conflicts or technical constraints. Wait for explicit authorization before starting implementation. Preserve the project&#x27;s defining qualities: cozy Japanese midnight atmosphere, a richly detailed railway-side street, dynamic non-continuous weather, satisfying step-by-step ramen preparation, believable customers, and a polished experience that can run well on both mobile and desktop.</p>
+<p><strong>END OF MASTER DEVELOPMENT SPECIFICATION</strong></p>
+</main>
+<footer>YONAKI RAMEN — Midnight Railway Yatai · Takao Railway Nights</footer>
+</body>
+</html>
